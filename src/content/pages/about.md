@@ -1,37 +1,12 @@
 ---
-title: "About"
-description: "A bit about me and this blog."
+title: "소개"
+description: "DE-Dobby와 이 블로그에 대한 소개입니다."
 ---
 
-AstroPaper is a minimal, accessible and SEO-friendly blog theme built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/).
+안녕하세요, 데이터 엔지니어 **DE-Dobby** 입니다.
 
-![Astro Paper](@/assets/images/astropaper-og.jpg)
+데이터 레이크하우스, Apache Iceberg, 스트리밍 처리, 그리고 오픈소스에 관심이 많습니다. 이 블로그에는 실무와 공부를 하며 배운 것들을 정리해 둡니다.
 
-AstroPaper provides a solid foundation for blogs, or even portfolios\_ with full markdown support, built-in dark mode, and a clean layout that works out-of-the-box.
+- GitHub: [github.com/DE-Dobby](https://github.com/DE-Dobby)
 
-The blog posts in this theme also serve as guides, docs or example articles\_ making AstroPaper a flexible starting point for your next content-driven site.
-
-## Features
-
-AstroPaper comes with a set of useful features that make content publishing easy and effective:
-
-- SEO-friendly
-- Fast performance
-- Light & dark mode
-- Highly customizable
-- Organizable blog posts
-- Responsive & accessible
-- Static search with [PageFind](https://pagefind.app/)
-- Automatic social image generation
-
-and so much more.
-
-## Show your support
-
-If you like [AstroPaper](https://github.com/satnaing/astro-paper), consider giving it a star ⭐️.
-
-Found a bug 🐛 or have an improvement ✨ in mind? Feel free to open an [issue](https://github.com/satnaing/astro-paper/issues), submit a [pull request](https://github.com/satnaing/astro-paper/pulls) or start a [discussion](https://github.com/satnaing/astro-paper/discussions).
-
-If you find this theme helpful, you can also [sponsor me on GitHub](https://github.com/sponsors/satnaing) or [buy me a coffee](https://buymeacoffee.com/satnaing) to show your support — every penny counts.
-
-Kyay zuu! 🙏🏼
+> 이 페이지는 아직 작성 중입니다.
