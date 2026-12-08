@@ -2,6 +2,7 @@
 title: "블로그를 시작합니다"
 author: DE-Dobby
 pubDatetime: 2026-12-08T09:00:00+09:00
+featured: true
 description: "데이터 엔지니어의 기술 블로그를 시작합니다. 앞으로 다룰 주제와 블로그 운영 계획을 간단히 소개합니다."
 tags:
   - blog

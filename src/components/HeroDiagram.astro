@@ -1,0 +1,52 @@
+---
+// Simple lakehouse node diagram for the home hero. Colors come from theme
+// tokens so it follows light/dark mode.
+const nodes = [
+  { x: 70, y: 60, r: 11, label: "SOURCES", ly: 38 },
+  { x: 70, y: 200, r: 11, label: "INGEST", ly: 228 },
+  { x: 290, y: 60, r: 11, label: "STARROCKS", ly: 38 },
+  { x: 290, y: 200, r: 11, label: "TRINO", ly: 228 },
+  { x: 180, y: 40, r: 9, label: "CATALOG", ly: 22 },
+  { x: 180, y: 225, r: 9, label: "OBJECT STORAGE", ly: 252 },
+];
+---
+
+<div class="bg-soft rounded-[18px] p-4">
+  <svg
+    viewBox="0 0 360 260"
+    class="block h-auto w-full"
+    role="img"
+    aria-label="데이터 소스에서 수집한 데이터를 Iceberg 테이블로 쌓고, 카탈로그와 오브젝트 스토리지 위에서 StarRocks와 Trino로 조회하는 구조"
+    font-family="Pretendard Variable, Pretendard, system-ui, sans-serif"
+    font-size="11"
+  >
+    <defs>
+      <linearGradient id="hero-node-gradient" x1="0" x2="1">
+        <stop offset="0" stop-color="#2563eb"></stop>
+        <stop offset="1" stop-color="#06b6d4"></stop>
+      </linearGradient>
+    </defs>
+    <g class="stroke-diagram-line" stroke-width="1.6" fill="none">
+      <path d="M70 72 L70 188" stroke-dasharray="3 4"></path>
+      <path d="M70 200 L180 130"></path>
+      <path d="M180 130 L290 60"></path>
+      <path d="M180 130 L290 200"></path>
+      <path d="M180 40 L180 130"></path>
+      <path d="M180 130 L180 225"></path>
+    </g>
+    <g fill="url(#hero-node-gradient)">
+      {nodes.map(n => <circle cx={n.x} cy={n.y} r={n.r} />)}
+      <circle cx="180" cy="130" r="22"></circle>
+    </g>
+    <g class="fill-diagram-label" font-weight="700" text-anchor="middle">
+      {
+        nodes.map(n => (
+          <text x={n.x} y={n.ly}>
+            {n.label}
+          </text>
+        ))
+      }
+      <text x="180" y="168">ICEBERG</text>
+    </g>
+  </svg>
+</div>

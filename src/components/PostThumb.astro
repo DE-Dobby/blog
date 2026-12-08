@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { getPostImage } from "@/utils/getPostImage";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+  label?: string;
+  size?: "card" | "feature";
+  class?: string;
+};
+
+const { post, label, size = "card", class: className } = Astro.props;
+const image = getPostImage(post);
+const isFeature = size === "feature";
+---
+
+<div
+  class:list={[
+    "bg-thumb relative aspect-[2/1] w-full overflow-hidden",
+    className,
+  ]}
+>
+  {
+    image?.kind === "asset" && (
+      <Image
+        src={image.src}
+        alt=""
+        widths={isFeature ? [560, 1120] : [400, 800]}
+        sizes={
+          isFeature
+            ? "(min-width: 768px) 560px, 100vw"
+            : "(min-width: 768px) 360px, 100vw"
+        }
+        class="size-full object-cover"
+        loading={isFeature ? "eager" : "lazy"}
+      />
+    )
+  }
+  {
+    image?.kind === "url" && (
+      <img
+        src={image.src}
+        alt=""
+        class="size-full object-cover"
+        loading={isFeature ? "eager" : "lazy"}
+        decoding="async"
+      />
+    )
+  }
+  {
+    !image && (
+      <div
+        class:list={[
+          "thumb-placeholder absolute inset-0 flex flex-col justify-between",
+          isFeature ? "p-6 sm:p-8" : "p-4",
+        ]}
+        aria-hidden="true"
+      >
+        <div class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-slate-400 uppercase">
+          <i class="inline-block size-3.5 rounded-[4px] bg-linear-135 from-[#2563eb] to-[#06b6d4]" />
+          {label ?? "DE-Dobby"}
+        </div>
+        <p
+          class:list={[
+            "line-clamp-2-safe font-bold tracking-tight text-slate-100",
+            isFeature
+              ? "text-xl leading-snug sm:text-2xl"
+              : "text-base leading-snug",
+          ]}
+        >
+          {post.data.title}
+        </p>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .thumb-placeholder {
+    background:
+      radial-gradient(
+        120% 90% at 100% 0%,
+        rgb(37 99 235 / 0.28),
+        transparent 60%
+      ),
+      radial-gradient(
+        80% 70% at 0% 100%,
+        rgb(6 182 212 / 0.16),
+        transparent 60%
+      ),
+      linear-gradient(rgb(148 163 184 / 0.07) 1px, transparent 1px) 0 0 / 100%
+        24px,
+      linear-gradient(90deg, rgb(148 163 184 / 0.07) 1px, transparent 1px) 0 0 /
+        24px 100%;
+  }
+</style>

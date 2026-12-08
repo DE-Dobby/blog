@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSeriesIndex, pad2, type Series } from "@/utils/series";
+
+type Props = {
+  series: Series;
+  post: CollectionEntry<"posts">;
+};
+
+const { series, post } = Astro.props;
+const locale = Astro.currentLocale;
+---
+
+<nav
+  data-pagefind-ignore
+  aria-labelledby="series-nav-title"
+  class="bg-soft my-8 rounded-[14px] p-5"
+>
+  <div class="mb-3 flex items-baseline justify-between gap-4">
+    <h2 id="series-nav-title" class="text-base font-bold">
+      <span class="eyebrow me-2">시리즈</span>{series.name}
+    </h2>
+    <a
+      href={`${getRelativeLocaleUrl(locale ?? "ko", "series")}#${series.slug}`}
+      class="text-accent shrink-0 text-xs font-medium hover:underline"
+    >
+      시리즈 전체 →
+    </a>
+  </div>
+  <p class="text-muted-foreground mb-2 text-xs">
+    시리즈의 다른 글 ({series.posts.length}편)
+  </p>
+  <ol class="space-y-1">
+    {
+      series.posts.map(item => {
+        const current = item.id === post.id;
+        return (
+          <li class="flex gap-3 text-sm leading-relaxed">
+            <span
+              class:list={[
+                "w-6 shrink-0 font-mono text-xs leading-[1.6rem]",
+                current ? "text-accent font-bold" : "text-muted-foreground",
+              ]}
+            >
+              {pad2(getSeriesIndex(series, item))}
+            </span>
+            {current ? (
+              <span aria-current="page" class="text-accent font-semibold">
+                {item.data.title}
+              </span>
+            ) : (
+              <a
+                href={getPostUrl(item.id, item.filePath, locale)}
+                class="hover:text-accent"
+              >
+                {item.data.title}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

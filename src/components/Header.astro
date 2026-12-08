@@ -1,13 +1,10 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
-import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
-import LinkButton from "./LinkButton.astro";
 import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -28,10 +25,33 @@ const pathWithoutTrailingSlash =
 const currentPath = stripLocale(pathWithoutTrailingSlash, locale);
 
 const isActive = (path: string) => {
+  if (path === "/") return currentPath === "/";
   const currentPathArray = currentPath.split("/").filter(p => p.trim());
   const pathArray = path.split("/").filter(p => p.trim());
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
+
+const navItems = [
+  { label: t.nav.home, href: getRelativeLocaleUrl(locale, ""), path: "/" },
+  {
+    label: t.nav.posts,
+    href: getRelativeLocaleUrl(locale, "posts"),
+    path: "/posts",
+  },
+  {
+    label: "시리즈",
+    href: getRelativeLocaleUrl(locale, "series"),
+    path: "/series",
+  },
+  {
+    label: t.nav.about,
+    href: getRelativeLocaleUrl(locale, "about"),
+    path: "/about",
+  },
+];
+
+const searchHref = getRelativeLocaleUrl(locale, "search");
+const showSearch = features.search !== false;
 ---
 
 <a
@@ -42,129 +62,162 @@ const isActive = (path: string) => {
   {t.a11y.skipToContent}
 </a>
 
-<header
-  class="app-layout flex flex-col items-center justify-between sm:flex-row"
->
-  <div
-    class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"
-  >
+<header class="border-border bg-background border-b">
+  <div class="site-layout flex h-16 items-center gap-3 sm:gap-4">
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      class="flex shrink-0 items-center gap-2 text-[15px] font-bold whitespace-nowrap"
     >
+      <i
+        aria-hidden="true"
+        class="from-accent to-accent-2 inline-block size-[22px] rounded-md bg-linear-135"
+      ></i>
       {site.title}
+      <span class="text-muted-foreground hidden font-medium sm:inline">
+        / Data Engineering
+      </span>
     </a>
-    <nav
-      id="nav-menu"
-      class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"
-    >
+
+    {
+      showSearch && (
+        <a
+          href={searchHref}
+          data-search-trigger
+          class="bg-soft text-muted-foreground hover:text-foreground hidden items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs sm:flex"
+          aria-label={t.nav.search}
+          aria-keyshortcuts="Meta+K Control+K"
+        >
+          <IconSearch class="size-3.5" aria-hidden="true" />
+          {t.nav.search}
+          <kbd
+            data-search-kbd
+            class="border-border rounded border px-1 font-sans text-[11px]"
+          >
+            ⌘K
+          </kbd>
+        </a>
+      )
+    }
+
+    <nav aria-label="주 메뉴" class="ms-auto hidden md:block">
+      <ul class="text-muted-foreground flex items-center gap-5 text-sm">
+        {
+          navItems.map(item => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  "hover:text-foreground",
+                  { "text-accent font-semibold": isActive(item.path) },
+                ]}
+                aria-current={isActive(item.path) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          site.profile && (
+            <li>
+              <a
+                href={site.profile}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-foreground"
+              >
+                GitHub ↗
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </nav>
+
+    <div class="ms-auto flex items-center gap-1 md:ms-0">
+      {
+        showSearch && (
+          <a
+            href={searchHref}
+            class="hover:text-accent flex size-9 items-center justify-center sm:hidden"
+            aria-label={t.nav.search}
+          >
+            <IconSearch class="size-5" />
+          </a>
+        )
+      }
+      {
+        features.lightAndDarkMode && (
+          <button
+            id="theme-btn"
+            class="focus-outline hover:[&>svg]:stroke-accent relative size-9"
+            title={t.a11y.toggleTheme}
+            aria-label="auto"
+            aria-live="polite"
+          >
+            <IconMoon class="absolute top-[50%] left-[50%] size-5 translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <IconSunHigh class="absolute top-[50%] left-[50%] size-5 translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+          </button>
+        )
+      }
       <button
         id="menu-btn"
-        class="focus-outline self-end p-2 sm:hidden"
+        class="focus-outline flex size-9 items-center justify-center md:hidden"
         aria-label={t.a11y.openMenu}
         aria-expanded="false"
         aria-controls="menu-items"
         data-label-open={t.a11y.openMenu}
         data-label-close={t.a11y.closeMenu}
       >
-        <IconX id="close-icon" class="hidden" />
-        <IconMenuDeep id="menu-icon" />
+        <IconX id="close-icon" class="hidden size-5" />
+        <IconMenuDeep id="menu-icon" class="size-5" />
       </button>
-      <ul
-        id="menu-items"
-        class="[&>li>a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&>li]:h-8 [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium sm:[&>li>a]:px-2 sm:[&>li>a]:py-1"
-      >
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "posts")}
-            class:list={{ "active-nav": isActive("/posts") }}
-          >
-            {t.nav.posts}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "tags")}
-            class:list={{ "active-nav": isActive("/tags") }}
-          >
-            {t.nav.tags}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "about")}
-            class:list={{ "active-nav": isActive("/about") }}
-          >
-            {t.nav.about}
-          </a>
-        </li>
-        {
-          features.showArchives && (
-            <li class="col-span-2">
-              <LinkButton
-                href={getRelativeLocaleUrl(locale, "archives")}
-                class:list={[
-                  "focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0",
-                  { "active-nav": isActive("/archives") },
-                ]}
-                title={t.nav.archives}
-                aria-label={t.nav.archives}
-              >
-                <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" />
-                <span class="sm:sr-only">{t.nav.archives}</span>
-                {isActive("/archives") && (
-                  <IconUnderline
-                    aria-hidden="true"
-                    class="scale-125 max-sm:hidden sm:absolute sm:bottom-0 sm:w-6"
-                  />
-                )}
-              </LinkButton>
-            </li>
-          )
-        }
-        {
-          features.search !== false && (
-            <li class="col-span-1 flex items-center justify-center">
-              <LinkButton
-                href={getRelativeLocaleUrl(locale, "search")}
-                class:list={["focus-outline relative size-8"]}
-                title={t.nav.search}
-                aria-label={t.nav.search}
-              >
-                <IconSearch class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
-                <span class="sr-only">{t.nav.search}</span>
-                {isActive("/search") && (
-                  <IconUnderline
-                    aria-hidden="true"
-                    class="absolute bottom-0 w-6 scale-125 max-sm:inset-s-2"
-                  />
-                )}
-              </LinkButton>
-            </li>
-          )
-        }
-        {
-          features.lightAndDarkMode && (
-            <li class="col-span-1 flex items-center justify-center">
-              <button
-                id="theme-btn"
-                class="focus-outline hover:[&>svg]:stroke-accent relative size-12 p-4 sm:size-8"
-                title={t.a11y.toggleTheme}
-                aria-label="auto"
-                aria-live="polite"
-              >
-                <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-              </button>
-            </li>
-          )
-        }
-      </ul>
-    </nav>
+    </div>
   </div>
+
+  <nav
+    id="menu-items"
+    aria-label="모바일 메뉴"
+    class="border-border hidden border-t md:hidden"
+  >
+    <ul class="site-layout flex flex-col py-2 text-[15px]">
+      {
+        navItems.map(item => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                "block py-2.5",
+                { "text-accent font-semibold": isActive(item.path) },
+              ]}
+              aria-current={isActive(item.path) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      {
+        site.profile && (
+          <li>
+            <a
+              href={site.profile}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block py-2.5"
+            >
+              GitHub ↗
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </nav>
 </header>
 
 <script>
+  import { navigate } from "astro:transitions/client";
+
   function toggleNav() {
     const menuBtn = document.querySelector<HTMLButtonElement>("#menu-btn");
     const menuItems = document.querySelector("#menu-items");
@@ -183,9 +236,41 @@ const isActive = (path: string) => {
       menuBtn.setAttribute("aria-label", openMenu ? openLabel : closeLabel);
 
       menuItems.classList.toggle("hidden");
-      menuItems.classList.toggle("grid");
       menuIcon.classList.toggle("hidden");
       closeIcon.classList.toggle("hidden");
+    });
+  }
+
+  function setupSearchShortcut() {
+    // Show "Ctrl K" instead of "⌘K" outside Apple platforms.
+    const isApple = /Mac|iPhone|iPad/.test(navigator.platform);
+    if (!isApple) {
+      document.querySelectorAll("[data-search-kbd]").forEach(el => {
+        el.textContent = "Ctrl K";
+      });
+    }
+  }
+
+  // ⌘K / Ctrl+K opens the Pagefind search page (or focuses its input).
+  const w = window as unknown as { __searchShortcutBound?: boolean };
+  if (!w.__searchShortcutBound) {
+    w.__searchShortcutBound = true;
+    document.addEventListener("keydown", e => {
+      if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "k") return;
+      const trigger = document.querySelector<HTMLAnchorElement>(
+        "[data-search-trigger]"
+      );
+      if (!trigger) return;
+      e.preventDefault();
+      const input = document.querySelector<HTMLInputElement>(
+        ".pagefind-ui__search-input"
+      );
+      if (input) {
+        input.focus();
+        input.select();
+      } else {
+        navigate(trigger.href);
+      }
     });
   }
 
@@ -219,7 +304,9 @@ const isActive = (path: string) => {
   }
 
   toggleNav();
+  setupSearchShortcut();
   document.addEventListener("astro:after-swap", toggleNav);
+  document.addEventListener("astro:after-swap", setupSearchShortcut);
 
   handleSkipToContent();
   document.addEventListener("astro:after-swap", handleSkipToContent);

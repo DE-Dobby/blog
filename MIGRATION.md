@@ -25,8 +25,10 @@ tags:
   - data-lakehouse
 canonicalURL: "https://velog.io/@<velog-id>/<velog-slug>" # 선택, 아래 참고
 draft: false # true면 빌드에서 제외
-featured: false # true면 홈의 '추천 글'에 표시
-# ogImage: "./assets/cover.png"  # 선택, 생략 시 제목으로 OG 이미지 자동 생성
+featured: false # true면 홈의 '주요 글'에 크게 표시 (가장 최근 featured 글 1개)
+series: "Iceberg 운영기" # 선택, 같은 이름끼리 시리즈로 묶임
+seriesOrder: 1 # 선택, 시리즈 안에서의 순번 (1부터)
+# ogImage: "./assets/cover.png"  # 선택, 카드 썸네일 + OG 이미지
 ---
 ```
 
@@ -41,6 +43,17 @@ featured: false # true면 홈의 '추천 글'에 표시
 | `timezone`               |      | 기본값 `Asia/Seoul`. 다른 시간대 기준으로 날짜를 표시할 때만 지정                                                                 |
 | `author`                 |      | 기본값 `DE-Dobby`                                                                                                                 |
 | `hideToc`                |      | `true`면 목차 숨김                                                                                                                |
+| `featured`               |      | `true`면 홈 "주요 글"에 크게 표시. 여러 개면 `pubDatetime`이 가장 최근인 글 하나만 보이고, 나머지는 "최근 글"에 나옵니다         |
+| `series`                 |      | 시리즈 이름. 같은 문자열을 쓴 글끼리 묶여 `/series` 페이지, 홈 시리즈 섹션, 글 하단 "시리즈의 다른 글"에 나옵니다               |
+| `seriesOrder`            |      | 시리즈 안의 순번(양의 정수). 카드에 `시리즈명 · 01`처럼 표시됩니다. 생략하면 작성일 순으로 정렬됩니다                           |
+| `ogImage`                |      | 카드 썸네일과 OG 이미지. 글 기준 상대 경로(`./assets/cover.png`), `public/` 기준 절대 경로(`/images/x.png`) 또는 URL           |
+
+### 썸네일과 읽기 시간
+
+- 카드 썸네일은 `ogImage` → 본문의 첫 이미지 순서로 고르고, 둘 다 없으면 글 제목이 들어간 어두운 기본 썸네일을 씁니다. 글마다 따로 손댈 필요는 없습니다.
+  본문 이미지를 썸네일로 쓰려면 URL이거나 `src/content/posts/` 아래에 있는 파일(상대 경로)이어야 합니다.
+- `tags`에 `til`이 있으면 카드 위 라벨이 `TIL`로 표시됩니다 (시리즈 글이면 시리즈 라벨이 우선).
+- "약 n분" 읽기 시간은 본문 길이(한글 약 500자/분, 영문 약 200단어/분, 코드는 줄 수 기준)로 자동 계산됩니다.
 
 ### 날짜 형식 주의
 
