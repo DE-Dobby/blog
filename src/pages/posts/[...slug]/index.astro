@@ -208,6 +208,7 @@ const ogImage = ogImageUrl
     <hr class="my-8 border-dashed" />
 
     <AdjacentPostNav {prevPost} {nextPost} />
+    <div class="fab-clearance" aria-hidden="true"></div>
   </main>
   <Footer />
 </PostLayout>
@@ -689,3 +690,22 @@ const ogImage = ogImageUrl
     window.scrollTo({ left: 0, top: 0, behavior: "instant" })
   );
 </script>
+
+<style>
+  /* On narrow screens the floating buttons (BackToTop + the TOC FAB stacked
+     above it) sit over the last lines of the page. This spacer lets the post
+     navigation scroll clear of them. Wide screens have room beside the
+     48rem column, so they get no spacer. */
+  .fab-clearance {
+    display: none;
+  }
+  @media (max-width: 58rem) {
+    .fab-clearance {
+      display: block;
+      height: calc(var(--back-to-top-size) + 1.5rem);
+    }
+    :global(:root:has(#post-fab)) .fab-clearance {
+      height: calc(var(--back-to-top-size) + 3.5rem + 2.25rem);
+    }
+  }
+</style>
