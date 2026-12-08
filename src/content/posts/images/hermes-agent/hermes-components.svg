@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560" role="img" aria-labelledby="t d">
+  <title id="t">Hermes Agent 구성도</title>
+  <desc id="d">가운데 Agent Loop(모델 호출, 툴 실행, 결과 추가) 주변에 SQLite 기반 3계층 메모리, Tool Registry와 Toolset 필터, SKILL.md 스킬 저장소, Sub-Agent가 있고, 바깥의 Telegram, Discord, Slack, CLI 채널에서 요청이 들어온다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="558.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Hermes Agent 구성</text>
+  <rect class="box" x="200" y="64" width="110" height="40" rx="8"/>
+  <text class="s" x="255.0" y="89.0" text-anchor="middle">Telegram</text>
+  <rect class="box" x="330" y="64" width="110" height="40" rx="8"/>
+  <text class="s" x="385.0" y="89.0" text-anchor="middle">Discord</text>
+  <rect class="box" x="460" y="64" width="110" height="40" rx="8"/>
+  <text class="s" x="515.0" y="89.0" text-anchor="middle">Slack</text>
+  <rect class="box" x="590" y="64" width="110" height="40" rx="8"/>
+  <text class="s" x="645.0" y="89.0" text-anchor="middle">CLI</text>
+  <text class="s" x="24" y="90">입력 채널</text>
+  <ellipse class="acc" cx="440" cy="270" rx="150" ry="72"/>
+  <text class="b" x="440" y="252" text-anchor="middle">Agent Loop</text>
+  <text class="m" x="440" y="274" text-anchor="middle">모델 호출 → 툴 실행</text>
+  <text class="m" x="440" y="294" text-anchor="middle">→ 결과를 컨텍스트에 추가</text>
+  <rect class="warm" x="24" y="200" width="220" height="150" rx="8"/>
+  <text class="b" x="38" y="224">메모리 (SQLite)</text>
+  <rect class="box" x="38" y="236" width="192" height="30" rx="8"/>
+  <text class="m" x="134.0" y="256.0" text-anchor="middle">Long-term</text>
+  <rect class="box" x="38" y="272" width="192" height="30" rx="8"/>
+  <text class="m" x="134.0" y="292.0" text-anchor="middle">Working</text>
+  <rect class="box" x="38" y="308" width="192" height="30" rx="8"/>
+  <text class="m" x="134.0" y="328.0" text-anchor="middle">Episodic</text>
+  <rect class="box" x="636" y="190" width="220" height="170" rx="8"/>
+  <text class="b" x="650" y="214">툴</text>
+  <rect class="box" x="650" y="226" width="192" height="32" rx="8"/>
+  <text class="m" x="746.0" y="247.0" text-anchor="middle">Tool Registry</text>
+  <rect class="box" x="650" y="270" width="192" height="32" rx="8"/>
+  <text class="m" x="746.0" y="291.0" text-anchor="middle">Toolset 필터</text>
+  <rect class="box" x="650" y="314" width="192" height="32" rx="8"/>
+  <text class="m" x="746.0" y="335.0" text-anchor="middle">모델에 노출</text>
+  <rect class="box" x="120" y="420" width="250" height="90" rx="8"/>
+  <text class="s" x="134" y="444">Skill 저장소</text>
+  <text class="c" x="134" y="465">SKILL.md</text>
+  <text class="m" x="134" y="484">반복 작업을 스킬로 저장·재사용</text>
+  <rect class="box" x="510" y="420" width="250" height="90" rx="8"/>
+  <text class="s" x="524" y="444">Sub-Agent</text>
+  <text class="m" x="524" y="465">하위 작업을 맡겨</text>
+  <text class="m" x="524" y="484">결과만 돌려받음</text>
+  <path class="ln" d="M255,104 L440,196" marker-end="url(#ar)"/>
+  <path class="ln" d="M385,104 L440,196" marker-end="url(#ar)"/>
+  <path class="ln" d="M515,104 L440,196" marker-end="url(#ar)"/>
+  <path class="ln" d="M645,104 L440,196" marker-end="url(#ar)"/>
+  <path class="ln" d="M244,275 L288,272" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <path class="ln" d="M746,258 L746,270" marker-end="url(#ar)"/>
+  <path class="ln" d="M746,302 L746,314" marker-end="url(#ar)"/>
+  <path class="ln" d="M634,275 L592,272" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <path class="ln" d="M340,334 L270,418" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <path class="ln" d="M540,334 L620,418" marker-start="url(#ar)" marker-end="url(#ar)"/>
+</svg>

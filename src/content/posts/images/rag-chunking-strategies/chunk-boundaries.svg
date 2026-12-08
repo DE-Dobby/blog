@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="t d">
+  <title id="t">청킹 전략별 청크 경계 비교</title>
+  <desc id="d">같은 문서를 Fixed-size, Recursive, 문서 구조 기반, Semantic 방식으로 잘랐을 때의 경계 위치 비교. Fixed-size는 문장 중간을 자르고, Recursive는 문단에서, 구조 기반은 헤딩에서, Semantic은 주제가 바뀌는 지점에서 자른다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="498.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">같은 문서, 네 가지 청킹 경계</text>
+  <text class="f" x="24" y="78">Fixed-size</text>
+  <text class="m" x="24" y="98">길이마다 기계적으로</text>
+  <rect x="24" y="110" width="196" height="304" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="28" y="118" width="188" height="84.0" fill="#dbeafe" opacity="0.9"/>
+  <text class="m" x="216" y="164.0" text-anchor="end">chunk 1</text>
+  <rect x="28" y="202.0" width="188" height="84.0" fill="#fef3c7" opacity="0.9"/>
+  <path d="M24 202.0 H220" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="s" x="214" y="199.0" text-anchor="end">✂</text>
+  <text class="m" x="216" y="248.0" text-anchor="end">chunk 2</text>
+  <rect x="28" y="286" width="188" height="84.0" fill="#dcfce7" opacity="0.9"/>
+  <path d="M24 286 H220" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="s" x="214" y="283" text-anchor="end">✂</text>
+  <text class="m" x="216" y="332.0" text-anchor="end">chunk 3</text>
+  <rect x="28" y="370.0" width="188" height="36.0" fill="#ede9fe" opacity="0.9"/>
+  <path d="M24 370.0 H220" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="s" x="214" y="367.0" text-anchor="end">✂</text>
+  <text class="m" x="216" y="392.0" text-anchor="end">chunk 4</text>
+  <text class="s" x="36" y="134"># 1장 개요</text>
+  <rect x="36" y="150" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="36" y="174" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="36" y="222" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="36" y="254">## 1.2 배경</text>
+  <rect x="36" y="270" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="36" y="294" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="36" y="326"># 2장 방법론</text>
+  <rect x="36" y="342" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="36" y="366" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="36" y="390" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="f" x="236" y="78">Recursive</text>
+  <text class="m" x="236" y="98">문단 → 줄 → 공백 순</text>
+  <rect x="236" y="110" width="196" height="304" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="240" y="118" width="188" height="72" fill="#dbeafe" opacity="0.9"/>
+  <text class="m" x="428" y="158.0" text-anchor="end">chunk 1</text>
+  <rect x="240" y="190" width="188" height="48" fill="#fef3c7" opacity="0.9"/>
+  <path d="M236 190 H432" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="428" y="218.0" text-anchor="end">chunk 2</text>
+  <rect x="240" y="238" width="188" height="72" fill="#dcfce7" opacity="0.9"/>
+  <path d="M236 238 H432" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="428" y="278.0" text-anchor="end">chunk 3</text>
+  <rect x="240" y="310" width="188" height="96" fill="#ede9fe" opacity="0.9"/>
+  <path d="M236 310 H432" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="428" y="362.0" text-anchor="end">chunk 4</text>
+  <text class="s" x="248" y="134"># 1장 개요</text>
+  <rect x="248" y="150" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="248" y="174" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="248" y="222" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="248" y="254">## 1.2 배경</text>
+  <rect x="248" y="270" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="248" y="294" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="248" y="326"># 2장 방법론</text>
+  <rect x="248" y="342" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="248" y="366" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="248" y="390" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="f" x="448" y="78">문서 구조 기반</text>
+  <text class="m" x="448" y="98">헤딩 단위</text>
+  <rect x="448" y="110" width="196" height="304" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="452" y="118" width="188" height="120" fill="#dbeafe" opacity="0.9"/>
+  <text class="m" x="640" y="182.0" text-anchor="end">chunk 1</text>
+  <rect x="452" y="238" width="188" height="72" fill="#fef3c7" opacity="0.9"/>
+  <path d="M448 238 H644" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="640" y="278.0" text-anchor="end">chunk 2</text>
+  <rect x="452" y="310" width="188" height="96" fill="#dcfce7" opacity="0.9"/>
+  <path d="M448 310 H644" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="640" y="362.0" text-anchor="end">chunk 3</text>
+  <text class="s" x="460" y="134"># 1장 개요</text>
+  <rect x="460" y="150" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="460" y="174" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="460" y="222" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="460" y="254">## 1.2 배경</text>
+  <rect x="460" y="270" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="460" y="294" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="460" y="326"># 2장 방법론</text>
+  <rect x="460" y="342" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="460" y="366" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="460" y="390" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="f" x="660" y="78">Semantic</text>
+  <text class="m" x="660" y="98">주제 전환 지점</text>
+  <rect x="660" y="110" width="196" height="304" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="664" y="118" width="188" height="72" fill="#dbeafe" opacity="0.9"/>
+  <text class="m" x="852" y="158.0" text-anchor="end">chunk 1</text>
+  <rect x="664" y="190" width="188" height="120" fill="#fef3c7" opacity="0.9"/>
+  <path d="M660 190 H856" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="852" y="254.0" text-anchor="end">chunk 2</text>
+  <rect x="664" y="310" width="188" height="48" fill="#dcfce7" opacity="0.9"/>
+  <path d="M660 310 H856" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="852" y="338.0" text-anchor="end">chunk 3</text>
+  <rect x="664" y="358" width="188" height="48" fill="#ede9fe" opacity="0.9"/>
+  <path d="M660 358 H856" stroke="#2563eb" stroke-width="2" stroke-dasharray="0"/>
+  <text class="m" x="852" y="386.0" text-anchor="end">chunk 4</text>
+  <text class="s" x="672" y="134"># 1장 개요</text>
+  <rect x="672" y="150" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="672" y="174" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="672" y="222" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="672" y="254">## 1.2 배경</text>
+  <rect x="672" y="270" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="672" y="294" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="s" x="672" y="326"># 2장 방법론</text>
+  <rect x="672" y="342" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="672" y="366" width="128" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="672" y="390" width="110" height="8" rx="4" fill="#94a3b8"/>
+  <text class="m" x="24" y="448">Fixed-size(빨간 점선)는 문장 중간을 자르고, 나머지는 문단 · 헤딩 · 주제 전환처럼 의미 있는 지점에서 자른다.</text>
+  <text class="m" x="24" y="470">회색 막대 = 본문 문장, 빈 줄 = 문단 구분</text>
+</svg>

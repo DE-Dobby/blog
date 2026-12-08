@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="536" viewBox="0 0 880 536" role="img" aria-labelledby="t d">
+  <title id="t">Gravitino 계층 구조</title>
+  <desc id="d">Client Layer의 Spark, Flink, Trino, BI 툴이 Service Layer의 통합 카탈로그 서비스에 접근하고, Metalake 아래 테이블·파일·모델·메시지 큐 Catalog가 Catalog Layer의 실제 데이터 소스와 연결된다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="534.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Gravitino: 하나의 메타데이터 레이크</text>
+  <rect class="frame" x="20" y="56" width="840" height="90" rx="12"/>
+  <text class="f" x="36" y="82">Client Layer</text>
+  <rect class="box" x="200" y="78" width="140" height="50" rx="8"/>
+  <text class="s" x="270.0" y="108.0" text-anchor="middle">Spark</text>
+  <rect class="box" x="360" y="78" width="140" height="50" rx="8"/>
+  <text class="s" x="430.0" y="108.0" text-anchor="middle">Flink</text>
+  <rect class="box" x="520" y="78" width="140" height="50" rx="8"/>
+  <text class="s" x="590.0" y="108.0" text-anchor="middle">Trino</text>
+  <rect class="box" x="680" y="78" width="140" height="50" rx="8"/>
+  <text class="s" x="750.0" y="108.0" text-anchor="middle">BI 툴</text>
+  <rect class="frame" x="20" y="166" width="840" height="220" rx="12"/>
+  <text class="f" x="36" y="192">Service Layer</text>
+  <rect class="box" x="36" y="206" width="192" height="40" rx="8"/>
+  <text class="m" x="132.0" y="231.0" text-anchor="middle">통합 카탈로그 서비스</text>
+  <rect class="box" x="242" y="206" width="192" height="40" rx="8"/>
+  <text class="m" x="338.0" y="231.0" text-anchor="middle">권한 제어</text>
+  <rect class="box" x="448" y="206" width="192" height="40" rx="8"/>
+  <text class="m" x="544.0" y="231.0" text-anchor="middle">REST API</text>
+  <rect class="box" x="654" y="206" width="192" height="40" rx="8"/>
+  <text class="m" x="750.0" y="231.0" text-anchor="middle">메타데이터 저장소 연결</text>
+  <rect class="acc" x="360" y="262" width="160" height="40" rx="8"/>
+  <text class="s" x="440.0" y="287.0" text-anchor="middle">Metalake</text>
+  <rect class="ok" x="36" y="326" width="192" height="44" rx="8"/>
+  <text class="s" x="132.0" y="353.0" text-anchor="middle">테이블 Catalog</text>
+  <rect class="ok" x="242" y="326" width="192" height="44" rx="8"/>
+  <text class="s" x="338.0" y="353.0" text-anchor="middle">파일 Catalog</text>
+  <rect class="ok" x="448" y="326" width="192" height="44" rx="8"/>
+  <text class="s" x="544.0" y="353.0" text-anchor="middle">모델 Catalog</text>
+  <rect class="ok" x="654" y="326" width="192" height="44" rx="8"/>
+  <text class="s" x="750.0" y="353.0" text-anchor="middle">메시지 큐 Catalog</text>
+  <rect class="frame" x="20" y="406" width="840" height="96" rx="12"/>
+  <text class="f" x="148" y="430">Catalog Layer · 데이터 소스</text>
+  <rect class="warm" x="36" y="444" width="192" height="46" rx="8"/>
+  <text class="s" x="132.0" y="472.0" text-anchor="middle">RDBMS</text>
+  <rect class="warm" x="242" y="444" width="192" height="46" rx="8"/>
+  <text class="s" x="338.0" y="472.0" text-anchor="middle">Data Lake</text>
+  <rect class="warm" x="448" y="444" width="192" height="46" rx="8"/>
+  <text class="s" x="544.0" y="472.0" text-anchor="middle">메시지 큐</text>
+  <rect class="warm" x="654" y="444" width="192" height="46" rx="8"/>
+  <text class="s" x="750.0" y="472.0" text-anchor="middle">파일</text>
+  <text class="m" x="24" y="522">Gravitino 공식 문서를 참고해 다시 그림</text>
+  <path class="ln" d="M440,302 L132,324" marker-end="url(#ar)"/>
+  <path class="ln" d="M440,302 L338,324" marker-end="url(#ar)"/>
+  <path class="ln" d="M440,302 L544,324" marker-end="url(#ar)"/>
+  <path class="ln" d="M440,302 L750,324" marker-end="url(#ar)"/>
+  <path class="ln" d="M132,370 L132,442" marker-end="url(#ar)"/>
+  <path class="ln" d="M338,370 L338,442" marker-end="url(#ar)"/>
+  <path class="ln" d="M544,370 L544,442" marker-end="url(#ar)"/>
+  <path class="ln" d="M750,370 L750,442" marker-end="url(#ar)"/>
+  <path class="ln" d="M440,146 L440,204" marker-end="url(#ar)"/>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="t d">
+  <title id="t">ElasticJob 구조</title>
+  <desc id="d">비즈니스 로직과 ElasticJob 라이브러리를 내장한 애플리케이션 두 개가 ZooKeeper 레지스트리에 등록되고, 등록, 스케줄 트리거, 리더 선출, 샤딩, 실행, 장애 시 Failover 순으로 동작한다. 콘솔은 REST API로 ZooKeeper를 보고, 실행 이벤트와 로그는 별도 저장소에 쌓인다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="498.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">ElasticJob: 라이브러리 내장 + ZooKeeper 조율</text>
+  <rect class="box" x="30" y="70" width="240" height="110" rx="8"/>
+  <text class="b" x="44" y="94">애플리케이션 1</text>
+  <rect class="box" x="44" y="106" width="100" height="56" rx="8"/>
+  <text class="s" x="94.0" y="130.5" text-anchor="middle">비즈니스</text>
+  <text class="m" x="94.0" y="147.5" text-anchor="middle">로직</text>
+  <rect class="acc" x="154" y="106" width="104" height="56" rx="8"/>
+  <text class="s" x="206.0" y="130.5" text-anchor="middle">ElasticJob</text>
+  <text class="m" x="206.0" y="147.5" text-anchor="middle">라이브러리</text>
+  <rect class="box" x="30" y="200" width="240" height="110" rx="8"/>
+  <text class="b" x="44" y="224">애플리케이션 2</text>
+  <rect class="box" x="44" y="236" width="100" height="56" rx="8"/>
+  <text class="s" x="94.0" y="260.5" text-anchor="middle">비즈니스</text>
+  <text class="m" x="94.0" y="277.5" text-anchor="middle">로직</text>
+  <rect class="acc" x="154" y="236" width="104" height="56" rx="8"/>
+  <text class="s" x="206.0" y="260.5" text-anchor="middle">ElasticJob</text>
+  <text class="m" x="206.0" y="277.5" text-anchor="middle">라이브러리</text>
+  <rect class="warm" x="340" y="150" width="180" height="80" rx="8"/>
+  <text class="s" x="354" y="174">ZooKeeper</text>
+  <text class="m" x="354" y="195">레지스트리</text>
+  <text class="m" x="354" y="214">작업·인스턴스 상태</text>
+  <rect class="frame" x="600" y="56" width="256" height="330" rx="12"/>
+  <text class="f" x="616" y="82">작업 흐름</text>
+  <rect class="box" x="620" y="92" width="216" height="36" rx="8"/>
+  <text class="s" x="728.0" y="115.0" text-anchor="middle">등록</text>
+  <rect class="box" x="620" y="140" width="216" height="36" rx="8"/>
+  <text class="s" x="728.0" y="163.0" text-anchor="middle">스케줄 트리거</text>
+  <rect class="box" x="620" y="188" width="216" height="36" rx="8"/>
+  <text class="s" x="728.0" y="211.0" text-anchor="middle">리더 선출</text>
+  <rect class="box" x="620" y="236" width="216" height="36" rx="8"/>
+  <text class="s" x="728.0" y="259.0" text-anchor="middle">(리더가) 샤딩</text>
+  <rect class="box" x="620" y="284" width="216" height="36" rx="8"/>
+  <text class="s" x="728.0" y="307.0" text-anchor="middle">실행</text>
+  <rect class="ok" x="620" y="332" width="216" height="36" rx="8"/>
+  <text class="s" x="728.0" y="355.0" text-anchor="middle">장애 시 Failover</text>
+  <rect class="box" x="340" y="380" width="220" height="70" rx="8"/>
+  <text class="s" x="354" y="404">콘솔</text>
+  <text class="m" x="354" y="425">상태 조회 · 운영 작업</text>
+  <rect class="box" x="30" y="380" width="240" height="70" rx="8"/>
+  <text class="s" x="44" y="404">실행 이벤트 · 로그 저장소</text>
+  <text class="m" x="44" y="425">RDB 등</text>
+  <text class="m" x="24" y="482">ElasticJob 공식 문서를 참고해 다시 그림</text>
+  <path class="ln" d="M270,125 L338,190" marker-end="url(#ar)"/>
+  <text class="s" x="300" y="140">등록</text>
+  <path class="ln" d="M270,255 L338,190" marker-end="url(#ar)"/>
+  <path class="ln" d="M728,128 L728,138" marker-end="url(#ar)"/>
+  <path class="ln" d="M728,176 L728,186" marker-end="url(#ar)"/>
+  <path class="ln" d="M728,224 L728,234" marker-end="url(#ar)"/>
+  <path class="ln" d="M728,272 L728,282" marker-end="url(#ar)"/>
+  <path class="ln" d="M728,320 L728,330" marker-end="url(#ar)"/>
+  <path class="ln" d="M450,378 L450,232" marker-end="url(#ar)"/>
+  <text class="s" x="462" y="310">REST API</text>
+  <path class="ln dash" d="M150,310 L150,378" marker-end="url(#ar)"/>
+  <text class="s" x="162" y="350">실행 이벤트</text>
+</svg>

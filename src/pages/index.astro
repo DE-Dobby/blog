@@ -19,7 +19,13 @@ import config from "@/config";
 const locale = Astro.currentLocale ?? config.site.lang;
 
 const RECENT_COUNT = 6;
-const HERO_CHIPS = ["Apache Iceberg", "StarRocks", "Trino", "Kafka"];
+const HERO_CHIPS = [
+  "Lakehouse",
+  "Streaming",
+  "Query Engine",
+  "Data Platform",
+  "AI",
+];
 
 const posts = getSortedPosts(await getCollection("posts"));
 const seriesList = getSeriesList(posts);

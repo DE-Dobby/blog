@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img" aria-labelledby="t d">
+  <title id="t">Solaris Zones 구조</title>
+  <desc id="d">커널 하나와 장치들 위에 Global Zone이 하드웨어에 직접 접근하고, 가상 플랫폼과 장치 관리 계층 위의 Zone 1, Zone 2가 각자 프로그램, 네트워크 주소, 장치 접근, CPU·메모리 자원을 가진다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="478.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">OS 수준 가상화: Solaris Zones</text>
+  <rect class="acc" x="30" y="70" width="260" height="250" rx="8"/>
+  <text class="b" x="44" y="94">Global Zone</text>
+  <text class="m" x="44" y="115">사용자 프로그램</text>
+  <text class="m" x="44" y="134">시스템 프로그램</text>
+  <text class="m" x="44" y="153">CPU·메모리 자원</text>
+  <text class="m" x="44" y="172">하드웨어에 직접 접근</text>
+  <rect class="ok" x="320" y="70" width="260" height="170" rx="8"/>
+  <text class="b" x="334" y="94">Zone 1</text>
+  <text class="m" x="334" y="115">사용자·시스템 프로그램</text>
+  <text class="m" x="334" y="134">네트워크 주소</text>
+  <text class="m" x="334" y="153">장치 접근</text>
+  <text class="m" x="334" y="172">CPU·메모리 자원</text>
+  <rect class="ok" x="595" y="70" width="260" height="170" rx="8"/>
+  <text class="b" x="609" y="94">Zone 2</text>
+  <text class="m" x="609" y="115">사용자·시스템 프로그램</text>
+  <text class="m" x="609" y="134">네트워크 주소</text>
+  <text class="m" x="609" y="153">장치 접근</text>
+  <text class="m" x="609" y="172">CPU·메모리 자원</text>
+  <rect class="box" x="320" y="256" width="535" height="64" rx="8"/>
+  <text class="s" x="587.5" y="293.0" text-anchor="middle">가상 플랫폼 · 장치 관리</text>
+  <rect class="warm" x="30" y="336" width="825" height="56" rx="8"/>
+  <text class="b" x="442.5" y="369.0" text-anchor="middle">커널 하나 (Zone 관리 · 네트워크 주소)</text>
+  <rect class="box" x="30" y="404" width="825" height="40" rx="8"/>
+  <text class="s" x="442.5" y="429.0" text-anchor="middle">장치들</text>
+  <text class="m" x="24" y="462">공룡책(Operating System Concepts)을 참고해 다시 그림</text>
+</svg>

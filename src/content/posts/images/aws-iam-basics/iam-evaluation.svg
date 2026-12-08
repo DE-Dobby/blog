@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="316" viewBox="0 0 880 316" role="img" aria-labelledby="t d">
+  <title id="t">IAM 요청 평가 흐름</title>
+  <desc id="d">요청이 오면 먼저 명시적 Deny가 있는지 보고 있으면 거부한다. 없으면 일치하는 Allow가 있는지 보고 있으면 허용, 없으면 기본 거부(암묵적 Deny)한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="314.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">IAM 요청 평가: Deny 우선, 없으면 기본 거부</text>
+<g transform="translate(0,-90)">  <rect class="box" x="40" y="170" width="120" height="60" rx="8"/>
+  <text class="s" x="54" y="194">요청</text>
+  <text class="m" x="54" y="215">principal · action</text>
+  <path class="warm" d="M330,145.0 L440.0,200 L330,255.0 L220.0,200 Z"/>
+  <text class="s" x="330" y="196" text-anchor="middle">명시적 Deny가</text>
+  <text class="s" x="330" y="214" text-anchor="middle">있는가?</text>
+  <path class="warm" d="M600,145.0 L710.0,200 L600,255.0 L490.0,200 Z"/>
+  <text class="s" x="600" y="196" text-anchor="middle">일치하는 Allow가</text>
+  <text class="s" x="600" y="214" text-anchor="middle">있는가?</text>
+  <rect class="warm" x="270" y="310" width="120" height="50" rx="8"/>
+  <text class="b" x="330.0" y="340.0" text-anchor="middle">거부</text>
+  <rect class="ok" x="760" y="170" width="100" height="60" rx="8"/>
+  <text class="b" x="810.0" y="205.0" text-anchor="middle">허용</text>
+  <rect class="box" x="540" y="310" width="140" height="50" rx="8"/>
+  <text class="s" x="610.0" y="330.5" text-anchor="middle">기본 거부</text>
+  <text class="m" x="610.0" y="349.5" text-anchor="middle">암묵적 Deny</text>
+  <text class="m" x="24" y="388">Deny는 어디에 있든 Allow보다 우선한다. Allow가 하나도 맞지 않으면 기본값은 거부.</text>
+</g><g transform="translate(0,-90)">  <path class="ln" d="M160,200 L218,200" marker-end="url(#ar)"/>
+  <path class="ln" d="M441,200 L488,200" marker-end="url(#ar)"/>
+  <text class="s" x="464" y="190" text-anchor="middle">아니오</text>
+  <path class="ln" d="M330,256 L330,308" marker-end="url(#ar)"/>
+  <text class="s" x="342" y="286">예</text>
+  <path class="ln" d="M711,200 L758,200" marker-end="url(#ar)"/>
+  <text class="s" x="734" y="190" text-anchor="middle">예</text>
+  <path class="ln" d="M600,256 L600,308" marker-end="url(#ar)"/>
+  <text class="s" x="612" y="286">아니오</text>
+</g></svg>

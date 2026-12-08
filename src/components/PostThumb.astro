@@ -13,6 +13,9 @@ type Props = {
 const { post, label, size = "card", class: className } = Astro.props;
 const image = getPostImage(post);
 const isFeature = size === "feature";
+// Diagrams (SVG) are wide and full of labels: letterbox them on a light card
+// instead of cropping, so titles and edge labels stay visible.
+const isDiagram = image?.kind === "asset" && image.src.format === "svg";
 ---
 
 <div
@@ -32,7 +35,10 @@ const isFeature = size === "feature";
             ? "(min-width: 768px) 560px, 100vw"
             : "(min-width: 768px) 360px, 100vw"
         }
-        class="size-full object-cover"
+        class:list={[
+          "size-full",
+          isDiagram ? "bg-[#f8fafc] object-contain p-2" : "object-cover",
+        ]}
         loading={isFeature ? "eager" : "lazy"}
       />
     )

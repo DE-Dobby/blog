@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-labelledby="t d">
+  <title id="t">DolphinScheduler 구성도</title>
+  <desc id="d">사용자가 Web UI와 API Server로 워크플로를 정의하면 메타데이터 DB에 저장되고, Master 여러 대가 DAG 스케줄링과 의존성 체크를 해 Worker 여러 대에 태스크를 분배한다. Alert Server가 메일과 Slack으로 알리고, 모든 서버가 ZooKeeper Registry에 등록되어 장애 시 Failover된다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="468.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">DolphinScheduler: Master · Worker · Registry</text>
+  <rect class="box" x="24" y="70" width="120" height="56" rx="8"/>
+  <text class="s" x="84.0" y="103.0" text-anchor="middle">사용자</text>
+  <rect class="acc" x="190" y="64" width="200" height="68" rx="8"/>
+  <text class="s" x="204" y="88">Web UI / API Server</text>
+  <text class="m" x="204" y="109">워크플로 정의</text>
+  <rect class="warm" x="450" y="64" width="180" height="68" rx="8"/>
+  <text class="s" x="464" y="88">메타데이터 DB</text>
+  <text class="m" x="464" y="109">워크플로 · 이력</text>
+  <rect class="box" x="680" y="64" width="176" height="68" rx="8"/>
+  <text class="s" x="694" y="88">Alert Server</text>
+  <text class="m" x="694" y="109">메일 · Slack 알림</text>
+  <rect class="frame" x="24" y="170" width="380" height="150" rx="12"/>
+  <text class="f" x="40" y="196">Master × N</text>
+  <rect class="acc" x="40" y="206" width="166" height="90" rx="8"/>
+  <text class="s" x="54" y="230">Master 1</text>
+  <text class="m" x="54" y="251">DAG 스케줄링</text>
+  <text class="m" x="54" y="270">의존성 체크 · 분배</text>
+  <rect class="acc" x="220" y="206" width="166" height="90" rx="8"/>
+  <text class="s" x="234" y="230">Master 2</text>
+  <text class="m" x="234" y="251">DAG 스케줄링</text>
+  <text class="m" x="234" y="270">의존성 체크 · 분배</text>
+  <rect class="frame" x="476" y="170" width="380" height="150" rx="12"/>
+  <text class="f" x="492" y="196">Worker × N</text>
+  <rect class="ok" x="492" y="206" width="166" height="90" rx="8"/>
+  <text class="s" x="506" y="230">Worker 1</text>
+  <text class="m" x="506" y="251">태스크 실행</text>
+  <text class="m" x="506" y="270">Shell · Python · Spark</text>
+  <rect class="ok" x="672" y="206" width="166" height="90" rx="8"/>
+  <text class="s" x="686" y="230">Worker 2</text>
+  <text class="m" x="686" y="251">태스크 실행</text>
+  <text class="m" x="686" y="270">Shell · Python · Spark</text>
+  <rect class="warm" x="24" y="370" width="832" height="50" rx="8"/>
+  <text class="s" x="440.0" y="391.0" text-anchor="middle">Registry (ZooKeeper)</text>
+  <text class="m" x="440.0" y="409.0" text-anchor="middle">모든 서버 등록 · 장애 감지 시 Failover</text>
+  <text class="m" x="24" y="452">Worker 태스크 종류: Shell, Python, Spark, Flink, Hive, HTTP 등</text>
+  <path class="ln" d="M144,98 L188,98" marker-end="url(#ar)"/>
+  <path class="ln" d="M390,98 L448,98" marker-end="url(#ar)"/>
+  <path class="ln" d="M404,250 L474,250" marker-end="url(#ar)"/>
+  <text class="s" x="439" y="240" text-anchor="middle">분배</text>
+  <path class="ln dash" d="M300,170 L460,132" marker-end="url(#ar)"/>
+  <path class="ln" d="M780,170 L768,132" marker-end="url(#ar)"/>
+  <text class="s" x="790" y="156">알림 요청</text>
+  <path class="ln dash" d="M214,320 L214,368" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <path class="ln dash" d="M666,320 L666,368" marker-start="url(#ar)" marker-end="url(#ar)"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="t d">
+  <title id="t">인터럽트 처리 흐름</title>
+  <desc id="d">사용자 프로그램 실행 중 인터럽트가 발생하면 PC와 레지스터를 저장하고, 인터럽트 벡터로 서비스 루틴을 찾아 실행한 뒤 상태를 복구하고 원래 프로그램을 재개한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="328.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">인터럽트 처리 흐름</text>
+  <text class="s" x="30" y="70">사용자 프로그램</text>
+  <text class="s" x="30" y="200">운영체제 (커널)</text>
+  <rect class="box" x="30" y="84" width="150" height="60" rx="8"/>
+  <text class="s" x="44" y="108">프로그램 실행</text>
+  <text class="m" x="44" y="129">명령어 하나씩 진행</text>
+  <rect class="box" x="700" y="84" width="150" height="60" rx="8"/>
+  <text class="s" x="714" y="108">프로그램 재개</text>
+  <text class="m" x="714" y="129">저장한 지점부터</text>
+  <rect class="box" x="150" y="214" width="132" height="64" rx="8"/>
+  <text class="s" x="164" y="238">상태 저장</text>
+  <text class="m" x="164" y="259">PC · 레지스터</text>
+  <rect class="box" x="298" y="214" width="132" height="64" rx="8"/>
+  <text class="s" x="312" y="238">벡터 조회</text>
+  <text class="m" x="312" y="259">서비스 루틴 주소</text>
+  <rect class="acc" x="446" y="214" width="132" height="64" rx="8"/>
+  <text class="s" x="460" y="238">서비스 루틴</text>
+  <text class="m" x="460" y="259">인터럽트 처리</text>
+  <rect class="box" x="594" y="214" width="132" height="64" rx="8"/>
+  <text class="s" x="608" y="238">상태 복구</text>
+  <text class="m" x="608" y="259">PC · 레지스터</text>
+  <text class="m" x="24" y="312">외부 인터럽트(I/O 완료, 타이머 등)든 내부 인터럽트(트랩)든 같은 순서로 처리된다.</text>
+  <path class="ln dash" d="M24,170 L856,170"/>
+  <path class="ln" d="M282,246 L296,246" marker-end="url(#ar)"/>
+  <path class="ln" d="M430,246 L444,246" marker-end="url(#ar)"/>
+  <path class="ln" d="M578,246 L592,246" marker-end="url(#ar)"/>
+  <path class="ln" d="M180,130 L214,212" marker-end="url(#ar)"/>
+  <rect x="200" y="151" width="84" height="21" rx="5" fill="#f8fafc"/>
+  <text class="s" x="206" y="166">⚡ 인터럽트 발생</text>
+  <path class="ln" d="M678,214 L735,146" marker-end="url(#ar)"/>
+</svg>

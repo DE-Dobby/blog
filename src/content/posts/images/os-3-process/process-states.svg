@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-labelledby="t d">
+  <title id="t">프로세스 상태 전이도</title>
+  <desc id="d">New에서 승인되면 Ready, 스케줄러가 디스패치하면 Running, 인터럽트가 오면 다시 Ready, I/O나 이벤트를 기다리면 Waiting, 완료되면 Ready, 종료되면 Terminated가 된다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="468.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">프로세스 상태 전이</text>
+  <ellipse class="box" cx="130" cy="110" rx="82" ry="32"/>
+  <text class="b" x="130" y="115" text-anchor="middle">New</text>
+  <ellipse class="box" cx="750" cy="110" rx="82" ry="32"/>
+  <text class="b" x="750" y="115" text-anchor="middle">Terminated</text>
+  <ellipse class="box" cx="270" cy="260" rx="82" ry="32"/>
+  <text class="b" x="270" y="265" text-anchor="middle">Ready</text>
+  <ellipse class="acc" cx="610" cy="260" rx="82" ry="32"/>
+  <text class="b" x="610" y="265" text-anchor="middle">Running</text>
+  <ellipse class="box" cx="440" cy="400" rx="82" ry="32"/>
+  <text class="b" x="440" y="405" text-anchor="middle">Waiting</text>
+  <text class="m" x="24" y="456">공룡책(Operating System Concepts)을 참고해 다시 그림</text>
+  <path class="ln" d="M170,138 L228,232" marker-end="url(#ar)"/>
+  <text class="s" x="212" y="178">승인</text>
+  <path class="ln" d="M340,240 Q440,195 540,240" marker-end="url(#ar)"/>
+  <text class="s" x="440" y="206" text-anchor="middle">스케줄러 디스패치</text>
+  <path class="ln" d="M540,282 Q440,322 340,282" marker-end="url(#ar)"/>
+  <text class="s" x="440" y="330" text-anchor="middle">인터럽트</text>
+  <path class="ln" d="M660,234 L720,138" marker-end="url(#ar)"/>
+  <text class="s" x="700" y="182">종료</text>
+  <path class="ln" d="M600,292 L500,374" marker-end="url(#ar)"/>
+  <text class="s" x="566" y="350">I/O · 이벤트 대기</text>
+  <path class="ln" d="M380,374 L290,292" marker-end="url(#ar)"/>
+  <text class="s" x="314" y="350" text-anchor="end">I/O · 이벤트 완료</text>
+</svg>

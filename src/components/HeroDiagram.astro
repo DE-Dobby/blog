@@ -1,52 +1,229 @@
 ---
-// Simple lakehouse node diagram for the home hero. Colors come from theme
-// tokens so it follows light/dark mode.
-const nodes = [
-  { x: 70, y: 60, r: 11, label: "SOURCES", ly: 38 },
-  { x: 70, y: 200, r: 11, label: "INGEST", ly: 228 },
-  { x: 290, y: 60, r: 11, label: "STARROCKS", ly: 38 },
-  { x: 290, y: 200, r: 11, label: "TRINO", ly: 228 },
-  { x: 180, y: 40, r: 9, label: "CATALOG", ly: 22 },
-  { x: 180, y: 225, r: 9, label: "OBJECT STORAGE", ly: 252 },
-];
+// Home hero diagram: INGEST → PROCESS (batch, stream) → STORE (table,
+// catalog, storage) → SERVE (query, analytics, AI · agent). Colors come from
+// the --hd-* variables below, mapped to the site theme tokens for light/dark.
 ---
 
-<div class="bg-soft rounded-[18px] p-4">
+<div class="hero-diagram bg-soft rounded-[18px] p-4">
   <svg
-    viewBox="0 0 360 260"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 440 320"
     class="block h-auto w-full"
     role="img"
-    aria-label="데이터 소스에서 수집한 데이터를 Iceberg 테이블로 쌓고, 카탈로그와 오브젝트 스토리지 위에서 StarRocks와 Trino로 조회하는 구조"
+    aria-label="수집, 처리, 저장을 거쳐 조회·분석·AI로 이어지는 데이터 흐름"
     font-family="Pretendard Variable, Pretendard, system-ui, sans-serif"
-    font-size="11"
   >
-    <defs>
-      <linearGradient id="hero-node-gradient" x1="0" x2="1">
-        <stop offset="0" stop-color="#2563eb"></stop>
-        <stop offset="1" stop-color="#06b6d4"></stop>
-      </linearGradient>
-    </defs>
-    <g class="stroke-diagram-line" stroke-width="1.6" fill="none">
-      <path d="M70 72 L70 188" stroke-dasharray="3 4"></path>
-      <path d="M70 200 L180 130"></path>
-      <path d="M180 130 L290 60"></path>
-      <path d="M180 130 L290 200"></path>
-      <path d="M180 40 L180 130"></path>
-      <path d="M180 130 L180 225"></path>
-    </g>
-    <g fill="url(#hero-node-gradient)">
-      {nodes.map(n => <circle cx={n.x} cy={n.y} r={n.r} />)}
-      <circle cx="180" cy="130" r="22"></circle>
-    </g>
-    <g class="fill-diagram-label" font-weight="700" text-anchor="middle">
-      {
-        nodes.map(n => (
-          <text x={n.x} y={n.ly}>
-            {n.label}
-          </text>
-        ))
-      }
-      <text x="180" y="168">ICEBERG</text>
-    </g>
+    <defs
+      ><linearGradient id="hero-flow-grad" x1="0" x2="1" y1="0" y2="1"
+        ><stop offset="0" stop-color="#2563eb"></stop><stop
+          offset="1"
+          stop-color="#06b6d4"></stop></linearGradient
+      ><linearGradient id="hero-ai-grad" x1="0" x2="1" y1="0" y2="1"
+        ><stop offset="0" stop-color="#8b5cf6"></stop><stop
+          offset="1"
+          stop-color="#06b6d4"></stop></linearGradient
+      >
+      <marker
+        id="hero-arrow"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto"
+        ><path d="M0 0L8 4L0 8z" fill="var(--hd-acc)"></path></marker
+      ></defs
+    >
+    <g fill="var(--hd-dot)"
+      ><circle cx="40" cy="104" r="4"></circle><circle cx="54" cy="96" r="3"
+      ></circle><circle cx="30" cy="120" r="3"></circle><circle
+        cx="48"
+        cy="118"
+        r="5"></circle><circle cx="36" cy="200" r="4"></circle><circle
+        cx="52"
+        cy="214"
+        r="3"></circle><circle cx="30" cy="222" r="5"></circle></g
+    >
+    <g
+      stroke="var(--hd-acc)"
+      stroke-width="1.6"
+      fill="none"
+      marker-end="url(#hero-arrow)"
+    >
+      <path d="M66 110C90 110 92 112 108 112"></path><path
+        d="M66 212C90 212 92 210 108 210"></path>
+      <path d="M176 112C200 112 200 150 214 150"></path><path
+        d="M176 210C200 210 200 176 214 176"></path>
+      <path d="M316 140C334 140 334 70 350 70"></path><path d="M316 162H350"
+      ></path><path d="M316 184C334 184 334 254 350 254"></path></g
+    >
+    <rect
+      x="110"
+      y="86"
+      width="66"
+      height="52"
+      rx="12"
+      fill="var(--hd-node)"
+      stroke="var(--hd-nodeS)"></rect>
+    <g fill="var(--hd-acc)"
+      ><rect x="124" y="100" width="10" height="24" rx="2"></rect><rect
+        x="138"
+        y="106"
+        width="10"
+        height="18"
+        rx="2"></rect><rect x="152" y="96" width="10" height="28" rx="2"
+      ></rect></g
+    >
+    <rect
+      x="110"
+      y="184"
+      width="66"
+      height="52"
+      rx="12"
+      fill="var(--hd-node)"
+      stroke="var(--hd-nodeS)"></rect>
+    <path
+      d="M122 214c8-12 14 12 22 0s14 12 22 0"
+      stroke="var(--hd-acc2)"
+      stroke-width="3"
+      fill="none"
+      stroke-linecap="round"></path>
+    <rect
+      x="216"
+      y="104"
+      width="100"
+      height="116"
+      rx="18"
+      fill="url(#hero-flow-grad)"></rect>
+    <g stroke="#fff" stroke-opacity=".85" stroke-width="1.4" fill="none"
+      ><rect x="236" y="128" width="60" height="44" rx="4"></rect><path
+        d="M236 142H296M236 157H296M256 128V172M276 128V172"></path></g
+    >
+    <g fill="#fff" fill-opacity=".9"
+      ><rect x="240" y="186" width="52" height="6" rx="3"></rect><rect
+        x="246"
+        y="198"
+        width="40"
+        height="6"
+        rx="3"></rect></g
+    >
+    <rect
+      x="236"
+      y="40"
+      width="60"
+      height="38"
+      rx="10"
+      fill="var(--hd-node)"
+      stroke="var(--hd-nodeS)"></rect>
+    <g stroke="var(--hd-acc)" stroke-width="2" fill="none"
+      ><path d="M252 52h28M252 59h20M252 66h24"></path></g
+    >
+    <path d="M266 78V102" stroke="var(--hd-line)" stroke-width="1.4"></path>
+    <g transform="translate(236,240)"
+      ><ellipse
+        cx="30"
+        cy="8"
+        rx="30"
+        ry="8"
+        fill="var(--hd-node)"
+        stroke="var(--hd-nodeS)"></ellipse><path
+        d="M0 8v22c0 4.4 13.4 8 30 8s30-3.6 30-8V8"
+        fill="var(--hd-node)"
+        stroke="var(--hd-nodeS)"></path><path
+        d="M0 19c0 4.4 13.4 8 30 8s30-3.6 30-8"
+        fill="none"
+        stroke="var(--hd-nodeS)"></path></g
+    >
+    <path d="M266 220V240" stroke="var(--hd-line)" stroke-width="1.4"></path>
+    <rect
+      x="352"
+      y="48"
+      width="70"
+      height="44"
+      rx="12"
+      fill="var(--hd-node)"
+      stroke="var(--hd-nodeS)"></rect>
+    <circle
+      cx="383"
+      cy="67"
+      r="9"
+      stroke="var(--hd-acc)"
+      stroke-width="3"
+      fill="none"></circle><path
+      d="M389 73l8 8"
+      stroke="var(--hd-acc)"
+      stroke-width="3"
+      stroke-linecap="round"></path>
+    <rect
+      x="352"
+      y="140"
+      width="70"
+      height="44"
+      rx="12"
+      fill="var(--hd-node)"
+      stroke="var(--hd-nodeS)"></rect>
+    <g fill="var(--hd-acc2)"
+      ><rect x="368" y="166" width="7" height="9" rx="2"></rect><rect
+        x="379"
+        y="157"
+        width="7"
+        height="18"
+        rx="2"></rect><rect x="390" y="150" width="7" height="25" rx="2"
+      ></rect><rect x="401" y="160" width="7" height="15" rx="2"></rect></g
+    >
+    <rect
+      x="348"
+      y="226"
+      width="78"
+      height="56"
+      rx="14"
+      fill="var(--hd-node)"
+      stroke="url(#hero-ai-grad)"
+      stroke-width="2"></rect>
+    <g transform="translate(380,254) scale(1.25)"
+      ><path
+        d="M0 -11 C1.5 -3 3 -1.5 11 0 C3 1.5 1.5 3 0 11 C-1.5 3 -3 1.5 -11 0 C-3 -1.5 -1.5 -3 0 -11Z"
+        fill="url(#hero-ai-grad)"></path><path
+        d="M9 -10 C9.5 -7.5 10.5 -6.5 13 -6 C10.5 -5.5 9.5 -4.5 9 -2 C8.5 -4.5 7.5 -5.5 5 -6 C7.5 -6.5 8.5 -7.5 9 -10Z"
+        fill="url(#hero-ai-grad)"></path></g
+    >
+    <text
+      x="387"
+      y="300"
+      text-anchor="middle"
+      font-size="9.5"
+      font-weight="700"
+      fill="var(--hd-mut)"
+      letter-spacing="1">AI · AGENT</text
+    >
+    <g
+      font-size="10"
+      font-weight="700"
+      fill="var(--hd-mut)"
+      letter-spacing="1.2"
+      text-anchor="middle"
+      ><text x="44" y="300">INGEST</text><text x="143" y="300">PROCESS</text
+      ><text x="266" y="300">STORE</text><text x="387" y="30">SERVE</text></g
+    >
   </svg>
 </div>
+
+<style>
+  .hero-diagram {
+    --hd-fg: var(--foreground);
+    --hd-acc: var(--accent);
+    --hd-acc2: var(--accent-2);
+    --hd-node: #ffffff;
+    --hd-nodeS: #bfd3f5;
+    --hd-line: #cbd5e1;
+    --hd-dot: #93b4ea;
+    --hd-mut: #64748b;
+  }
+  :global([data-theme="dark"]) .hero-diagram {
+    --hd-node: #0c1529;
+    --hd-nodeS: #25406f;
+    --hd-line: #334155;
+    --hd-dot: #3b5b8f;
+    --hd-mut: #8aa0bd;
+  }
+</style>
