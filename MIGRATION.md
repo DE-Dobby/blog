@@ -23,6 +23,7 @@ modDatetime: 2023-05-01T10:00:00+09:00 # velog 마지막 수정일 (선택)
 tags:
   - iceberg
   - data-lakehouse
+topic: "레이크하우스·테이블 포맷" # 필수, 아래 6개 중 하나
 canonicalURL: "https://velog.io/@<velog-id>/<velog-slug>" # 선택, 아래 참고
 draft: false # true면 빌드에서 제외
 featured: false # true면 홈의 '주요 글'에 크게 표시 (가장 최근 featured 글 1개)
@@ -36,6 +37,7 @@ seriesOrder: 1 # 선택, 시리즈 안에서의 순번 (1부터)
 | ------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `title`                  | ✅   | 글 제목                                                                                                                           |
 | `description`            | ✅   | 요약. velog의 "소개" 문구를 그대로 써도 됩니다                                                                                    |
+| `topic`                  | ✅   | 글의 주제. 아래 [주제(topic)](#주제topic) 6개 값 중 하나. 블로그 안내 같은 메타 글만 `null`                                       |
 | `pubDatetime`            | ✅   | **원래 작성일.** 이 값으로 정렬·표시·RSS `pubDate`가 정해집니다                                                                   |
 | `modDatetime`            |      | 수정일. `pubDatetime`보다 늦으면 "수정일"로 표시되고 RSS `pubDate`로 쓰입니다. 이전 작업 자체는 수정으로 치지 않으려면 생략하세요 |
 | `tags`                   |      | 생략 시 `others`. 한글 태그도 가능하지만 영문 소문자·하이픈을 권장합니다                                                          |
@@ -48,11 +50,29 @@ seriesOrder: 1 # 선택, 시리즈 안에서의 순번 (1부터)
 | `seriesOrder`            |      | 시리즈 안의 순번(양의 정수). 카드에 `시리즈명 · 01`처럼 표시됩니다. 생략하면 작성일 순으로 정렬됩니다                           |
 | `ogImage`                |      | 카드 썸네일과 OG 이미지. 글 기준 상대 경로(`./assets/cover.png`), `public/` 기준 절대 경로(`/images/x.png`) 또는 URL           |
 
+### 주제(topic)
+
+`topic`은 **필수**이며 아래 6개 값 중 하나만 쓸 수 있습니다. 철자가 다르거나 빠지면 빌드가 실패합니다
+(가운뎃점은 `·`, U+00B7).
+
+| 값                         | 목록 URL                        |
+| -------------------------- | ------------------------------- |
+| `레이크하우스·테이블 포맷` | `/blog/posts/topic/lakehouse/`  |
+| `스트리밍·Kafka`           | `/blog/posts/topic/streaming/`  |
+| `배치·처리 엔진`           | `/blog/posts/topic/batch/`      |
+| `오케스트레이션·운영`      | `/blog/posts/topic/orchestration/` |
+| `AI`                       | `/blog/posts/topic/ai/`         |
+| `CS 노트`                  | `/blog/posts/topic/cs/`         |
+
+- 글 목록(`/blog/posts/`) 위의 주제 버튼(전체 + 6개)으로 해당 주제 글만 모아 볼 수 있습니다.
+- 블로그 안내처럼 어느 주제에도 속하지 않는 글은 `topic: null`로 둡니다. 이 경우 "전체"에만 나오고 카드 라벨이 없습니다.
+- 주제를 추가·변경하려면 `src/utils/topics.ts`의 `TOPIC_NAMES`와 `TOPIC_SLUGS`를 함께 고칩니다.
+
 ### 썸네일과 읽기 시간
 
 - 카드 썸네일은 `ogImage` → 본문의 첫 이미지 순서로 고르고, 둘 다 없으면 글 제목이 들어간 어두운 기본 썸네일을 씁니다. 글마다 따로 손댈 필요는 없습니다.
   본문 이미지를 썸네일로 쓰려면 URL이거나 `src/content/posts/` 아래에 있는 파일(상대 경로)이어야 합니다.
-- `tags`에 `til`이 있으면 카드 위 라벨이 `TIL`로 표시됩니다 (시리즈 글이면 시리즈 라벨이 우선).
+- 카드 위 라벨(eyebrow)은 시리즈 글이면 `시리즈명 · 0N`, 아니면 `topic` 값입니다. `topic: null`인 글은 라벨이 없습니다.
 - "약 n분" 읽기 시간은 본문 길이(한글 약 500자/분, 영문 약 200단어/분, 코드는 줄 수 기준)로 자동 계산됩니다.
 
 ### 날짜 형식 주의
@@ -64,8 +84,8 @@ seriesOrder: 1 # 선택, 시리즈 안에서의 순번 (1부터)
 
 ## 본문 이전 시 체크리스트
 
-- velog 이미지(`velog.velcdn.com/...`)는 외부 링크로 그대로 둬도 되지만, 장기적으로는
-  `src/content/posts/<slug>/` 또는 `src/assets/`로 내려받아 상대 경로로 바꾸는 것을 권장합니다.
+- velog 이미지(`velog.velcdn.com/...`)는 내려받아 `src/content/posts/images/<slug>/`에 두고
+  `![설명](./images/<slug>/<name>.png)`처럼 상대 경로로 참조합니다 (빌드 시 최적화되고, 깨진 경로는 빌드 오류가 납니다).
 - 본문 첫 줄의 `# 제목`은 지우세요 (제목은 frontmatter `title`로 렌더링됩니다).
 - 글 안의 다른 velog 글 링크는 새 URL(`/blog/posts/<slug>/`)로 바꿔 주세요.
 - 코드 블록 언어 지정(` ```python `)은 그대로 동작합니다.

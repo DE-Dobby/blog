@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostCard from "./PostCard.astro";
+import EmptyState from "./EmptyState.astro";
+import type { Series } from "@/utils/series";
+
+type Props = {
+  posts: CollectionEntry<"posts">[];
+  seriesList: Series[];
+};
+
+const { posts, seriesList } = Astro.props;
+---
+
+{
+  posts.length > 0 ? (
+    <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+      {posts.map(post => (
+        <PostCard post={post} seriesList={seriesList} />
+      ))}
+    </div>
+  ) : (
+    <EmptyState>
+      아직 이 주제의 글이 없습니다. 글이 올라오면 이곳에 모아 둘게요.
+    </EmptyState>
+  )
+}

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="650" viewBox="0 0 880 650" role="img" aria-labelledby="t d">
+  <title id="t">Producer → Broker → Consumer 구간별로 작동하는 설정</title>
+  <desc id="d">Producer의 Accumulator와 Sender, Broker의 파티션과 Group Coordinator, Consumer의 Fetcher·poll 루프·Heartbeat 스레드 사이에서 각 설정이 어디에 작동하는지 표시한 그림</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="648.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Producer → Broker → Consumer: 설정이 작동하는 지점</text>
+
+  <!-- Producer -->
+  <rect class="frame" x="20" y="56" width="840" height="136" rx="12"/>
+  <text class="f" x="36" y="82">Producer</text>
+  <rect class="box" x="36" y="96" width="140" height="80" rx="8"/>
+  <text class="b" x="50" y="122">send()</text>
+  <text class="m" x="50" y="142">버퍼가 가득 차면 대기</text>
+  <text class="c" x="50" y="162">max.block.ms</text>
+  <rect class="acc" x="216" y="96" width="250" height="80" rx="8"/>
+  <text class="b" x="230" y="122">Accumulator (버퍼)</text>
+  <text class="c" x="230" y="144">buffer.memory</text>
+  <text class="c" x="230" y="164">batch.size</text>
+  <rect class="acc" x="506" y="96" width="338" height="80" rx="8"/>
+  <text class="b" x="520" y="122">Sender (I/O 스레드)</text>
+  <text class="c" x="520" y="144">linger.ms · retries</text>
+  <text class="c" x="520" y="164">delivery.timeout.ms</text>
+  <path class="ln" d="M176,136 L214,136" marker-end="url(#ar)"/>
+  <path class="ln" d="M466,136 L504,136" marker-end="url(#ar)"/>
+
+  <g transform="translate(0,30)">
+  <!-- Broker -->
+  <rect class="frame" x="20" y="246" width="840" height="130" rx="12"/>
+  <text class="f" x="36" y="272">Broker</text>
+  <rect class="box" x="36" y="286" width="330" height="74" rx="8"/>
+  <text class="b" x="50" y="312">Group Coordinator</text>
+  <text class="m" x="50" y="334">컨슈머 그룹 멤버 생존 확인 · 리밸런스</text>
+  <rect class="box" x="506" y="286" width="338" height="74" rx="8"/>
+  <text class="b" x="520" y="312">토픽 파티션 로그</text>
+  <rect class="blk" x="520" y="324" width="96" height="22" rx="3"/>
+  <rect class="blk" x="622" y="324" width="96" height="22" rx="3"/>
+  <rect class="blk" x="724" y="324" width="96" height="22" rx="3"/>
+  <text class="m" x="568" y="340" text-anchor="middle">Partition 0</text>
+  <text class="m" x="670" y="340" text-anchor="middle">Partition 1</text>
+  <text class="m" x="772" y="340" text-anchor="middle">Partition 2</text>
+
+  <!-- Consumer -->
+  <rect class="frame" x="20" y="426" width="840" height="150" rx="12"/>
+  <text class="f" x="36" y="452">Consumer</text>
+  <rect class="acc" x="36" y="464" width="330" height="96" rx="8"/>
+  <text class="b" x="50" y="490">Heartbeat 스레드 (백그라운드)</text>
+  <text class="c" x="50" y="514">heartbeat.interval.ms</text>
+  <text class="m" x="50" y="536">보통 session.timeout.ms의 1/3</text>
+  <rect class="acc" x="420" y="464" width="200" height="96" rx="8"/>
+  <text class="b" x="434" y="490">Fetcher</text>
+  <text class="c" x="434" y="512">fetch.min.bytes</text>
+  <text class="c" x="434" y="530">fetch.max.bytes</text>
+  <text class="c" x="434" y="548">fetch.max.wait.ms</text>
+  <rect class="acc" x="652" y="464" width="192" height="96" rx="8"/>
+  <text class="b" x="666" y="490">poll() 루프</text>
+  <text class="c" x="666" y="512">max.poll.records</text>
+  <text class="c" x="666" y="530">max.poll.interval.ms</text>
+  <path class="ln" d="M620,512 L650,512" marker-end="url(#ar)"/>
+
+  <text class="m" x="24" y="602">session.timeout.ms 안에 heartbeat가 없거나, max.poll.interval.ms 안에 poll()이 호출되지 않으면 리밸런스가 일어난다.</text>
+  <!-- Broker -> Consumer -->
+  <path class="ln" d="M560,360 L560,462" marker-end="url(#ar)"/>
+  <text class="s" x="574" y="396">fetch 요청/응답</text>
+  <text class="c" x="574" y="414">request.timeout.ms</text>
+  <path class="ln" d="M200,462 L200,362" marker-end="url(#ar)"/>
+  <text class="s" x="214" y="396">heartbeat</text>
+  <text class="c" x="214" y="414">session.timeout.ms</text>
+
+  </g>
+  <!-- Sender -> Broker -->
+  <path class="ln" d="M675,176 L675,314" marker-end="url(#ar)"/>
+  <text class="s" x="690" y="222">produce 요청</text>
+  <text class="c" x="690" y="242">max.request.size</text>
+  <text class="c" x="690" y="260">request.timeout.ms</text>
+
+</svg>

@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
+import { TOPIC_NAMES } from "@/utils/topics";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -18,6 +19,9 @@ const posts = defineCollection({
       // by `seriesOrder` (falls back to publish date).
       series: z.string().trim().min(1).optional(),
       seriesOrder: z.number().int().positive().optional(),
+      // Required: one of the fixed topics in src/utils/topics.ts, or an
+      // explicit `null` for site/meta posts (no topic, no card eyebrow).
+      topic: z.enum(TOPIC_NAMES).nullable(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
       ogImage: image().or(z.string()).optional(),

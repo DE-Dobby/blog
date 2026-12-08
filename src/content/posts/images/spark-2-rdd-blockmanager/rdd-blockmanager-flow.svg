@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="620" viewBox="0 0 880 620" role="img" aria-labelledby="t d">
+  <title id="t">파일 블록이 RDD 파티션이 되어 BlockManager에 저장되기까지</title>
+  <desc id="d">저장소의 파일 블록을 Executor의 Task가 읽어 Partition으로 처리하고, cache 시 BlockManager의 MemoryStore·DiskStore에 저장한 뒤 Driver의 BlockManagerMaster에 위치를 보고하는 흐름</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.2; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="618.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">파일 블록 → RDD Partition → BlockManager</text>
+
+  <!-- Storage -->
+  <rect class="frame" x="20" y="56" width="300" height="160" rx="12"/>
+  <text class="f" x="36" y="82">HDFS / S3 / Local FS</text>
+  <rect class="blk" x="40" y="100" width="65" height="40"/>
+  <rect class="blk" x="105" y="100" width="65" height="40"/>
+  <rect class="blk" x="170" y="100" width="65" height="40"/>
+  <rect class="blk" x="235" y="100" width="65" height="40"/>
+  <text class="s" x="72.5" y="125" text-anchor="middle">블록 1</text>
+  <text class="s" x="137.5" y="125" text-anchor="middle">블록 2</text>
+  <text class="s" x="202.5" y="125" text-anchor="middle">블록 3</text>
+  <text class="s" x="267.5" y="125" text-anchor="middle">블록 4</text>
+  <text class="m" x="40" y="166">파일을 블록(기본 128 MB)으로 분할</text>
+  <text class="m" x="40" y="186">InputFormat이 블록 단위 InputSplit 생성</text>
+
+  <!-- Driver -->
+  <rect class="frame" x="360" y="56" width="500" height="200" rx="12"/>
+  <text class="f" x="376" y="82">Driver JVM</text>
+  <rect class="box" x="380" y="94" width="220" height="66" rx="8"/>
+  <text class="b" x="394" y="120">textFile() → HadoopRDD</text>
+  <text class="m" x="394" y="142">InputSplit 1개 = Partition 1개</text>
+  <rect class="box" x="380" y="172" width="220" height="66" rx="8"/>
+  <text class="b" x="394" y="198">DAGScheduler</text>
+  <text class="m" x="394" y="220">→ TaskScheduler가 Task 생성</text>
+  <rect class="acc" x="620" y="94" width="220" height="144" rx="8"/>
+  <text class="b" x="634" y="120">BlockManagerMaster</text>
+  <text class="m" x="634" y="141">블록 위치·메타데이터 "주소록"</text>
+  <text class="c" x="634" y="166">rdd_0_0 → Executor 1</text>
+  <text class="c" x="634" y="186">rdd_0_1 → Executor 2</text>
+  <text class="m" x="634" y="214">실제 데이터는 보관하지 않음</text>
+
+  <!-- Executor 1 -->
+  <rect class="frame" x="20" y="330" width="410" height="230" rx="12"/>
+  <text class="f" x="36" y="356">Executor 1</text>
+  <rect class="box" x="36" y="370" width="150" height="76" rx="8"/>
+  <text class="b" x="50" y="394">Task</text>
+  <text class="m" x="50" y="414">Partition 0 처리</text>
+  <text class="m" x="50" y="432">map · filter</text>
+  <text class="s" x="36" y="474">③ cache() · persist()</text>
+  <text class="m" x="36" y="493">→ BlockManager에 저장</text>
+  <path class="ln" d="M186,418 L216,428" marker-end="url(#ar)"/>
+  <rect class="acc" x="206" y="370" width="208" height="174" rx="8"/>
+  <text class="b" x="220" y="393">BlockManager</text>
+  <rect class="box" x="220" y="404" width="180" height="58" rx="6"/>
+  <text class="b" x="232" y="427">MemoryStore</text>
+  <text class="c" x="232" y="449">rdd_0_0</text><text class="m" x="296" y="449">Heap / Off-Heap</text>
+  <rect class="box" x="220" y="472" width="180" height="58" rx="6"/>
+  <text class="b" x="232" y="495">DiskStore</text>
+  <text class="m" x="232" y="516">로컬 디스크 (메모리 부족 시)</text>
+
+  <!-- Executor 2 -->
+  <rect class="frame" x="450" y="330" width="410" height="230" rx="12"/>
+  <text class="f" x="466" y="356">Executor 2</text>
+  <rect class="box" x="466" y="370" width="150" height="76" rx="8"/>
+  <text class="b" x="480" y="394">Task</text>
+  <text class="m" x="480" y="414">Partition 1 처리</text>
+  <text class="m" x="480" y="432">map · filter</text>
+  <path class="ln" d="M616,418 L646,428" marker-end="url(#ar)"/>
+  <rect class="acc" x="636" y="370" width="208" height="174" rx="8"/>
+  <text class="b" x="650" y="393">BlockManager</text>
+  <rect class="box" x="650" y="404" width="180" height="58" rx="6"/>
+  <text class="b" x="662" y="427">MemoryStore</text>
+  <text class="c" x="662" y="449">rdd_0_1</text><text class="m" x="726" y="449">Heap / Off-Heap</text>
+  <rect class="box" x="650" y="472" width="180" height="58" rx="6"/>
+  <text class="b" x="662" y="495">DiskStore</text>
+  <text class="m" x="662" y="516">로컬 디스크 (메모리 부족 시)</text>
+
+  <!-- ① Task 분배 -->
+  <path class="ln" d="M490,238 L490,290 L260,290 L260,328" marker-end="url(#ar)"/>
+  <path class="ln" d="M490,290 L560,290 L560,328" marker-end="url(#ar)"/>
+  <text class="s" x="276" y="282">① Task 분배</text>
+  <!-- ② 블록 읽기 -->
+  <path class="ln" d="M111,216 L111,368" marker-end="url(#ar)"/>
+  <text class="s" x="122" y="282">② 블록 읽기</text>
+  <!-- ④ 위치 보고 -->
+  <path class="ln" d="M740,370 L740,240" marker-end="url(#ar)"/>
+  <text class="s" x="730" y="284" text-anchor="end">④ updateBlockInfo()</text>
+  <text class="m" x="730" y="302" text-anchor="end">블록 위치 보고</text>
+  <!-- ⑤ 블록 전송 -->
+  <path class="ln" d="M414,534 L634,534" stroke-dasharray="5 4" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text class="s" x="525" y="524" text-anchor="middle">⑤ BlockTransferService</text>
+
+  <text class="m" x="24" y="592">Driver는 위치만 기록하고, 실제 데이터는 각 Executor의 BlockManager(메모리·디스크)에 있다.</text>
+</svg>

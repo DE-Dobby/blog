@@ -24,7 +24,7 @@ export function readingTimeLabel(post: CollectionEntry<"posts">): string {
 
 /**
  * Small uppercase label above a post title: "<series> · 03" for series posts,
- * "TIL" for posts tagged til, otherwise the first meaningful tag.
+ * otherwise the post's topic. Posts with `topic: null` get no label.
  */
 export function getEyebrow(
   post: CollectionEntry<"posts">,
@@ -32,7 +32,5 @@ export function getEyebrow(
 ): string | undefined {
   const series = seriesList.find(s => s.name === post.data.series);
   if (series) return `${series.name} · ${pad2(getSeriesIndex(series, post))}`;
-  const tags = post.data.tags.map(t => t.toLowerCase());
-  if (tags.includes("til")) return "TIL";
-  return post.data.tags.find(t => t !== "others");
+  return post.data.topic ?? undefined;
 }
