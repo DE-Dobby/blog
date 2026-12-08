@@ -28,7 +28,9 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [{ name: "github", url: "https://github.com/DE-Dobby" }],
+  socials: [
+    { name: "github", url: "https://github.com/DE-Dobby", linkTitle: "GitHub" },
+  ],
   shareLinks: [
     { name: "x", url: "https://x.com/intent/post?url=" },
     { name: "linkedin", url: "https://www.linkedin.com/sharing/share-offsite/?url=" },

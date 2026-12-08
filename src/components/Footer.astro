@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
+import LogoMark from "@/components/LogoMark.astro";
 
 type Props = {
   noMarginTop?: boolean;
@@ -11,18 +12,18 @@ type Props = {
 const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
-const currentYear = new Date().getFullYear();
 
-const links = [
-  { label: "RSS", href: getAssetPath("rss.xml") },
-  { label: "태그", href: getRelativeLocaleUrl(locale, "tags") },
-  ...(config.features.showArchives
-    ? [{ label: "아카이브", href: getRelativeLocaleUrl(locale, "archives") }]
-    : []),
-  ...(config.site.profile
-    ? [{ label: "GitHub", href: config.site.profile, external: true }]
-    : []),
+const links: { label: string; href: string; external?: boolean }[] = [
+  { label: "글", href: getRelativeLocaleUrl(locale, "posts") },
+  { label: "시리즈", href: getRelativeLocaleUrl(locale, "series") },
   { label: "소개", href: getRelativeLocaleUrl(locale, "about") },
+  { label: "RSS", href: getAssetPath("rss.xml") },
+  { label: "GitHub", href: "https://github.com/DE-Dobby", external: true },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/%EB%8C%80%EC%84%B1-%EA%B9%80-700a62360",
+    external: true,
+  },
 ];
 ---
 
@@ -35,26 +36,35 @@ const links = [
   {...attrs}
 >
   <div
-    class="site-layout text-muted-foreground flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between"
+    class="site-layout flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
   >
-    <span>© {currentYear} {config.site.author} · Data engineering notes</span>
-    <ul class="flex flex-wrap items-center gap-x-1">
-      {
-        links.map((link, i) => (
-          <li class="flex items-center gap-x-1">
-            {i > 0 && <span aria-hidden="true">·</span>}
-            <a
-              href={link.href}
-              class="hover:text-accent"
-              {...("external" in link && link.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <a
+      href={getRelativeLocaleUrl(locale, "")}
+      class="flex shrink-0 items-center gap-2 text-sm font-bold whitespace-nowrap"
+    >
+      <LogoMark id="footer" class="size-[20px]" />
+      <span>Dobby<span class="text-accent">.log</span></span>
+    </a>
+    <nav aria-label="Footer">
+      <ul
+        class="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]"
+      >
+        {
+          links.map(link => (
+            <li>
+              <a
+                href={link.href}
+                class="hover:text-accent transition-colors"
+                {...(link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </footer>
