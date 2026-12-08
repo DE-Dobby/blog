@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="t d">
+  <title id="t">Hadoop 1.0 MapReduce와 Hadoop 2.0 YARN 구조 비교</title>
+  <desc id="d">Hadoop 1.0은 JobTracker 하나가 리소스 관리와 Job 관리를 모두 맡고 TaskTracker는 고정된 Map·Reduce 슬롯을 가진다. Hadoop 2.0 YARN은 ResourceManager가 리소스를 관리하고, Job마다 ApplicationMaster가 생기며, NodeManager는 Map·Reduce 구분 없는 컨테이너를 띄운다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="498.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Hadoop 1.0 → 2.0: JobTracker에서 YARN으로</text>
+  <rect class="frame" x="20" y="56" width="410" height="420" rx="12"/>
+  <text class="f" x="36" y="82">Hadoop 1.0 (MapReduce v1)</text>
+  <rect class="acc" x="36" y="100" width="378" height="76" rx="8"/>
+  <text class="b" x="50" y="124">JobTracker (단일 마스터)</text>
+  <text class="m" x="50" y="145">리소스 관리 + Job 스케줄링·관제를 혼자 담당</text>
+  <rect class="box" x="36" y="230" width="118" height="150" rx="8"/>
+  <text class="b" x="50" y="254">TaskTracker</text>
+  <rect class="blk" x="46" y="262" width="98" height="24" rx="5"/>
+  <text class="m" x="95" y="279" text-anchor="middle">Map 슬롯</text>
+  <rect class="blk" x="46" y="292" width="98" height="24" rx="5"/>
+  <text class="m" x="95" y="309" text-anchor="middle">Map 슬롯</text>
+  <rect class="warm" x="46" y="322" width="98" height="24" rx="5"/>
+  <text class="m" x="95" y="339" text-anchor="middle">Reduce 슬롯</text>
+  <rect class="warm" x="46" y="352" width="98" height="24" rx="5"/>
+  <text class="m" x="95" y="369" text-anchor="middle">Reduce 슬롯</text>
+  <rect class="box" x="166" y="230" width="118" height="150" rx="8"/>
+  <text class="b" x="180" y="254">TaskTracker</text>
+  <rect class="blk" x="176" y="262" width="98" height="24" rx="5"/>
+  <text class="m" x="225" y="279" text-anchor="middle">Map 슬롯</text>
+  <rect class="blk" x="176" y="292" width="98" height="24" rx="5"/>
+  <text class="m" x="225" y="309" text-anchor="middle">Map 슬롯</text>
+  <rect class="warm" x="176" y="322" width="98" height="24" rx="5"/>
+  <text class="m" x="225" y="339" text-anchor="middle">Reduce 슬롯</text>
+  <rect class="warm" x="176" y="352" width="98" height="24" rx="5"/>
+  <text class="m" x="225" y="369" text-anchor="middle">Reduce 슬롯</text>
+  <rect class="box" x="296" y="230" width="118" height="150" rx="8"/>
+  <text class="b" x="310" y="254">TaskTracker</text>
+  <rect class="blk" x="306" y="262" width="98" height="24" rx="5"/>
+  <text class="m" x="355" y="279" text-anchor="middle">Map 슬롯</text>
+  <rect class="blk" x="306" y="292" width="98" height="24" rx="5"/>
+  <text class="m" x="355" y="309" text-anchor="middle">Map 슬롯</text>
+  <rect class="warm" x="306" y="322" width="98" height="24" rx="5"/>
+  <text class="m" x="355" y="339" text-anchor="middle">Reduce 슬롯</text>
+  <rect class="warm" x="306" y="352" width="98" height="24" rx="5"/>
+  <text class="m" x="355" y="369" text-anchor="middle">Reduce 슬롯</text>
+  <text class="m" x="36" y="412">슬롯 종류·크기가 고정 → Map만 바쁠 때 Reduce 슬롯은 놂</text>
+  <text class="m" x="36" y="432">JobTracker 하나가 전부 관리 → SPOF, 약 4천 대 · 4만 태스크 한계</text>
+  <rect class="frame" x="450" y="56" width="410" height="420" rx="12"/>
+  <text class="f" x="466" y="82">Hadoop 2.0 (YARN)</text>
+  <rect class="acc" x="466" y="100" width="378" height="96" rx="8"/>
+  <text class="b" x="480" y="124">ResourceManager</text>
+  <rect class="box" x="480" y="134" width="170" height="50" rx="8"/>
+  <text class="s" x="565.0" y="164.0" text-anchor="middle">ApplicationsManager</text>
+  <rect class="box" x="662" y="134" width="170" height="50" rx="8"/>
+  <text class="s" x="747.0" y="164.0" text-anchor="middle">Scheduler</text>
+  <rect class="box" x="466" y="230" width="118" height="150" rx="8"/>
+  <text class="b" x="480" y="254">NodeManager</text>
+  <rect class="warm" x="476" y="262" width="98" height="36" rx="5"/>
+  <text class="m" x="525" y="285" text-anchor="middle">AM (Job마다)</text>
+  <rect class="ok" x="476" y="308" width="98" height="36" rx="5"/>
+  <text class="m" x="525" y="331" text-anchor="middle">컨테이너</text>
+  <rect class="box" x="596" y="230" width="118" height="150" rx="8"/>
+  <text class="b" x="610" y="254">NodeManager</text>
+  <rect class="ok" x="606" y="262" width="98" height="36" rx="5"/>
+  <text class="m" x="655" y="285" text-anchor="middle">컨테이너</text>
+  <rect class="ok" x="606" y="308" width="98" height="36" rx="5"/>
+  <text class="m" x="655" y="331" text-anchor="middle">컨테이너</text>
+  <rect class="box" x="726" y="230" width="118" height="150" rx="8"/>
+  <text class="b" x="740" y="254">NodeManager</text>
+  <rect class="ok" x="736" y="262" width="98" height="36" rx="5"/>
+  <text class="m" x="785" y="285" text-anchor="middle">컨테이너</text>
+  <rect class="warm" x="736" y="308" width="98" height="36" rx="5"/>
+  <text class="m" x="785" y="331" text-anchor="middle">AM (Job마다)</text>
+  <text class="m" x="466" y="412">리소스 관리(RM)와 Job 관리(AM = ApplicationMaster) 분리</text>
+  <text class="m" x="466" y="432">Map/Reduce 구분 없는 컨테이너 → MapReduce 외 엔진도 실행</text>
+  <path class="ln" d="M225,176 L95,228" marker-end="url(#ar)"/>
+  <path class="ln" d="M225,176 L225,228" marker-end="url(#ar)"/>
+  <path class="ln" d="M225,176 L355,228" marker-end="url(#ar)"/>
+  <path class="ln" d="M655,196 L525,228" marker-end="url(#ar)"/>
+  <path class="ln" d="M655,196 L655,228" marker-end="url(#ar)"/>
+  <path class="ln" d="M655,196 L785,228" marker-end="url(#ar)"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-labelledby="t d">
+  <title id="t">스택의 값과 참조, 힙의 객체</title>
+  <desc id="d">스택에는 int 같은 값이 그대로 들어가고, 객체 변수에는 힙 객체의 주소만 들어간다. 참조 변수의 주소가 힙에 있는 실제 객체를 가리킨다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="318.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">값 형식은 스택에, 참조 형식은 힙을 가리킨다</text>
+  <rect class="frame" x="20" y="60" width="360" height="220" rx="12"/>
+  <text class="f" x="36" y="86">Stack (메서드 프레임)</text>
+  <rect class="box" x="40" y="110" width="320" height="60" rx="8"/>
+  <text class="c" x="54" y="134">int age = 30</text>
+  <text class="m" x="54" y="153">값이 스택에 그대로 저장</text>
+  <rect class="acc" x="40" y="190" width="320" height="60" rx="8"/>
+  <text class="c" x="54" y="214">Person p = 0x1A2B</text>
+  <text class="m" x="54" y="233">힙 객체의 주소(참조)만 저장</text>
+  <rect class="frame" x="500" y="60" width="360" height="220" rx="12"/>
+  <text class="f" x="516" y="86">Heap</text>
+  <rect class="acc" x="530" y="130" width="300" height="100" rx="8"/>
+  <text class="b" x="544" y="154">0x1A2B: Person 객체</text>
+  <text class="c" x="544" y="175">name = "kim"</text>
+  <text class="c" x="544" y="194">age = 30</text>
+  <path class="ln" d="M360,220 L430,220 L430,180 L528,180" marker-end="url(#ar)"/>
+  <text class="s" x="440" y="170">참조</text>
+</svg>

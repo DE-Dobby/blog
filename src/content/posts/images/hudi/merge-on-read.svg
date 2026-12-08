@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="t d">
+  <title id="t">Hudi Merge On Read 구조</title>
+  <desc id="d">파티션의 파일 그룹마다 base Parquet 파일과 그 뒤에 쌓이는 Avro delta 로그가 있다. 조회 시 둘을 합쳐 보여주고, compaction이 delta 로그를 반영한 새 Parquet 파일을 만든다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="378.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Merge On Read: base Parquet + Avro delta 로그</text>
+  <rect class="frame" x="20" y="60" width="560" height="200" rx="12"/>
+  <text class="f" x="36" y="86">파티션 · 파일 그룹</text>
+  <rect class="acc" x="40" y="110" width="150" height="90" rx="8"/>
+  <text class="b" x="54" y="134">base 파일</text>
+  <text class="c" x="54" y="155">Parquet</text>
+  <text class="m" x="54" y="174">10:00 커밋</text>
+  <rect class="warm" x="220" y="112" width="100" height="84" rx="8"/>
+  <text class="s" x="234" y="136">delta 로그</text>
+  <text class="c" x="234" y="157">Avro</text>
+  <text class="m" x="234" y="176">10:05</text>
+  <rect class="warm" x="335" y="112" width="100" height="84" rx="8"/>
+  <text class="s" x="349" y="136">delta 로그</text>
+  <text class="c" x="349" y="157">Avro</text>
+  <text class="m" x="349" y="176">10:10</text>
+  <rect class="warm" x="450" y="112" width="100" height="84" rx="8"/>
+  <text class="s" x="464" y="136">delta 로그</text>
+  <text class="c" x="464" y="157">Avro</text>
+  <text class="m" x="464" y="176">10:15</text>
+  <text class="m" x="40" y="240">commit 시에는 delta 로그에만 기록 (새 Parquet 생성 X)</text>
+  <rect class="ok" x="640" y="80" width="220" height="80" rx="8"/>
+  <text class="s" x="654" y="104">Snapshot 조회</text>
+  <text class="m" x="654" y="125">base + delta를 merge해서 반환</text>
+  <rect class="ok" x="640" y="180" width="220" height="80" rx="8"/>
+  <text class="s" x="654" y="204">Read Optimized 조회</text>
+  <text class="m" x="654" y="225">base Parquet만 읽음 (빠름)</text>
+  <rect class="acc" x="220" y="290" width="360" height="70" rx="8"/>
+  <text class="s" x="234" y="314">compaction (비동기)</text>
+  <text class="m" x="234" y="335">delta 로그를 반영한 새 base Parquet 생성</text>
+  <path class="ln" d="M190,155 L218,155" marker-end="url(#ar)"/>
+  <path class="ln" d="M320,155 L333,155" marker-end="url(#ar)"/>
+  <path class="ln" d="M435,155 L448,155" marker-end="url(#ar)"/>
+  <path class="ln" d="M580,120 L638,120" marker-end="url(#ar)"/>
+  <path class="ln" d="M580,220 L638,220" marker-end="url(#ar)"/>
+  <path class="ln" d="M385,190 L385,288" marker-end="url(#ar)"/>
+  <text class="s" x="396" y="248">주기·커밋 수 조건</text>
+</svg>

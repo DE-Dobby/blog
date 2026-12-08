@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="610" viewBox="0 0 880 610" role="img" aria-labelledby="t d">
+  <title id="t">YARN에서 Job이 실행되는 흐름</title>
+  <desc id="d">클라이언트가 Job을 제출하면 ApplicationsManager가 ApplicationMaster용 컨테이너를 할당하고, ApplicationMaster가 Scheduler에 컨테이너를 요청해 NodeManager들이 컨테이너를 실행한다. 완료되면 ApplicationMaster가 ApplicationsManager에 알린다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="608.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">YARN Job 실행 흐름</text>
+  <rect class="box" x="24" y="96" width="140" height="70" rx="8"/>
+  <text class="b" x="38" y="120">Client</text>
+  <text class="m" x="38" y="141">Job 제출</text>
+  <rect class="acc" x="250" y="60" width="400" height="140" rx="8"/>
+  <text class="b" x="264" y="84">ResourceManager</text>
+  <rect class="box" x="266" y="100" width="180" height="80" rx="8"/>
+  <text class="s" x="280" y="124">ApplicationsManager</text>
+  <text class="m" x="280" y="145">AM 실행·재시작</text>
+  <rect class="box" x="458" y="100" width="176" height="80" rx="8"/>
+  <text class="s" x="472" y="124">Scheduler</text>
+  <text class="m" x="472" y="145">컨테이너 할당</text>
+  <rect class="box" x="24" y="310" width="250" height="130" rx="8"/>
+  <text class="b" x="38" y="334">NodeManager 1</text>
+  <rect class="warm" x="40" y="350" width="218" height="70" rx="8"/>
+  <text class="s" x="54" y="374">ApplicationMaster</text>
+  <text class="m" x="54" y="395">Job 실행 관제</text>
+  <rect class="box" x="316" y="310" width="250" height="130" rx="8"/>
+  <text class="b" x="330" y="334">NodeManager 2</text>
+  <rect class="ok" x="332" y="350" width="104" height="70" rx="8"/>
+  <text class="s" x="346" y="374">컨테이너</text>
+  <text class="m" x="346" y="395">태스크 실행</text>
+  <rect class="ok" x="450" y="350" width="104" height="70" rx="8"/>
+  <text class="s" x="464" y="374">컨테이너</text>
+  <text class="m" x="464" y="395">태스크 실행</text>
+  <rect class="box" x="600" y="310" width="256" height="130" rx="8"/>
+  <text class="b" x="614" y="334">NodeManager 3</text>
+  <rect class="ok" x="616" y="350" width="104" height="70" rx="8"/>
+  <text class="s" x="630" y="374">컨테이너</text>
+  <text class="m" x="630" y="395">태스크 실행</text>
+  <rect class="ok" x="734" y="350" width="104" height="70" rx="8"/>
+  <text class="s" x="748" y="374">컨테이너</text>
+  <text class="m" x="748" y="395">태스크 실행</text>
+  <text class="m" x="24" y="500">① Client가 Job 제출 → ApplicationsManager가 받음</text>
+  <text class="m" x="24" y="520">② ApplicationsManager가 AM용 컨테이너를 할당하고, NodeManager가 AM 실행</text>
+  <text class="m" x="24" y="540">③ AM이 Scheduler에 컨테이너 요청 → 노드 자원 상태에 따라 할당</text>
+  <text class="m" x="24" y="560">④ 각 NodeManager가 컨테이너를 띄우고, AM이 태스크 실행·상태를 관제</text>
+  <text class="m" x="24" y="580">⑤ 완료되면 AM이 ApplicationsManager에 보고 (AM이 죽으면 다른 노드에서 AM 재시작)</text>
+  <path class="ln" d="M164,131 L264,131" marker-end="url(#ar)"/>
+  <text class="s" x="214" y="122" text-anchor="middle">①</text>
+  <path class="ln" d="M300,182 L170,308" marker-end="url(#ar)"/>
+  <text class="s" x="222" y="240" text-anchor="end">②</text>
+  <path class="ln" d="M230,348 L540,184" marker-end="url(#ar)"/>
+  <text class="s" x="392" y="250" text-anchor="end">③</text>
+  <path class="ln dash" d="M258,395 L314,395" marker-end="url(#ar)"/>
+  <path class="ln dash" d="M258,425 L290,462 L700,462 L700,442" marker-end="url(#ar)"/>
+  <rect x="470.0" y="441" width="20" height="21" rx="5" fill="#f8fafc"/>
+  <text class="s" x="480" y="456" text-anchor="middle">④</text>
+</svg>
