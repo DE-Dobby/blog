@@ -15,26 +15,34 @@ const withToc = hasToc(headings);
 const items = withToc ? buildTocTree(headings) : [];
 ---
 
-<div id="post-fab" class="post-fab" data-pagefind-ignore>
-  <button
-    type="button"
-    class="post-fab-btn"
-    aria-label={withToc ? t.post.tableOfContents : t.post.backToTop}
-    popovertarget={withToc ? "toc-popover" : undefined}
-    data-has-toc={withToc ? "" : undefined}
-  >
-    <span class="post-fab-progress" aria-hidden="true"></span>
-    {
-      withToc && (
-        <>
-          <IconListTree class="post-fab-icon-toc size-6" aria-hidden="true" />
-          <IconX class="post-fab-icon-close size-6" aria-hidden="true" />
-        </>
-      )
-    }
-    <IconArrowNarrowUp class="post-fab-icon-top size-6" aria-hidden="true" />
-  </button>
-</div>
+{
+  /* Without a TOC the site-wide BackToTop (components/BackToTop.astro) covers it. */
+}
+{
+  withToc && (
+    <div id="post-fab" class="post-fab" data-pagefind-ignore>
+      <button
+        type="button"
+        class="post-fab-btn"
+        aria-label={withToc ? t.post.tableOfContents : t.post.backToTop}
+        popovertarget={withToc ? "toc-popover" : undefined}
+        data-has-toc={withToc ? "" : undefined}
+      >
+        <span class="post-fab-progress" aria-hidden="true" />
+        {withToc && (
+          <>
+            <IconListTree class="post-fab-icon-toc size-6" aria-hidden="true" />
+            <IconX class="post-fab-icon-close size-6" aria-hidden="true" />
+          </>
+        )}
+        <IconArrowNarrowUp
+          class="post-fab-icon-top size-6"
+          aria-hidden="true"
+        />
+      </button>
+    </div>
+  )
+}
 
 {
   withToc && (
@@ -149,10 +157,21 @@ const items = withToc ? buildTocTree(headings) : [];
 </script>
 
 <style is:global>
+  /* Sits right above the site-wide back-to-top button once that shows, and
+     follows it up when it lifts clear of the footer. */
+  :root {
+    --post-fab-bottom: calc(var(--back-to-top-gap) + var(--back-to-top-lift));
+  }
+  :root[data-back-to-top] {
+    --post-fab-bottom: calc(
+      var(--back-to-top-gap) + var(--back-to-top-lift) +
+        var(--back-to-top-size) + 0.75rem
+    );
+  }
   .post-fab {
     position: fixed;
-    inset-block-end: 2rem;
-    inset-inline-end: 1rem;
+    inset-block-end: var(--post-fab-bottom);
+    inset-inline-end: max(1rem, calc(env(safe-area-inset-right) + 0.5rem));
     z-index: 50;
     opacity: 0;
     translate: 0 3.5rem;
@@ -160,7 +179,8 @@ const items = withToc ? buildTocTree(headings) : [];
     transition:
       opacity 0.5s,
       translate 0.5s,
-      visibility 0.5s;
+      visibility 0.5s,
+      inset-block-end 0.25s;
   }
   .post-fab[data-visible] {
     opacity: 1;
@@ -232,7 +252,7 @@ const items = withToc ? buildTocTree(headings) : [];
   .toc-popover {
     position: fixed;
     inset: auto;
-    inset-block-end: 6.25rem;
+    inset-block-end: calc(var(--post-fab-bottom) + 4.25rem);
     inset-inline-end: 1rem;
     margin: 0;
     width: min(20rem, calc(100vw - 2rem));

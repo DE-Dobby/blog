@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="t d" font-family="Pretendard, system-ui, sans-serif">
+  <title id="t">expire_snapshots 수정 전후 흐름</title>
+  <desc id="d">지울 스냅샷이 0개일 때, 수정 전에는 빈 삭제 요청이 last_updated_ms를 바꿔 새 metadata.json을 쓰고, 수정 후에는 기존 메타데이터를 그대로 두어 커밋을 건너뛴다.</desc>
+  <defs>
+    <marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="719" height="299" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <!-- shared start -->
+  <rect x="24" y="118" width="150" height="64" rx="10" fill="#fff" stroke="#cbd5e1"/>
+  <text x="99" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">expire_snapshots()</text>
+  <text x="99" y="164" text-anchor="middle" font-size="12" fill="#64748b">지울 스냅샷 0개</text>
+  <!-- rows labels -->
+  <text x="214" y="40" font-size="12" font-weight="700" fill="#dc2626" letter-spacing=".5">수정 전</text>
+  <text x="214" y="196" font-size="12" font-weight="700" fill="#16a34a" letter-spacing=".5">수정 후</text>
+  <!-- before row -->
+  <path d="M174 140 C194 140 194 74 212 74" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#fa)"/>
+  <rect x="214" y="50" width="150" height="48" rx="10" fill="#fff" stroke="#fca5a5"/>
+  <text x="289" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">빈 삭제 요청 적용</text>
+  <text x="289" y="89" text-anchor="middle" font-size="11.5" fill="#b91c1c">last_updated_ms 갱신</text>
+  <path d="M364 74H392" stroke="#64748b" stroke-width="1.6" marker-end="url(#fa)"/>
+  <rect x="394" y="50" width="140" height="48" rx="10" fill="#fff" stroke="#fca5a5"/>
+  <text x="464" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">카탈로그 비교</text>
+  <text x="464" y="89" text-anchor="middle" font-size="11.5" fill="#b91c1c">기존 ≠ 새 메타데이터</text>
+  <path d="M534 74H562" stroke="#64748b" stroke-width="1.6" marker-end="url(#fa)"/>
+  <rect x="564" y="50" width="134" height="48" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="631" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">새 metadata.json</text>
+  <text x="631" y="89" text-anchor="middle" font-size="11.5" fill="#b91c1c">옛 버전 하나 밀려남</text>
+  <!-- after row -->
+  <path d="M174 160 C194 160 194 230 212 230" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#fa)"/>
+  <rect x="214" y="206" width="150" height="48" rx="10" fill="#fff" stroke="#86efac"/>
+  <text x="289" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">지울 게 없으면</text>
+  <text x="289" y="245" text-anchor="middle" font-size="11.5" fill="#15803d">기존 메타데이터 그대로</text>
+  <path d="M364 230H392" stroke="#64748b" stroke-width="1.6" marker-end="url(#fa)"/>
+  <rect x="394" y="206" width="140" height="48" rx="10" fill="#fff" stroke="#86efac"/>
+  <text x="464" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">카탈로그 비교</text>
+  <text x="464" y="245" text-anchor="middle" font-size="11.5" fill="#15803d">기존 = 새 메타데이터</text>
+  <path d="M534 230H562" stroke="#64748b" stroke-width="1.6" marker-end="url(#fa)"/>
+  <rect x="564" y="206" width="134" height="48" rx="10" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="631" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">커밋 건너뜀</text>
+  <text x="631" y="245" text-anchor="middle" font-size="11.5" fill="#15803d">이력 그대로 유지</text>
+</svg>

@@ -1,0 +1,146 @@
+---
+import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
+import { useTranslations } from "@/i18n";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<!--
+  Site-wide back-to-top button. It appears once the page is scrolled past
+  SHOW_AFTER px and lifts itself above the footer so it never sits on the
+  footer links. On posts the TOC button (BackToTopButton.astro) stacks above it.
+-->
+<button
+  type="button"
+  id="back-to-top"
+  class="back-to-top"
+  aria-label={t.post.backToTop}
+  title={t.post.backToTop}
+  data-pagefind-ignore
+>
+  <IconArrowNarrowUp class="size-5" aria-hidden="true" />
+</button>
+
+<script>
+  const SHOW_AFTER = 600;
+  let cleanup: (() => void) | undefined;
+
+  function initBackToTop() {
+    cleanup?.();
+    cleanup = undefined;
+
+    const root = document.documentElement;
+    const button = document.getElementById("back-to-top");
+    if (!button) return;
+
+    const onClick = () => {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+    };
+
+    let lastVisible: boolean | null = null;
+    let lastLift = -1;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const isVisible = window.scrollY > SHOW_AFTER;
+      if (isVisible !== lastVisible) {
+        button!.toggleAttribute("data-visible", isVisible);
+        root.toggleAttribute("data-back-to-top", isVisible);
+        lastVisible = isVisible;
+      }
+      // Keep clear of the footer: lift by however much of it is on screen.
+      const footer = document.querySelector("body > footer");
+      const top = footer?.getBoundingClientRect().top ?? Infinity;
+      const lift = Math.max(0, Math.round(window.innerHeight - top));
+      if (lift !== lastLift) {
+        root.style.setProperty("--back-to-top-lift", `${lift}px`);
+        lastLift = lift;
+      }
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    button.addEventListener("click", onClick);
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    update();
+
+    cleanup = () => {
+      button.removeEventListener("click", onClick);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+      root.removeAttribute("data-back-to-top");
+      root.style.removeProperty("--back-to-top-lift");
+    };
+  }
+
+  document.addEventListener("astro:page-load", initBackToTop);
+  document.addEventListener("astro:before-swap", () => cleanup?.());
+</script>
+
+<style is:global>
+  :root {
+    --back-to-top-size: 2.75rem;
+    --back-to-top-gap: max(1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+    --back-to-top-lift: 0px;
+  }
+  .back-to-top {
+    position: fixed;
+    inset-block-end: calc(var(--back-to-top-gap) + var(--back-to-top-lift));
+    inset-inline-end: max(
+      1.375rem,
+      calc(env(safe-area-inset-right) + 0.875rem)
+    );
+    z-index: 50;
+    display: flex;
+    width: var(--back-to-top-size);
+    height: var(--back-to-top-size);
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow:
+      0 6px 12px -4px rgb(0 0 0 / 0.18),
+      0 2px 4px -2px rgb(0 0 0 / 0.12);
+    opacity: 0;
+    translate: 0 1rem;
+    visibility: hidden;
+    transition:
+      opacity 0.25s,
+      translate 0.25s,
+      visibility 0.25s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .back-to-top[data-visible] {
+    opacity: 1;
+    translate: 0;
+    visibility: visible;
+  }
+  @media (hover: hover) {
+    .back-to-top:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+  .back-to-top:focus-visible {
+    outline: 2px dashed var(--color-accent);
+    outline-offset: 3px;
+    color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+      transition: none;
+    }
+  }
+  @media print {
+    .back-to-top {
+      display: none !important;
+    }
+  }
+</style>
