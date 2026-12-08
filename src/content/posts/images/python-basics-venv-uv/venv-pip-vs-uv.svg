@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">venv·pip와 uv 역할 비교</title>
+  <desc id="d">venv와 pip를 따로 쓰면 venv로 격리 환경을 만들고 pip로 PyPI 패키지를 설치한다. uv는 가상환경 생성, 패키지 설치, pyproject.toml과 uv.lock 기반 재현, uv run과 uvx 실행을 한 도구로 처리한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="398.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">venv + pip vs uv</text>
+  <rect class="frame" x="20" y="56" width="410" height="320" rx="12"/>
+  <text class="f" x="36" y="82">따로 쓰는 흐름</text>
+  <rect class="box" x="40" y="100" width="370" height="60" rx="8"/>
+  <text class="c" x="54" y="124">python -m venv .venv</text>
+  <text class="m" x="54" y="145">격리된 환경 생성</text>
+  <rect class="box" x="40" y="190" width="370" height="60" rx="8"/>
+  <text class="c" x="54" y="214">pip install requests</text>
+  <text class="m" x="54" y="235">PyPI에서 패키지 설치</text>
+  <rect class="box" x="40" y="280" width="370" height="60" rx="8"/>
+  <text class="c" x="54" y="304">pip freeze &gt; requirements.txt</text>
+  <text class="m" x="54" y="325">재현은 직접 관리</text>
+  <rect class="frame" x="450" y="56" width="410" height="320" rx="12"/>
+  <text class="f" x="466" y="82">uv 하나로</text>
+  <rect class="acc" x="470" y="96" width="370" height="52" rx="8"/>
+  <text class="h" x="655" y="120" text-anchor="middle">uv</text>
+  <text class="m" x="655" y="140" text-anchor="middle">한 도구가 전부 담당</text>
+  <rect class="ok" x="470" y="170" width="180" height="76" rx="8"/>
+  <text class="c" x="484" y="194">uv venv</text>
+  <text class="m" x="484" y="215">가상환경 생성</text>
+  <rect class="ok" x="660" y="170" width="180" height="76" rx="8"/>
+  <text class="c" x="674" y="194">uv add requests</text>
+  <text class="m" x="674" y="215">설치 + pyproject.toml</text>
+  <rect class="ok" x="470" y="266" width="180" height="76" rx="8"/>
+  <text class="c" x="484" y="290">uv sync</text>
+  <text class="m" x="484" y="311">uv.lock 기준 재현</text>
+  <rect class="ok" x="660" y="266" width="180" height="76" rx="8"/>
+  <text class="c" x="674" y="290">uv run / uvx</text>
+  <text class="m" x="674" y="311">환경 안에서 실행</text>
+  <path class="ln" d="M225,160 L225,188" marker-end="url(#ar)"/>
+  <path class="ln" d="M225,250 L225,278" marker-end="url(#ar)"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-labelledby="t d">
+  <title id="t">Spark Declarative Pipelines DAG</title>
+  <desc id="d">raw_events 스트리밍 소스에서 filtered_events Temporary View(저장 안 됨)를 거쳐 user_daily_stats Materialized View와 clean_events Streaming Table로 이어진다. 각 노드에 Expectations를 걸 수 있고, 런타임이 의존 관계를 보고 실행 순서를 정한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="418.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">파이프라인 DAG: 런타임이 의존 관계로 순서를 정한다</text>
+  <rect class="warm" x="30" y="170" width="170" height="70" rx="8"/>
+  <text class="s" x="44" y="194">raw_events</text>
+  <text class="m" x="44" y="215">스트리밍 소스 (Kafka)</text>
+  <rect x="270" y="170" width="200" height="70" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text class="s" x="284" y="195">filtered_events</text>
+  <text class="m" x="284" y="217">Temporary View · 저장 안 됨</text>
+  <rect class="acc" x="560" y="90" width="290" height="70" rx="8"/>
+  <text class="s" x="574" y="114">user_daily_stats</text>
+  <text class="m" x="574" y="135">Materialized View · 저장됨</text>
+  <rect class="ok" x="560" y="250" width="290" height="70" rx="8"/>
+  <text class="s" x="574" y="274">clean_events</text>
+  <text class="m" x="574" y="295">Streaming Table · 저장됨</text>
+  <text class="m" x="284" y="262">✓ Expectations 가능</text>
+  <text class="m" x="574" y="182">✓ Expectations 가능</text>
+  <text class="m" x="574" y="342">✓ Expectations 가능</text>
+  <text class="m" x="30" y="262">소스</text>
+  <text class="m" x="24" y="392">점선 박스는 계산만 하고 저장하지 않는다. 실행 순서·체크포인트·재시도는 런타임이 DAG를 보고 결정한다.</text>
+  <path class="ln" d="M200,205 L268,205" marker-end="url(#ar)"/>
+  <path class="ln" d="M470,195 L558,125" marker-end="url(#ar)"/>
+  <path class="ln" d="M470,215 L558,285" marker-end="url(#ar)"/>
+</svg>

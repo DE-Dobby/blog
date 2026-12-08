@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-labelledby="t d">
+  <title id="t">LCEL 체인 데이터 흐름</title>
+  <desc id="d">입력 질문이 둘로 갈라져 한쪽은 retriever와 format_docs를 거쳐 context가 되고, 다른 쪽은 RunnablePassthrough로 question이 된다. 두 값을 딕셔너리로 묶어 prompt, ChatOllama, StrOutputParser를 거쳐 스트리밍 답변이 나온다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="468.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">LCEL 체인: 질문 → {context, question} → 답변</text>
+  <rect class="box" x="24" y="160" width="120" height="60" rx="8"/>
+  <text class="s" x="38" y="184">질문</text>
+  <text class="m" x="38" y="205">입력 문자열</text>
+  <rect class="acc" x="190" y="80" width="150" height="56" rx="8"/>
+  <text class="s" x="204" y="104">retriever</text>
+  <text class="m" x="204" y="125">Milvus 검색</text>
+  <rect class="box" x="370" y="80" width="150" height="56" rx="8"/>
+  <text class="s" x="384" y="104">format_docs</text>
+  <text class="m" x="384" y="125">청크 → 문자열</text>
+  <rect class="box" x="190" y="244" width="330" height="56" rx="8"/>
+  <text class="s" x="204" y="268">RunnablePassthrough</text>
+  <text class="m" x="204" y="289">질문을 그대로 전달</text>
+  <rect class="warm" x="580" y="140" width="276" height="100" rx="8"/>
+  <text class="s" x="594" y="164">딕셔너리</text>
+  <text class="c" x="594" y="185">{ "context": …,</text>
+  <text class="c" x="594" y="204">  "question": … }</text>
+  <rect class="box" x="24" y="360" width="190" height="60" rx="8"/>
+  <text class="s" x="38" y="384">prompt</text>
+  <text class="m" x="38" y="405">ChatPromptTemplate</text>
+  <rect class="acc" x="236" y="360" width="190" height="60" rx="8"/>
+  <text class="s" x="250" y="384">ChatOllama</text>
+  <text class="m" x="250" y="405">qwen3:8b</text>
+  <rect class="box" x="448" y="360" width="190" height="60" rx="8"/>
+  <text class="s" x="462" y="384">StrOutputParser</text>
+  <text class="m" x="462" y="405">문자열로</text>
+  <rect class="ok" x="660" y="360" width="190" height="60" rx="8"/>
+  <text class="s" x="674" y="384">스트리밍 답변</text>
+  <text class="m" x="674" y="405">.stream()</text>
+  <text class="m" x="24" y="450">| 연산자로 이어 붙인 각 단계가 Runnable이라 invoke · stream · batch를 똑같이 쓸 수 있다.</text>
+  <path class="ln" d="M144,180 L188,110" marker-end="url(#ar)"/>
+  <path class="ln" d="M144,200 L188,270" marker-end="url(#ar)"/>
+  <path class="ln" d="M340,108 L368,108" marker-end="url(#ar)"/>
+  <path class="ln" d="M520,108 L578,170" marker-end="url(#ar)"/>
+  <text class="s" x="552" y="128">context</text>
+  <path class="ln" d="M520,272 L578,214" marker-end="url(#ar)"/>
+  <text class="s" x="552" y="262">question</text>
+  <path class="ln" d="M214,390 L234,390" marker-end="url(#ar)"/>
+  <path class="ln" d="M426,390 L446,390" marker-end="url(#ar)"/>
+  <path class="ln" d="M638,390 L658,390" marker-end="url(#ar)"/>
+  <path class="ln" d="M718,240 L718,320 L119,320 L119,358" marker-end="url(#ar)"/>
+</svg>

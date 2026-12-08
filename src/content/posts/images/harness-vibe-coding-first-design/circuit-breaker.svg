@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">Circuit Breaker 상태 전이</title>
+  <desc id="d">CLOSED에서 연속 3회 실패하면 OPEN, 60초 후 HALF_OPEN, 한 번 성공하면 CLOSED로 돌아가고 실패하면 다시 OPEN이 된다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="398.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Circuit Breaker 상태 전이</text>
+  <ellipse class="ok" cx="160" cy="220" rx="95" ry="60"/>
+  <text class="b" x="160" y="217" text-anchor="middle">CLOSED</text>
+  <text class="m" x="160" y="236" text-anchor="middle">정상 호출</text>
+  <ellipse class="warm" cx="720" cy="220" rx="95" ry="60"/>
+  <text class="b" x="720" y="217" text-anchor="middle">OPEN</text>
+  <text class="m" x="720" y="236" text-anchor="middle">호출 차단</text>
+  <ellipse class="acc" cx="440" cy="330" rx="105" ry="50"/>
+  <text class="b" x="440" y="327" text-anchor="middle">HALF_OPEN</text>
+  <text class="m" x="440" y="346" text-anchor="middle">시험 호출 1회</text>
+  <path class="ln" d="M250,195 Q440,90 625,195" marker-end="url(#ar)"/>
+  <text class="s" x="440" y="124" text-anchor="middle">연속 3회 실패</text>
+  <path class="ln" d="M680,274 Q650,326 548,334" marker-end="url(#ar)"/>
+  <text class="s" x="650" y="342">60초 후</text>
+  <path class="ln" d="M512,293 Q560,238 628,236" marker-end="url(#ar)"/>
+  <text class="s" x="540" y="250" text-anchor="end">실패</text>
+  <path class="ln" d="M335,330 Q220,320 180,282" marker-end="url(#ar)"/>
+  <text class="s" x="236" y="346">1회 성공</text>
+</svg>

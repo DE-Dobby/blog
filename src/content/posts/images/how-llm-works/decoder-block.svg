@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="640" viewBox="0 0 880 640" role="img" aria-labelledby="t d">
+  <title id="t">디코더 전용 트랜스포머 블록 구조</title>
+  <desc id="d">입력 토큰을 임베딩하고 위치 정보를 더한 뒤, Multi-Head Self-Attention, Add &amp; Norm, Feed Forward, Add &amp; Norm으로 이루어진 블록을 N번 반복하고, Linear와 Softmax로 다음 토큰 확률 분포를 만든다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="638.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">디코더 전용 트랜스포머: 블록 × N → 다음 토큰</text>
+  <rect class="box" x="160.0" y="64" width="280" height="50" rx="8"/>
+  <text class="s" x="300.0" y="84.5" text-anchor="middle">입력 토큰</text>
+  <text class="m" x="300.0" y="103.5" text-anchor="middle">"오늘 날씨가"</text>
+  <rect class="box" x="160.0" y="130" width="280" height="50" rx="8"/>
+  <text class="s" x="300.0" y="150.5" text-anchor="middle">임베딩 + 위치 정보</text>
+  <text class="m" x="300.0" y="169.5" text-anchor="middle">토큰 → 벡터</text>
+  <rect class="frame" x="130.0" y="200" width="340" height="250" rx="12"/>
+  <text class="h" x="460.0" y="226" text-anchor="end">× N</text>
+  <rect class="acc" x="160.0" y="236" width="280" height="44" rx="8"/>
+  <text class="s" x="300.0" y="263.0" text-anchor="middle">Multi-Head Self-Attention</text>
+  <rect class="box" x="160.0" y="296" width="280" height="40" rx="8"/>
+  <text class="s" x="300.0" y="321.0" text-anchor="middle">Add &amp; Norm</text>
+  <rect class="ok" x="160.0" y="346" width="280" height="44" rx="8"/>
+  <text class="s" x="300.0" y="373.0" text-anchor="middle">Feed Forward</text>
+  <rect class="box" x="160.0" y="406" width="280" height="40" rx="8"/>
+  <text class="s" x="300.0" y="431.0" text-anchor="middle">Add &amp; Norm</text>
+  <text class="m" x="140.0" y="276" text-anchor="end">잔차</text>
+  <text class="m" x="140.0" y="386" text-anchor="end">잔차</text>
+  <rect class="box" x="160.0" y="470" width="280" height="44" rx="8"/>
+  <text class="s" x="300.0" y="487.5" text-anchor="middle">Linear</text>
+  <text class="m" x="300.0" y="506.5" text-anchor="middle">어휘 크기로 투영</text>
+  <rect class="box" x="160.0" y="530" width="280" height="44" rx="8"/>
+  <text class="s" x="300.0" y="547.5" text-anchor="middle">Softmax</text>
+  <text class="m" x="300.0" y="566.5" text-anchor="middle">확률로 변환</text>
+  <rect class="warm" x="160.0" y="590" width="280" height="38" rx="8"/>
+  <text class="s" x="300.0" y="614.0" text-anchor="middle">다음 토큰 확률 분포</text>
+  <rect class="box" x="520" y="236" width="336" height="120" rx="8"/>
+  <text class="s" x="534" y="260">Self-Attention</text>
+  <text class="m" x="534" y="281">각 토큰이 앞쪽 토큰들을 보고</text>
+  <text class="m" x="534" y="300">어디에 집중할지 가중치를 계산</text>
+  <text class="m" x="534" y="319">(디코더는 미래 토큰을 가림)</text>
+  <rect class="box" x="520" y="380" width="336" height="90" rx="8"/>
+  <text class="s" x="534" y="404">Feed Forward</text>
+  <text class="m" x="534" y="425">토큰마다 독립적으로</text>
+  <text class="m" x="534" y="444">비선형 변환을 적용</text>
+  <rect class="box" x="520" y="500" width="336" height="90" rx="8"/>
+  <text class="s" x="534" y="524">생성</text>
+  <text class="m" x="534" y="545">가장 그럴듯한 토큰을 고르고</text>
+  <text class="m" x="534" y="564">다시 입력에 붙여 반복</text>
+  <path class="ln" d="M146.0,226 L146.0,316 L158.0,316" marker-end="url(#ar)"/>
+  <path class="ln" d="M146.0,336 L146.0,426 L158.0,426" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,114 L300,128" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,180 L300,234" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,280 L300,294" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,336 L300,344" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,390 L300,404" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,446 L300,468" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,514 L300,528" marker-end="url(#ar)"/>
+  <path class="ln" d="M300,574 L300,588" marker-end="url(#ar)"/>
+</svg>

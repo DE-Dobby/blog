@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="t d">
+  <title id="t">시스템 호출 흐름</title>
+  <desc id="d">사용자 모드의 응용 프로그램이 printf()를 호출하면 C 라이브러리가 write() 시스템 호출을 하고, 트랩으로 커널 모드로 전환되어 시스템 호출 핸들러가 실행된 뒤 결과를 돌려주고 사용자 모드로 돌아온다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="378.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">시스템 호출: 사용자 모드 → 커널 모드 → 복귀</text>
+  <text class="s" x="30" y="70">사용자 모드</text>
+  <text class="s" x="30" y="230">커널 모드</text>
+  <rect class="box" x="40" y="84" width="200" height="74" rx="8"/>
+  <text class="s" x="54" y="108">응용 프로그램</text>
+  <text class="c" x="54" y="129">printf("hi")</text>
+  <rect class="box" x="320" y="84" width="220" height="74" rx="8"/>
+  <text class="s" x="334" y="108">C 라이브러리 (래퍼)</text>
+  <text class="c" x="334" y="129">write(fd, buf, n)</text>
+  <rect class="acc" x="320" y="244" width="220" height="74" rx="8"/>
+  <text class="s" x="334" y="268">시스템 호출 핸들러</text>
+  <text class="m" x="334" y="289">번호로 커널 함수 찾기</text>
+  <rect class="acc" x="620" y="244" width="220" height="74" rx="8"/>
+  <text class="s" x="634" y="268">커널 함수 실행</text>
+  <text class="c" x="634" y="289">sys_write → 장치 출력</text>
+  <text class="m" x="24" y="356">응용 프로그램은 보통 시스템 호출을 직접 부르지 않고 라이브러리·POSIX API를 거친다.</text>
+  <path class="ln dash" d="M24,190 L856,190"/>
+  <path class="ln" d="M240,121 L318,121" marker-end="url(#ar)"/>
+  <text class="s" x="279" y="112" text-anchor="middle">호출</text>
+  <path class="ln" d="M430,158 L430,242" marker-end="url(#ar)"/>
+  <text class="s" x="442" y="206">trap (모드 전환)</text>
+  <path class="ln" d="M540,281 L618,281" marker-end="url(#ar)"/>
+  <path class="ln" d="M730,244 L730,121 L542,121" marker-end="url(#ar)"/>
+  <rect x="606" y="89" width="148" height="21" rx="5" fill="#f8fafc"/>
+  <text class="s" x="612" y="104">결과 반환 · 사용자 모드 복귀</text>
+</svg>

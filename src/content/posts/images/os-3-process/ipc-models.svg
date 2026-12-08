@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">IPC 두 모델 비교</title>
+  <desc id="d">공유 메모리는 프로세스 A와 B가 공유 세그먼트를 직접 읽고 쓰며 커널은 설정할 때만 개입한다. 메시지 전달은 프로세스 A가 커널의 메시지 큐에 send하고 프로세스 B가 receive한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="398.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">IPC: 공유 메모리 vs 메시지 전달</text>
+  <rect class="frame" x="20" y="56" width="410" height="310" rx="12"/>
+  <text class="f" x="36" y="82">공유 메모리</text>
+  <rect class="box" x="40" y="100" width="150" height="60" rx="8"/>
+  <text class="s" x="115.0" y="135.0" text-anchor="middle">프로세스 A</text>
+  <rect class="box" x="260" y="100" width="150" height="60" rx="8"/>
+  <text class="s" x="335.0" y="135.0" text-anchor="middle">프로세스 B</text>
+  <rect class="ok" x="120" y="200" width="210" height="60" rx="8"/>
+  <text class="s" x="225.0" y="235.0" text-anchor="middle">공유 세그먼트</text>
+  <text class="m" x="225" y="184" text-anchor="middle">직접 읽기·쓰기</text>
+  <rect class="warm" x="40" y="290" width="370" height="56" rx="8"/>
+  <text class="s" x="225.0" y="313.5" text-anchor="middle">커널</text>
+  <text class="m" x="225.0" y="332.5" text-anchor="middle">세그먼트 설정할 때만 개입</text>
+  <rect class="frame" x="450" y="56" width="410" height="310" rx="12"/>
+  <text class="f" x="466" y="82">메시지 전달</text>
+  <rect class="box" x="470" y="100" width="150" height="60" rx="8"/>
+  <text class="s" x="545.0" y="135.0" text-anchor="middle">프로세스 A</text>
+  <rect class="box" x="690" y="100" width="150" height="60" rx="8"/>
+  <text class="s" x="765.0" y="135.0" text-anchor="middle">프로세스 B</text>
+  <rect class="warm" x="470" y="250" width="370" height="96" rx="8"/>
+  <text class="b" x="484" y="274">커널</text>
+  <rect class="blk" x="560" y="290" width="40" height="30" rx="4"/>
+  <rect class="blk" x="608" y="290" width="40" height="30" rx="4"/>
+  <rect class="blk" x="656" y="290" width="40" height="30" rx="4"/>
+  <rect class="blk" x="704" y="290" width="40" height="30" rx="4"/>
+  <text class="s" x="655" y="280" text-anchor="middle">메시지 큐</text>
+  <text class="m" x="24" y="388">공유 메모리는 빠르지만 동기화를 직접 해야 하고, 메시지 전달은 커널을 거쳐 느리지만 다루기 쉽다.</text>
+  <path class="ln" d="M115,160 L175,198" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <path class="ln" d="M335,160 L275,198" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <path class="ln" d="M545,160 L580,288" marker-end="url(#ar)"/>
+  <text class="s" x="520" y="236">send</text>
+  <path class="ln" d="M720,288 L765,160" marker-end="url(#ar)"/>
+  <text class="s" x="760" y="236">receive</text>
+</svg>

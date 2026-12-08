@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" role="img" aria-labelledby="t d">
+  <title id="t">일반 시스템과 가상 머신 비교</title>
+  <desc id="d">일반 시스템은 하드웨어 위 커널 하나에서 프로세스가 돌고, 가상 머신 구성은 하드웨어 위 하이퍼바이저가 VM 여러 개를 만들고 각 VM이 자기 커널과 프로세스를 가진다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="428.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">일반 시스템 vs 가상 머신</text>
+  <rect class="frame" x="20" y="56" width="300" height="320" rx="12"/>
+  <text class="f" x="36" y="82">일반 시스템</text>
+  <rect class="box" x="40" y="110" width="80" height="46" rx="8"/>
+  <text class="s" x="80.0" y="138.0" text-anchor="middle">프로세스</text>
+  <rect class="box" x="130" y="110" width="80" height="46" rx="8"/>
+  <text class="s" x="170.0" y="138.0" text-anchor="middle">프로세스</text>
+  <rect class="box" x="220" y="110" width="80" height="46" rx="8"/>
+  <text class="s" x="260.0" y="138.0" text-anchor="middle">프로세스</text>
+  <text class="m" x="40" y="194">프로그래밍 인터페이스</text>
+  <rect class="acc" x="40" y="206" width="260" height="60" rx="8"/>
+  <text class="b" x="170.0" y="241.0" text-anchor="middle">커널</text>
+  <rect class="warm" x="40" y="290" width="260" height="60" rx="8"/>
+  <text class="b" x="170.0" y="325.0" text-anchor="middle">하드웨어</text>
+  <rect class="frame" x="340" y="56" width="520" height="320" rx="12"/>
+  <text class="f" x="356" y="82">가상 머신</text>
+  <rect class="box" x="362" y="96" width="70" height="40" rx="8"/>
+  <text class="m" x="397.0" y="121.0" text-anchor="middle">프로세스</text>
+  <rect class="box" x="436" y="96" width="70" height="40" rx="8"/>
+  <text class="m" x="471.0" y="121.0" text-anchor="middle">프로세스</text>
+  <rect class="acc" x="356" y="148" width="156" height="40" rx="8"/>
+  <text class="s" x="434.0" y="173.0" text-anchor="middle">커널 (VM1)</text>
+  <rect class="box" x="528" y="96" width="70" height="40" rx="8"/>
+  <text class="m" x="563.0" y="121.0" text-anchor="middle">프로세스</text>
+  <rect class="box" x="602" y="96" width="70" height="40" rx="8"/>
+  <text class="m" x="637.0" y="121.0" text-anchor="middle">프로세스</text>
+  <rect class="acc" x="522" y="148" width="156" height="40" rx="8"/>
+  <text class="s" x="600.0" y="173.0" text-anchor="middle">커널 (VM2)</text>
+  <rect class="box" x="694" y="96" width="70" height="40" rx="8"/>
+  <text class="m" x="729.0" y="121.0" text-anchor="middle">프로세스</text>
+  <rect class="box" x="768" y="96" width="70" height="40" rx="8"/>
+  <text class="m" x="803.0" y="121.0" text-anchor="middle">프로세스</text>
+  <rect class="acc" x="688" y="148" width="156" height="40" rx="8"/>
+  <text class="s" x="766.0" y="173.0" text-anchor="middle">커널 (VM3)</text>
+  <text class="m" x="846" y="82" text-anchor="end">점선 = 프로그래밍 인터페이스</text>
+  <rect class="box" x="356" y="200" width="156" height="40" rx="8"/>
+  <text class="s" x="434.0" y="225.0" text-anchor="middle">VM1</text>
+  <rect class="box" x="522" y="200" width="156" height="40" rx="8"/>
+  <text class="s" x="600.0" y="225.0" text-anchor="middle">VM2</text>
+  <rect class="box" x="688" y="200" width="156" height="40" rx="8"/>
+  <text class="s" x="766.0" y="225.0" text-anchor="middle">VM3</text>
+  <rect class="ok" x="356" y="252" width="488" height="50" rx="8"/>
+  <text class="b" x="600.0" y="282.0" text-anchor="middle">가상 머신 구현 (하이퍼바이저)</text>
+  <rect class="warm" x="356" y="314" width="488" height="50" rx="8"/>
+  <text class="b" x="600.0" y="344.0" text-anchor="middle">하드웨어</text>
+  <text class="m" x="24" y="410">공룡책(Operating System Concepts)을 참고해 다시 그림</text>
+  <path class="ln dash" d="M36,176 L304,176"/>
+  <path class="ln dash" d="M352,142 L848,142"/>
+</svg>

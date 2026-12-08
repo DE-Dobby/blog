@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="t d">
+  <title id="t">Trino와 StarRocks TPC-H SF10 실행 시간 비교</title>
+  <desc id="d">TPC-H SF10 22개 쿼리 합계. cold 합계는 Trino 484 63.56초, StarRocks 4.1.8 41.90초. warm 합계(중앙값)는 Trino 18.71초, StarRocks 9.81초. 짧을수록 빠르다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="328.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">TPC-H SF10 · 22개 쿼리 합계 (초, 짧을수록 빠름)</text>
+  <text class="s" x="24" y="122">cold 합계</text>
+  <path d="M200,90 H740.8 Q744.8,90 744.8,94 V114 Q744.8,118 740.8,118 H200 Z" fill="#ea580c"/>
+  <text class="s" x="752.8" y="109">63.56s · Trino</text>
+  <path d="M200,126 H555.1 Q559.1,126 559.1,130 V150 Q559.1,154 555.1,154 H200 Z" fill="#2563eb"/>
+  <text class="s" x="567.1" y="145">41.90s · StarRocks</text>
+  <text class="s" x="24" y="232">warm 합계 (중앙값)</text>
+  <path d="M200,200 H356.4 Q360.4,200 360.4,204 V224 Q360.4,228 356.4,228 H200 Z" fill="#ea580c"/>
+  <text class="s" x="368.4" y="219">18.71s · Trino</text>
+  <path d="M200,236 H280.1 Q284.1,236 284.1,240 V260 Q284.1,264 280.1,264 H200 Z" fill="#2563eb"/>
+  <text class="s" x="292.1" y="255">9.81s · StarRocks</text>
+  <path d="M200,76 V300" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="200" y="296" width="14" height="14" rx="3" fill="#ea580c"/>
+  <text class="s" x="222" y="308">Trino 484</text>
+  <rect x="400" y="296" width="14" height="14" rx="3" fill="#2563eb"/>
+  <text class="s" x="422" y="308">StarRocks 4.1.8</text>
+</svg>

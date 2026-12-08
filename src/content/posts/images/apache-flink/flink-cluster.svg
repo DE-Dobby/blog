@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img" aria-labelledby="t d">
+  <title id="t">Flink 클러스터 구조</title>
+  <desc id="d">Client가 JobGraph를 JobManager에 제출하고, JobManager가 스케줄링과 체크포인트를 조율하며 TaskManager 3개의 Task Slot에 작업을 배치한다. 체크포인트는 S3나 HDFS 같은 저장소에 저장된다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="478.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Flink 클러스터: JobManager · TaskManager · Task Slot</text>
+  <rect class="box" x="24" y="70" width="150" height="70" rx="8"/>
+  <text class="s" x="38" y="94">Client</text>
+  <text class="m" x="38" y="115">JobGraph 생성</text>
+  <rect class="acc" x="260" y="60" width="360" height="90" rx="8"/>
+  <text class="b" x="274" y="84">JobManager</text>
+  <text class="m" x="274" y="105">스케줄링 · 리소스 관리</text>
+  <text class="m" x="274" y="124">체크포인트 코디네이터</text>
+  <rect class="box" x="40" y="220" width="250" height="130" rx="8"/>
+  <text class="b" x="54" y="244">TaskManager 1</text>
+  <rect class="ok" x="54" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="89.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="89.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="ok" x="132" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="167.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="167.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="ok" x="210" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="245.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="245.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="box" x="320" y="220" width="250" height="130" rx="8"/>
+  <text class="b" x="334" y="244">TaskManager 2</text>
+  <rect class="ok" x="334" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="369.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="369.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="ok" x="412" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="447.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="447.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="ok" x="490" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="525.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="525.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="box" x="600" y="220" width="250" height="130" rx="8"/>
+  <text class="b" x="614" y="244">TaskManager 3</text>
+  <rect class="ok" x="614" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="649.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="649.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="ok" x="692" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="727.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="727.0" y="309.5" text-anchor="middle">task</text>
+  <rect class="ok" x="770" y="260" width="70" height="70" rx="8"/>
+  <text class="s" x="805.0" y="290.5" text-anchor="middle">Slot</text>
+  <text class="m" x="805.0" y="309.5" text-anchor="middle">task</text>
+  <text class="m" x="450" y="190">태스크 배치</text>
+  <rect class="warm" x="260" y="390" width="360" height="56" rx="8"/>
+  <text class="s" x="440.0" y="423.0" text-anchor="middle">체크포인트 저장소 (S3 / HDFS)</text>
+  <text class="m" x="24" y="460">점선: 각 TaskManager가 자기 state 스냅샷을 저장소에 직접 쓴다.</text>
+  <path class="ln" d="M174,105 L258,105" marker-end="url(#ar)"/>
+  <text class="s" x="216" y="96" text-anchor="middle">JobGraph 제출</text>
+  <path class="ln" d="M440,150 L165,218" marker-end="url(#ar)"/>
+  <path class="ln" d="M440,150 L445,218" marker-end="url(#ar)"/>
+  <path class="ln" d="M440,150 L725,218" marker-end="url(#ar)"/>
+  <path class="ln dash" d="M165,350 L300,388" marker-end="url(#ar)"/>
+  <path class="ln dash" d="M445,350 L445,388" marker-end="url(#ar)"/>
+  <path class="ln dash" d="M725,350 L580,388" marker-end="url(#ar)"/>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" role="img" aria-labelledby="t d">
+  <title id="t">일반 CI/CD 서버와 Harness Delegate 접속 방향 비교</title>
+  <desc id="d">일반 CI/CD 서버는 외부에서 방화벽을 뚫고 K8s 클러스터로 인바운드 접속해야 하지만, Harness는 내 네트워크 안의 Delegate Pod가 Harness SaaS로 outbound polling을 해서 task를 가져와 kubectl, helm, terraform을 실행한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="458.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">인바운드 접속 vs Delegate outbound polling</text>
+  <rect class="frame" x="20" y="56" width="410" height="380" rx="12"/>
+  <text class="f" x="36" y="82">일반 CI/CD</text>
+  <rect class="box" x="36" y="210" width="112" height="60" rx="8"/>
+  <text class="s" x="50" y="234">CI/CD 서버</text>
+  <text class="m" x="50" y="255">외부</text>
+  <rect x="172" y="120" width="14" height="240" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text class="s" x="179" y="376" text-anchor="middle">방화벽</text>
+  <rect class="box" x="206" y="140" width="208" height="220" rx="8"/>
+  <text class="b" x="220" y="164">내 네트워크</text>
+  <rect class="acc" x="222" y="200" width="176" height="60" rx="8"/>
+  <text class="s" x="236" y="224">K8s 클러스터</text>
+  <text class="m" x="236" y="245">API 서버</text>
+  <text class="s" x="36" y="198">인바운드 접속 →</text>
+  <text class="m" x="36" y="406">포트 개방 · 자격 증명을 외부에 둠 → 보안 부담</text>
+  <rect class="frame" x="450" y="56" width="410" height="380" rx="12"/>
+  <text class="f" x="466" y="82">Harness</text>
+  <rect class="acc" x="466" y="210" width="112" height="60" rx="8"/>
+  <text class="s" x="480" y="234">Harness SaaS</text>
+  <text class="m" x="480" y="255">외부</text>
+  <rect x="602" y="120" width="14" height="240" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text class="s" x="609" y="376" text-anchor="middle">방화벽</text>
+  <rect class="box" x="636" y="140" width="208" height="220" rx="8"/>
+  <text class="b" x="650" y="164">내 네트워크</text>
+  <rect class="ok" x="652" y="180" width="176" height="60" rx="8"/>
+  <text class="s" x="666" y="204">Delegate Pod</text>
+  <text class="m" x="666" y="225">task 가져와 실행</text>
+  <rect class="box" x="652" y="270" width="176" height="72" rx="8"/>
+  <text class="s" x="666" y="294">K8s 클러스터</text>
+  <text class="c" x="666" y="313">kubectl · helm</text>
+  <text class="c" x="666" y="330">terraform</text>
+  <text class="s" x="466" y="198">← outbound polling</text>
+  <text class="m" x="466" y="406">밖으로 나가는 연결만 필요 → 인바운드 포트 개방 없음</text>
+  <path class="ln" d="M148,240 L220,236" marker-end="url(#ar)"/>
+  <path class="ln" d="M650,220 L580,232" marker-end="url(#ar)"/>
+  <path class="ln" d="M740,240 L740,268" marker-end="url(#ar)"/>
+</svg>
