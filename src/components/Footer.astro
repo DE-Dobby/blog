@@ -34,7 +34,11 @@ const visitsScript = `(function () {
   }
   function load() {
     if (!cached) {
-      cached = Promise.all([get(base + "?start=" + today + "&end=" + today), get(base)]);
+      cached = Promise.all([get(base + "?start=" + today + "&end=" + today), get(base)]).then(function (c) {
+        // A zero total means tracking isn't live yet; show nothing.
+        if (c[1].replace(/\\D/g, "") === "" || /^0+$/.test(c[1].replace(/\\D/g, ""))) throw new Error("empty");
+        return c;
+      });
       cached.catch(function () {});
     }
     return cached;
