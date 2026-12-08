@@ -1,0 +1,82 @@
+---
+/**
+ * Giscus comments (GitHub Discussions on DE-Dobby/blog). Rendered on post
+ * pages in production builds only, so local dev never creates discussions.
+ */
+const enabled = import.meta.env.PROD;
+---
+
+{
+  enabled && (
+    <section
+      class="comments my-8"
+      aria-labelledby="comments-heading"
+      data-pagefind-ignore
+    >
+      <h2 id="comments-heading" class="mb-4 text-lg font-semibold">
+        댓글
+      </h2>
+      <div id="giscus-container" class="min-h-40" />
+    </section>
+  )
+}
+
+<script>
+  const GISCUS_ORIGIN = "https://giscus.app";
+
+  const giscusTheme = () =>
+    document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+
+  function mountGiscus() {
+    const container = document.getElementById("giscus-container");
+    // ClientRouter swaps the whole body, so a container that already holds
+    // the client script belongs to this page and must not be mounted twice.
+    if (!container || container.querySelector("script, iframe")) return;
+
+    const script = document.createElement("script");
+    const attrs: Record<string, string> = {
+      src: `${GISCUS_ORIGIN}/client.js`,
+      "data-repo": "DE-Dobby/blog",
+      "data-repo-id": "R_kgDOWLB2Ow",
+      "data-category": "Announcements",
+      "data-category-id": "DIC_kwDOWLB2O84DM81A",
+      "data-mapping": "pathname",
+      "data-strict": "1",
+      "data-reactions-enabled": "1",
+      "data-emit-metadata": "0",
+      "data-input-position": "top",
+      "data-theme": giscusTheme(),
+      "data-lang": "ko",
+      "data-loading": "lazy",
+      crossorigin: "anonymous",
+    };
+    for (const [key, value] of Object.entries(attrs)) {
+      script.setAttribute(key, value);
+    }
+    script.async = true;
+    container.appendChild(script);
+  }
+
+  function syncGiscusTheme() {
+    const iframe = document.querySelector<HTMLIFrameElement>(
+      "iframe.giscus-frame"
+    );
+    iframe?.contentWindow?.postMessage(
+      { giscus: { setConfig: { theme: giscusTheme() } } },
+      GISCUS_ORIGIN
+    );
+  }
+
+  // Theme toggles (button or OS preference) flip data-theme on <html>.
+  new MutationObserver(syncGiscusTheme).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  // Mount now (covers a first ClientRouter visit, where this module may run
+  // after astro:page-load) and on every later page load; mounting is idempotent.
+  mountGiscus();
+  document.addEventListener("astro:page-load", mountGiscus);
+</script>
