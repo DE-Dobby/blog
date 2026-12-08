@@ -69,8 +69,8 @@ ogImage: ./images/devroutine-making-of/scene-b11.png
 그래서 질문마다 **채점 포인트 2~3개**를 정해 두고, [Jev](/blog/posts/jev-typesafe-ai/)가 **포인트마다 설명했는지를 확률로 판정**하게 했다. 점수의 이유가 포인트 단위로 보인다.
 
 <div class="phone-row">
-  <figure><img src="/blog/images/devroutine-making-of/iv-3-result.png" alt="잘 답한 경우: 세 포인트 모두 통과, 94점" width="860" height="1500" loading="lazy" decoding="async" /><figcaption>잘 답한 경우: 세 포인트 모두 통과, 94점</figcaption></figure>
-  <figure><img src="/blog/images/devroutine-making-of/iv-w3-result.png" alt="부족한 경우: 저장 레벨과 unpersist를 빠뜨려 33점" width="860" height="1500" loading="lazy" decoding="async" /><figcaption>부족한 경우: 저장 레벨과 unpersist를 빠뜨려 33점</figcaption></figure>
+  <figure><img src="/blog/images/devroutine-making-of/iv-3-result.png?v=2" alt="잘 답한 경우: 세 포인트 모두 통과, 94점" width="858" height="950" loading="lazy" decoding="async" /><figcaption>잘 답한 경우: 세 포인트 모두 통과, 94점</figcaption></figure>
+  <figure><img src="/blog/images/devroutine-making-of/iv-w3-result.png?v=2" alt="부족한 경우: 저장 레벨과 unpersist를 빠뜨려 33점" width="858" height="950" loading="lazy" decoding="async" /><figcaption>부족한 경우: 저장 레벨과 unpersist를 빠뜨려 33점</figcaption></figure>
 </div>
 
 왼쪽은 세 포인트를 모두 설명한 답(94점), 오른쪽은 "cache와 persist는 비슷하다"는 짧은 답(33점)이다. 무엇이 빠졌는지가 바로 보인다.
