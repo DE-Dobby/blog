@@ -24,6 +24,9 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  // Deployed as a GitHub Pages project site: https://de-dobby.github.io/blog/
+  base: "/blog",
+  trailingSlash: "ignore",
   integrations: [
     mdx(),
     sitemap({
@@ -33,8 +36,8 @@ export default defineConfig({
     inlineTocDeprecation(),
   ],
   i18n: {
-    locales: ["en"],
-    defaultLocale: "en",
+    locales: ["ko"],
+    defaultLocale: "ko",
     routing: {
       prefixDefaultLocale: false,
     },

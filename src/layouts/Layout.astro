@@ -4,6 +4,8 @@ import { ClientRouter } from "astro:transitions";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
+// Pretendard (Korean), self-hosted from the pinned `pretendard` npm package.
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@/styles/global.css";
 import CustomHead from "@/custom/Head.astro";
 import CustomBodyEnd from "@/custom/BodyEnd.astro";
