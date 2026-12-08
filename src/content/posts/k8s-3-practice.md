@@ -5,6 +5,7 @@ modDatetime: 2026-12-08T00:00:00+09:00
 description: "kubectl로 Pod를 만들고 조회·삭제하는 기본 실습부터 Minikube에서 직접 빌드한 이미지를 Pod로 띄우고, Service와 Ingress 개념을 정리하기까지의 실습 기록이다."
 tags: [kubernetes, k8s, minikube, docker, ingress]
 topic: "오케스트레이션·운영"
+ogImage: "./images/k8s-3-practice/cover.png"
 series: "Kubernetes 다시 공부하기"
 seriesOrder: 3
 ---

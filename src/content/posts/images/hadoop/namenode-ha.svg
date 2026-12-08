@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="t d">
+  <title id="t">NameNode HA: Active·Standby NameNode와 JournalNode</title>
+  <desc id="d">Active NameNode는 QJM을 통해 JournalNode 과반수에 EditLog를 기록하고, Standby NameNode는 이를 읽어 네임스페이스를 맞춘 뒤 체크포인트로 새 FsImage를 만든다. DataNode는 두 NameNode 모두에 블록 리포트를 보낸다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="498.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">NameNode HA: Active / Standby + JournalNode(QJM)</text>
+  <rect class="acc" x="24" y="120" width="220" height="120" rx="8"/>
+  <text class="b" x="38" y="144">Active NameNode</text>
+  <text class="m" x="38" y="165">클라이언트 요청 처리</text>
+  <text class="m" x="38" y="184">QJM으로 EditLog 기록</text>
+  <rect class="box" x="636" y="120" width="220" height="120" rx="8"/>
+  <text class="b" x="650" y="144">Standby NameNode</text>
+  <text class="m" x="650" y="165">EditLog를 읽어 동기화</text>
+  <text class="m" x="650" y="184">체크포인트(FsImage) 생성</text>
+  <rect class="frame" x="320" y="110" width="240" height="140" rx="12"/>
+  <text class="f" x="336" y="136">JournalNode × 3</text>
+  <rect class="box" x="336" y="160" width="64" height="56" rx="8"/>
+  <text class="b" x="368.0" y="193.0" text-anchor="middle">JN1</text>
+  <rect class="box" x="408" y="160" width="64" height="56" rx="8"/>
+  <text class="b" x="440.0" y="193.0" text-anchor="middle">JN2</text>
+  <rect class="box" x="480" y="160" width="64" height="56" rx="8"/>
+  <text class="b" x="512.0" y="193.0" text-anchor="middle">JN3</text>
+  <text class="m" x="336" y="238">EditLog 공유 (과반수에 기록)</text>
+  <rect class="frame" x="24" y="330" width="832" height="90" rx="12"/>
+  <rect class="box" x="44" y="348" width="180" height="52" rx="8"/>
+  <text class="b" x="134.0" y="379.0" text-anchor="middle">DataNode 1</text>
+  <rect class="box" x="248" y="348" width="180" height="52" rx="8"/>
+  <text class="b" x="338.0" y="379.0" text-anchor="middle">DataNode 2</text>
+  <rect class="box" x="452" y="348" width="180" height="52" rx="8"/>
+  <text class="b" x="542.0" y="379.0" text-anchor="middle">DataNode 3</text>
+  <rect class="box" x="656" y="348" width="180" height="52" rx="8"/>
+  <text class="b" x="746.0" y="379.0" text-anchor="middle">DataNode 4</text>
+  <text class="s" x="440" y="298" text-anchor="middle">DataNode는 두 NameNode 모두에 블록 리포트·heartbeat 전송</text>
+  <text class="m" x="24" y="460">Active에 장애가 나면 Standby가 곧바로 Active 역할을 이어받는다 → NameNode SPOF 해소.</text>
+  <path class="ln" d="M244,180 L318,180" marker-end="url(#ar)"/>
+  <text class="s" x="281" y="170" text-anchor="middle">쓰기</text>
+  <path class="ln" d="M562,180 L634,180" marker-end="url(#ar)"/>
+  <text class="s" x="598" y="170" text-anchor="middle">읽기</text>
+  <path class="ln" d="M746,118 L746,88 L134,88 L134,118" marker-end="url(#ar)"/>
+  <rect x="354.0" y="67" width="172" height="21" rx="5" fill="#f8fafc"/>
+  <text class="s" x="440" y="82" text-anchor="middle">새 FsImage 전달 (체크포인트)</text>
+  <path class="ln dash" d="M134,346 L134,242" marker-end="url(#ar)"/>
+  <path class="ln dash" d="M746,346 L746,242" marker-end="url(#ar)"/>
+</svg>

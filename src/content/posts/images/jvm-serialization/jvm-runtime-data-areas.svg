@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-labelledby="t d">
+  <title id="t">JVM Runtime Data Area</title>
+  <desc id="d">Method Area와 Heap은 모든 쓰레드가 공유하고, Stack, PC Register, Native Method Stack은 쓰레드마다 따로 생긴다. Stack에는 메서드 호출마다 프레임이 쌓인다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="418.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">JVM Runtime Data Area</text>
+  <rect class="frame" x="20" y="56" width="840" height="120" rx="12"/>
+  <text class="f" x="36" y="82">모든 쓰레드가 공유</text>
+  <rect class="acc" x="40" y="100" width="390" height="60" rx="8"/>
+  <text class="b" x="54" y="124">Method Area</text>
+  <text class="m" x="54" y="145">클래스·메서드 정보, 필드, static 변수</text>
+  <rect class="acc" x="450" y="100" width="390" height="60" rx="8"/>
+  <text class="b" x="464" y="124">Heap</text>
+  <text class="m" x="464" y="145">new로 만든 객체·배열 · GC 대상</text>
+  <rect class="frame" x="20" y="196" width="415" height="200" rx="12"/>
+  <text class="f" x="36" y="222">쓰레드 1 전용</text>
+  <rect class="box" x="36" y="240" width="150" height="140" rx="8"/>
+  <text class="b" x="50" y="264">Stack</text>
+  <rect class="ok" x="48" y="268" width="126" height="26" rx="5"/>
+  <text class="m" x="111" y="286" text-anchor="middle">frame: main()</text>
+  <rect class="ok" x="48" y="302" width="126" height="26" rx="5"/>
+  <text class="m" x="111" y="320" text-anchor="middle">frame: run()</text>
+  <rect class="ok" x="48" y="336" width="126" height="26" rx="5"/>
+  <text class="m" x="111" y="354" text-anchor="middle">frame: …</text>
+  <rect class="box" x="200" y="240" width="220" height="60" rx="8"/>
+  <text class="s" x="214" y="264">PC Register</text>
+  <text class="m" x="214" y="285">실행 중인 JVM 명령 주소</text>
+  <rect class="box" x="200" y="320" width="220" height="60" rx="8"/>
+  <text class="s" x="214" y="344">Native Method Stack</text>
+  <text class="m" x="214" y="365">네이티브 코드용</text>
+  <rect class="frame" x="445" y="196" width="415" height="200" rx="12"/>
+  <text class="f" x="461" y="222">쓰레드 2 전용</text>
+  <rect class="box" x="461" y="240" width="150" height="140" rx="8"/>
+  <text class="b" x="475" y="264">Stack</text>
+  <rect class="ok" x="473" y="268" width="126" height="26" rx="5"/>
+  <text class="m" x="536" y="286" text-anchor="middle">frame: main()</text>
+  <rect class="ok" x="473" y="302" width="126" height="26" rx="5"/>
+  <text class="m" x="536" y="320" text-anchor="middle">frame: run()</text>
+  <rect class="ok" x="473" y="336" width="126" height="26" rx="5"/>
+  <text class="m" x="536" y="354" text-anchor="middle">frame: …</text>
+  <rect class="box" x="625" y="240" width="220" height="60" rx="8"/>
+  <text class="s" x="639" y="264">PC Register</text>
+  <text class="m" x="639" y="285">실행 중인 JVM 명령 주소</text>
+  <rect class="box" x="625" y="320" width="220" height="60" rx="8"/>
+  <text class="s" x="639" y="344">Native Method Stack</text>
+  <text class="m" x="639" y="365">네이티브 코드용</text>
+</svg>

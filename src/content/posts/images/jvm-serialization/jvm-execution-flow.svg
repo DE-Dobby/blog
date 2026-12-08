@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">Java 코드가 JVM에서 실행되는 흐름</title>
+  <desc id="d">javac가 .java를 .class 바이트코드로 컴파일하고, JVM의 Class Loader가 이를 Runtime Data Area에 올리면 Execution Engine이 인터프리터와 JIT로 실행하며, Garbage Collector가 힙을 정리한다. JVM이 OS 차이를 감춰 준다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="398.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">Class Loader → Runtime Data Area → Execution Engine</text>
+  <rect class="box" x="24" y="70" width="120" height="60" rx="8"/>
+  <text class="s" x="38" y="94">Hello.java</text>
+  <text class="m" x="38" y="115">소스 코드</text>
+  <rect class="box" x="24" y="170" width="120" height="60" rx="8"/>
+  <text class="s" x="38" y="194">Hello.class</text>
+  <text class="m" x="38" y="215">바이트코드</text>
+  <rect class="frame" x="190" y="56" width="666" height="250" rx="12"/>
+  <text class="f" x="206" y="82">JVM</text>
+  <rect class="acc" x="210" y="110" width="170" height="110" rx="8"/>
+  <text class="b" x="224" y="134">Class Loader</text>
+  <text class="m" x="224" y="155">클래스 로드·링크</text>
+  <text class="m" x="224" y="174">런타임에 동적 로드</text>
+  <rect class="acc" x="420" y="110" width="190" height="110" rx="8"/>
+  <text class="b" x="434" y="134">Runtime Data Area</text>
+  <text class="m" x="434" y="155">Method · Heap</text>
+  <text class="m" x="434" y="174">Stack · PC Register</text>
+  <text class="m" x="434" y="193">Native Method Stack</text>
+  <rect class="acc" x="650" y="110" width="190" height="110" rx="8"/>
+  <text class="b" x="664" y="134">Execution Engine</text>
+  <text class="m" x="664" y="155">인터프리터로 실행</text>
+  <text class="m" x="664" y="174">자주 쓰는 코드는 JIT</text>
+  <rect class="warm" x="420" y="240" width="190" height="50" rx="8"/>
+  <text class="s" x="515.0" y="270.0" text-anchor="middle">Garbage Collector</text>
+  <text class="m" x="626" y="268">참조되지 않는 힙 객체 제거</text>
+  <rect class="box" x="190" y="330" width="666" height="46" rx="8"/>
+  <text class="s" x="523.0" y="358.0" text-anchor="middle">OS / CPU</text>
+  <text class="m" x="24" y="360">JVM 덕분에</text>
+  <text class="m" x="24" y="378">OS와 무관하게 실행</text>
+  <path class="ln" d="M84,130 L84,168" marker-end="url(#ar)"/>
+  <text class="c" x="96" y="154">javac</text>
+  <path class="ln" d="M144,200 L208,180" marker-end="url(#ar)"/>
+  <path class="ln" d="M380,165 L418,165" marker-end="url(#ar)"/>
+  <path class="ln" d="M610,165 L648,165" marker-end="url(#ar)"/>
+  <path class="ln" d="M515,238 L515,222" marker-end="url(#ar)"/>
+  <path class="ln" d="M820,222 L820,328" marker-end="url(#ar)"/>
+</svg>

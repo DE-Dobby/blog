@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-labelledby="t d">
+  <title id="t">SeaweedFS 구조</title>
+  <desc id="d">클라이언트는 S3 gateway나 Filer를 통해 경로 기반으로 접근하고, Filer는 메타데이터를 외부 DB에 둔다. Master는 volume 위치를 관리하고 file id를 발급하며, 실제 데이터는 volume server의 append-only volume에 저장된다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="468.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">SeaweedFS: Master · Volume server · Filer · S3 gateway</text>
+  <rect class="box" x="24" y="70" width="180" height="60" rx="8"/>
+  <text class="s" x="38" y="94">S3 클라이언트</text>
+  <text class="m" x="38" y="115">aws cli · Spark 등</text>
+  <rect class="box" x="24" y="150" width="180" height="60" rx="8"/>
+  <text class="s" x="38" y="174">FUSE · WebDAV</text>
+  <text class="m" x="38" y="195">경로로 접근</text>
+  <rect class="box" x="24" y="300" width="180" height="60" rx="8"/>
+  <text class="s" x="38" y="324">blob 클라이언트</text>
+  <text class="m" x="38" y="345">file id로 직접 접근</text>
+  <rect class="warm" x="260" y="70" width="190" height="60" rx="8"/>
+  <text class="s" x="274" y="94">S3 gateway (선택)</text>
+  <text class="m" x="274" y="115">stateless S3 API</text>
+  <rect class="warm" x="260" y="170" width="190" height="70" rx="8"/>
+  <text class="s" x="274" y="194">Filer (선택)</text>
+  <text class="m" x="274" y="215">디렉터리·파일 이름</text>
+  <text class="m" x="274" y="234">→ file id 매핑</text>
+  <rect class="box" x="260" y="262" width="190" height="50" rx="8"/>
+  <text class="s" x="274" y="286">메타데이터 DB</text>
+  <text class="m" x="274" y="307">leveldb · MySQL · Redis …</text>
+  <rect class="acc" x="520" y="70" width="336" height="90" rx="8"/>
+  <text class="b" x="534" y="94">Master (1대 또는 Raft 3대)</text>
+  <text class="m" x="534" y="115">volume → volume server 위치 관리</text>
+  <text class="m" x="534" y="134">file id 발급</text>
+  <rect class="frame" x="520" y="200" width="336" height="220" rx="12"/>
+  <text class="f" x="536" y="226">Volume servers</text>
+  <rect class="box" x="536" y="240" width="304" height="48" rx="8"/>
+  <text class="s" x="550" y="269">volume server 1</text>
+  <rect class="blk" x="690" y="250" width="40" height="28" rx="4"/>
+  <text class="m" x="710" y="269" text-anchor="middle">v1</text>
+  <rect class="blk" x="738" y="250" width="40" height="28" rx="4"/>
+  <text class="m" x="758" y="269" text-anchor="middle">v2</text>
+  <rect class="blk" x="786" y="250" width="40" height="28" rx="4"/>
+  <text class="m" x="806" y="269" text-anchor="middle">v3</text>
+  <rect class="box" x="536" y="298" width="304" height="48" rx="8"/>
+  <text class="s" x="550" y="327">volume server 2</text>
+  <rect class="blk" x="690" y="308" width="40" height="28" rx="4"/>
+  <text class="m" x="710" y="327" text-anchor="middle">v4</text>
+  <rect class="blk" x="738" y="308" width="40" height="28" rx="4"/>
+  <text class="m" x="758" y="327" text-anchor="middle">v5</text>
+  <rect class="blk" x="786" y="308" width="40" height="28" rx="4"/>
+  <text class="m" x="806" y="327" text-anchor="middle">v6</text>
+  <rect class="box" x="536" y="356" width="304" height="48" rx="8"/>
+  <text class="s" x="550" y="385">volume server 3</text>
+  <rect class="blk" x="690" y="366" width="40" height="28" rx="4"/>
+  <text class="m" x="710" y="385" text-anchor="middle">v7</text>
+  <rect class="blk" x="738" y="366" width="40" height="28" rx="4"/>
+  <text class="m" x="758" y="385" text-anchor="middle">v8</text>
+  <rect class="blk" x="786" y="366" width="40" height="28" rx="4"/>
+  <text class="m" x="806" y="385" text-anchor="middle">v9</text>
+  <text class="s" x="252" y="370">Master에 위치 조회 후</text>
+  <text class="s" x="252" y="389">volume server와 직접 읽기·쓰기</text>
+  <text class="m" x="24" y="452">Master + Volume server만으로 blob store, Filer를 붙이면 경로 기반 파일 시스템, 그 위에 S3·FUSE·WebDAV.</text>
+  <path class="ln" d="M204,100 L258,100" marker-end="url(#ar)"/>
+  <path class="ln" d="M204,180 L258,195" marker-end="url(#ar)"/>
+  <path class="ln" d="M355,130 L355,168" marker-end="url(#ar)"/>
+  <path class="ln" d="M355,240 L355,260" marker-end="url(#ar)"/>
+  <path class="ln" d="M450,190 L518,130" marker-end="url(#ar)"/>
+  <text class="s" x="500" y="180">volume 조회</text>
+  <path class="ln" d="M450,215 L534,260" marker-end="url(#ar)"/>
+  <text class="s" x="446" y="272">읽기·쓰기</text>
+  <path class="ln" d="M204,330 L240,330 L240,400 L518,400" marker-end="url(#ar)"/>
+</svg>
