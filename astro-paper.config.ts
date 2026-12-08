@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     // Origin only. The /blog sub-path is set via `base` in astro.config.ts.
     url: "https://de-dobby.github.io",
-    title: "DE-Dobby",
+    title: "Dobby.log",
     description:
       "데이터 엔지니어의 기술 블로그. 데이터 레이크하우스, Apache Iceberg, 스트리밍, 오픈소스 이야기를 기록합니다.",
     author: "DE-Dobby",
