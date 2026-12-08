@@ -98,6 +98,25 @@ const linkedin = `https://www.linkedin.com/in/${encodeURIComponent("대성-김-7
   <Breadcrumb />
 
   <main id="main-content" class="app-layout about pb-12">
+    <a
+      class="contrib-badge"
+      href="https://github.com/apache/iceberg-python/pull/4638"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="13"
+        height="13"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"><path d="M5 12l5 5l10 -10"></path></svg
+      >
+      Apache Iceberg Contributor
+    </a>
     <div class="eyebrow">About</div>
     <h1>
       안정성과 성능 위에<br /><em>AI까지</em> 올리는 데이터 플랫폼을 고민합니다.
@@ -140,6 +159,15 @@ const linkedin = `https://www.linkedin.com/in/${encodeURIComponent("대성-김-7
 
     <h2>오픈소스<span class="sec">OPEN SOURCE</span></h2>
     <ul class="list">
+      <li>
+        Apache Iceberg (PyIceberg) Contributor · <a
+          href="https://github.com/apache/iceberg-python/pull/4638"
+          target="_blank"
+          rel="noopener noreferrer">#4638</a
+        > 지울 게 없는 스냅샷 만료가 새 메타데이터를 쓰던 버그 수정 (병합) · <a
+          href={url("posts/pyiceberg-expire-snapshots-noop")}>기여기 →</a
+        >
+      </li>
       <li>
         SeaweedFS · <a
           href="https://github.com/seaweedfs/seaweedfs/issues/13367"
@@ -205,6 +233,27 @@ const linkedin = `https://www.linkedin.com/in/${encodeURIComponent("대성-김-7
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--muted-foreground);
+  }
+  .contrib-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 12px;
+    padding: 3px 10px 3px 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+  .contrib-badge:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .lead {
     margin: 0 0 14px;
