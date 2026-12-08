@@ -34,9 +34,23 @@ ogImage: ./images/devroutine-making-of/scene-b11.png
 
 가장 공을 들인 부분이다. 글로 읽으면 헷갈리는 동작을 **단계별 애니메이션**으로 만들었다. 재생·일시 정지·다시 보기가 되고, 옆에 해설이 붙는다.
 
-![Spark 셔플: 같은 키가 같은 목적지에서 만난다](./images/devroutine-making-of/scene-b11.png)
+<figure class="scene-video">
+  <video autoplay loop muted playsinline preload="auto" width="1400" height="788" poster="/blog/images/devroutine-making-of/scene-b11-poster.png" aria-label="Spark 셔플: 같은 키가 같은 목적지에서 만난다">
+    <source src="/blog/images/devroutine-making-of/scene-b11.mp4" type="video/mp4" />
+    <source src="/blog/images/devroutine-making-of/scene-b11.webm" type="video/webm" />
+    <img src="/blog/images/devroutine-making-of/scene-b11-poster.png" alt="Spark 셔플: 같은 키가 같은 목적지에서 만난다" width="1400" height="788" />
+  </video>
+  <figcaption>Spark 셔플: 같은 키가 같은 목적지에서 만난다</figcaption>
+</figure>
 
-![LLM KV 캐시: 기존 K·V는 재사용하고 새 위치만 계산한다](./images/devroutine-making-of/scene-lb10.png)
+<figure class="scene-video">
+  <video autoplay loop muted playsinline preload="auto" width="1400" height="788" poster="/blog/images/devroutine-making-of/scene-lb10-poster.png" aria-label="LLM KV 캐시: 기존 K·V는 재사용하고 새 위치만 계산한다">
+    <source src="/blog/images/devroutine-making-of/scene-lb10.mp4" type="video/mp4" />
+    <source src="/blog/images/devroutine-making-of/scene-lb10.webm" type="video/webm" />
+    <img src="/blog/images/devroutine-making-of/scene-lb10-poster.png" alt="LLM KV 캐시: 기존 K·V는 재사용하고 새 위치만 계산한다" width="1400" height="788" />
+  </video>
+  <figcaption>LLM KV 캐시: 기존 K·V는 재사용하고 새 위치만 계산한다</figcaption>
+</figure>
 
 ## 2. 매일 조금씩 푸는 구조
 

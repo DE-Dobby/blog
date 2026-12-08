@@ -331,7 +331,7 @@ const ogImage = ogImageUrl
     requestAnimationFrame(() => {
       const images = Array.from(article.querySelectorAll("img"));
       for (const image of images) {
-        if (image.closest("a")) continue;
+        if (image.closest("a, video")) continue;
         image.setAttribute("role", "button");
         image.setAttribute("tabindex", "0");
         image.setAttribute("aria-haspopup", "dialog");
@@ -688,6 +688,30 @@ const ogImage = ogImageUrl
       window.__closeLightbox?.()
     );
   }
+
+  // Looping post videos autoplay muted; with reduced motion they stay on the
+  // poster and get controls so the reader can choose to play them.
+  (function initMotionVideos() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const videos = document.querySelectorAll(".app-prose video[loop][muted]");
+    const apply = () => {
+      for (const video of videos) {
+        if (reduce.matches) {
+          video.removeAttribute("autoplay");
+          video.controls = true;
+          video.pause();
+          video.currentTime = 0;
+          video.load();
+        } else {
+          video.controls = false;
+          video.play().catch(() => {});
+        }
+      }
+    };
+    if (!videos.length) return;
+    if (reduce.matches) apply();
+    reduce.addEventListener("change", apply);
+  })();
 
   document.addEventListener("astro:after-swap", () =>
     window.scrollTo({ left: 0, top: 0, behavior: "instant" })
