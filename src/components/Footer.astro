@@ -21,7 +21,12 @@ const visitsScript = `(function () {
   if (window.__gcVisits) return;
   window.__gcVisits = true;
   var base = "https://dobby.goatcounter.com/counter/TOTAL.json";
+  // GoatCounter's end date is exclusive, so "today" is [today, tomorrow).
+  // Total also uses end=tomorrow: the bare TOTAL.json URL is edge-cached for
+  // a long time, while a dated URL gets a fresh cache key every day.
   var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+  var p = today.split("-").map(Number);
+  var tomorrow = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1)).toISOString().slice(0, 10);
   var cached = null;
   function get(url) {
     return fetch(url).then(function (r) {
@@ -34,7 +39,7 @@ const visitsScript = `(function () {
   }
   function load() {
     if (!cached) {
-      cached = Promise.all([get(base + "?start=" + today + "&end=" + today), get(base)]).then(function (c) {
+      cached = Promise.all([get(base + "?start=" + today + "&end=" + tomorrow), get(base + "?end=" + tomorrow)]).then(function (c) {
         // A zero total means tracking isn't live yet; show nothing.
         if (c[1].replace(/\\D/g, "") === "" || /^0+$/.test(c[1].replace(/\\D/g, ""))) throw new Error("empty");
         return c;
