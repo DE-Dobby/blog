@@ -1,10 +1,11 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
+import { TOPIC_SLUGS, type TopicName } from "@/utils/topics";
 import config from "@/config";
 
 const about = await getEntry("pages", "about");
@@ -15,7 +16,75 @@ if (!about) {
   );
 }
 
-const { Content } = await render(about);
+const locale = Astro.currentLocale ?? config.site.lang;
+const url = (path: string) => getRelativeLocaleUrl(locale, path);
+
+const chips = [
+  "Reliability",
+  "Performance",
+  "Lakehouse",
+  "Streaming",
+  "Query Engine",
+  "Data Platform",
+  "AI",
+];
+
+const topics: { name: TopicName; desc: string }[] = [
+  { name: "레이크하우스·테이블 포맷", desc: "테이블 포맷, 카탈로그, 스토리지" },
+  { name: "스트리밍·Kafka", desc: "수집, 스트림 처리, 상태 관리" },
+  { name: "배치·처리 엔진", desc: "Spark, Hadoop 계열 처리" },
+  { name: "오케스트레이션·운영", desc: "스케줄링, 모니터링, 인프라" },
+  { name: "AI", desc: "RAG, 에이전트, LLM 활용" },
+  { name: "CS 노트", desc: "운영체제, JVM, 언어 기초" },
+];
+
+const selected = [
+  {
+    kicker: "LAKEHOUSE",
+    title: "Apache Iceberg 최적화",
+    desc: "대용량 Hive 테이블을 Iceberg로 옮기며 파일 크기와 삭제 전략을 튜닝한 기록.",
+    slug: "iceberg-optimization",
+  },
+  {
+    kicker: "QUERY ENGINE",
+    title: "Trino vs StarRocks 비교해보기",
+    desc: "같은 스토리지·카탈로그 위에서 두 엔진을 같은 쿼리로 돌려 본 비교.",
+    slug: "trino-vs-starrocks-seaweedfs-polaris",
+  },
+  {
+    kicker: "AI",
+    title: "Jev로 RAG 환각 검증 비용 84% 줄이기",
+    desc: "가벼운 모델이 먼저 판정하고 필요할 때만 큰 모델로 넘기는 구조.",
+    slug: "jev-rag-hallucination-cost",
+  },
+  {
+    kicker: "AI",
+    title: "멍킁킁: 온톨로지 기반 상담 에이전트",
+    desc: "RAG 대신 지식 그래프로 일관된 답을 내도록 만든 원티드 AI Championship 2026 출품작.",
+    slug: "mungkungkung-ontology-agent",
+  },
+];
+
+const principles = [
+  [
+    "직접 해본 것만 씁니다.",
+    "공식 문서 요약보다 재현한 실험, 운영하며 바꾼 설계를 남깁니다.",
+  ],
+  [
+    "실패와 트레이드오프도 기록합니다.",
+    "무엇을 포기했는지가 다음 선택에 더 도움이 됩니다.",
+  ],
+  [
+    "버전과 날짜를 밝힙니다.",
+    "오래된 글엔 기준 버전을 적고, 크게 고치면 수정일을 남깁니다.",
+  ],
+  [
+    "출처를 표시합니다.",
+    "참고한 글·문서는 링크하고, 그림은 직접 다시 그립니다.",
+  ],
+];
+
+const linkedin = `https://www.linkedin.com/in/${encodeURIComponent("대성-김-700a62360")}`;
 ---
 
 <Layout
@@ -28,9 +97,218 @@ const { Content } = await render(about);
 
   <Breadcrumb />
 
-  <Main pageTitle={about.data.title} class="app-prose">
-    <Content />
-  </Main>
+  <main id="main-content" class="app-layout about pb-12">
+    <div class="eyebrow">About</div>
+    <h1>
+      안정성과 성능 위에<br /><em>AI까지</em> 올리는 데이터 플랫폼을 고민합니다.
+    </h1>
+    <p class="lead">
+      데이터 엔지니어 김대성입니다. 장애 없이 오래 쌓이는 <b>안정성</b>, 필요할
+      때 바로 답하는 <b>성능</b>, 그리고 그 데이터를 <b>AI</b>가 제대로 쓰게
+      만드는 일까지, 한 플랫폼 안에서 함께 다루는 방법을 고민합니다.
+      레이크하우스와 스트리밍 시스템을 설계·운영하며 내린 선택과 트레이드오프,
+      실패를 이곳에 기록합니다.
+    </p>
+    <ul class="chips" aria-label="관심 분야">
+      {chips.map(chip => <li>{chip}</li>)}
+    </ul>
+
+    <h2>이 블로그에서 다루는 것<span class="sec">TOPICS</span></h2>
+    <div class="topics">
+      {
+        topics.map(t => (
+          <a href={url(`posts/topic/${TOPIC_SLUGS[t.name]}`)}>
+            <b>{t.name}</b>
+            <span>{t.desc}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2>대표 글<span class="sec">SELECTED</span></h2>
+    <div class="cards">
+      {
+        selected.map(p => (
+          <a href={url(`posts/${p.slug}`)}>
+            <span class="k">{p.kicker}</span>
+            <b>{p.title}</b>
+            <span class="d">{p.desc}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2>오픈소스<span class="sec">OPEN SOURCE</span></h2>
+    <ul class="list">
+      <li>
+        SeaweedFS · <a
+          href="https://github.com/seaweedfs/seaweedfs/issues/13367"
+          target="_blank"
+          rel="noopener noreferrer">#13367</a
+        > IAM 설정 없이 STS 호출 시 실패하는 문제 리포트
+      </li>
+    </ul>
+
+    <h2>이 블로그의 원칙<span class="sec">HOW I WRITE</span></h2>
+    <ul class="list">
+      {
+        principles.map(([head, body]) => (
+          <li>
+            <b>{head}</b> {body}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>연락<span class="sec">CONTACT</span></h2>
+    <p>
+      GitHub <a
+        href="https://github.com/DE-Dobby"
+        target="_blank"
+        rel="noopener noreferrer">DE-Dobby</a
+      > · <a href={linkedin} target="_blank" rel="noopener noreferrer"
+        >LinkedIn</a
+      >
+    </p>
+  </main>
 
   <Footer />
 </Layout>
+
+<style>
+  .about {
+    font-size: 15px;
+    line-height: 1.75;
+    word-break: keep-all;
+  }
+  .about h1 {
+    margin: 8px 0 12px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+  }
+  .about h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .about h2 {
+    margin: 32px 0 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .sec {
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+  }
+  .lead {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: var(--muted-foreground);
+  }
+  .lead b {
+    color: var(--foreground);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 5px;
+  }
+  .chips li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--chip-foreground);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .topics,
+  .cards {
+    display: grid;
+    gap: 10px;
+  }
+  .topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .topics a,
+  .cards a {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--foreground);
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      transform 0.15s;
+  }
+  .topics a:hover,
+  .cards a:hover {
+    border-color: var(--accent);
+  }
+  .topics a {
+    padding: 12px 14px;
+  }
+  .topics b {
+    display: block;
+    font-size: 14.5px;
+  }
+  .topics span {
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+  }
+  .cards a {
+    padding: 14px 16px;
+  }
+  .cards .k {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .cards b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+  .cards .d {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+  .list {
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .list li {
+    margin: 4px 0;
+  }
+  .about p a,
+  .list a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    .about h1 {
+      font-size: 28px;
+    }
+    .topics,
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
