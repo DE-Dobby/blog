@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560" role="img" aria-labelledby="t d">
+  <title id="t">실습 클러스터 구성: YARN 모드와 Standalone 모드</title>
+  <desc id="d">Master 노드 1대와 Worker 노드 3대. YARN 모드에서는 ResourceManager가 NodeManager에 컨테이너를 할당해 Executor를 띄우고, Standalone 모드에서는 Spark Master가 각 Worker에 Executor를 직접 띄운다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .big { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .small { fill: #fef3c7; stroke: #d97706; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="558.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">실습 클러스터: Master 1대 + Worker 3대</text>
+  <rect class="frame" x="20" y="56" width="410" height="480" rx="12"/>
+  <text class="f" x="36" y="82">YARN 모드</text>
+  <text class="c" x="36" y="102">--master yarn</text>
+  <rect class="box" x="36" y="118" width="378" height="104" rx="10"/>
+  <text class="b" x="50" y="142">master</text>
+  <rect class="acc" x="50.0" y="154" width="111.3" height="54" rx="7"/>
+  <text class="s" x="105.7" y="177" text-anchor="middle">ResourceManager</text>
+  <text class="m" x="105.7" y="196" text-anchor="middle">자원 할당</text>
+  <rect class="acc" x="169.3" y="154" width="111.3" height="54" rx="7"/>
+  <text class="s" x="225.0" y="177" text-anchor="middle">Driver</text>
+  <text class="m" x="225.0" y="196" text-anchor="middle">pyspark 셸</text>
+  <rect class="acc" x="288.7" y="154" width="111.3" height="54" rx="7"/>
+  <text class="s" x="344.3" y="177" text-anchor="middle">NameNode</text>
+  <text class="m" x="344.3" y="196" text-anchor="middle">HDFS</text>
+  <path class="ln" d="M225,222 L95.0,300" marker-end="url(#ar)"/>
+  <path class="ln" d="M225,222 L225.0,300" marker-end="url(#ar)"/>
+  <path class="ln" d="M225,222 L355.0,300" marker-end="url(#ar)"/>
+  <rect class="box" x="36.0" y="302" width="118" height="150" rx="10"/>
+  <text class="b" x="48.0" y="326">worker-1</text>
+  <text class="s" x="48.0" y="348">NodeManager</text>
+  <text class="m" x="48.0" y="366">8 Core / 8 GB</text>
+  <rect class="acc" x="46.0" y="380" width="98" height="56" rx="7"/>
+  <text class="s" x="95.0" y="403" text-anchor="middle">Executor</text>
+  <text class="m" x="95.0" y="422" text-anchor="middle">YARN 컨테이너</text>
+  <rect class="box" x="166.0" y="302" width="118" height="150" rx="10"/>
+  <text class="b" x="178.0" y="326">worker-2</text>
+  <text class="s" x="178.0" y="348">NodeManager</text>
+  <text class="m" x="178.0" y="366">8 Core / 8 GB</text>
+  <rect class="acc" x="176.0" y="380" width="98" height="56" rx="7"/>
+  <text class="s" x="225.0" y="403" text-anchor="middle">Executor</text>
+  <text class="m" x="225.0" y="422" text-anchor="middle">YARN 컨테이너</text>
+  <rect class="box" x="296.0" y="302" width="118" height="150" rx="10"/>
+  <text class="b" x="308.0" y="326">worker-3</text>
+  <text class="s" x="308.0" y="348">NodeManager</text>
+  <text class="m" x="308.0" y="366">8 Core / 8 GB</text>
+  <rect class="acc" x="306.0" y="380" width="98" height="56" rx="7"/>
+  <text class="s" x="355.0" y="403" text-anchor="middle">Executor</text>
+  <text class="m" x="355.0" y="422" text-anchor="middle">YARN 컨테이너</text>
+  <text class="m" x="36" y="486">Executor는 NodeManager가 띄운 컨테이너 안에서 실행</text>
+  <text class="m" x="36" y="506">컨테이너 메모리 = executor-memory + 오버헤드</text>
+  <rect class="frame" x="450" y="56" width="410" height="480" rx="12"/>
+  <text class="f" x="466" y="82">Standalone 모드</text>
+  <text class="c" x="466" y="102">--master spark://master:7177</text>
+  <rect class="box" x="466" y="118" width="378" height="104" rx="10"/>
+  <text class="b" x="480" y="142">master</text>
+  <rect class="acc" x="480.0" y="154" width="167.0" height="54" rx="7"/>
+  <text class="s" x="563.5" y="177" text-anchor="middle">Spark Master</text>
+  <text class="m" x="563.5" y="196" text-anchor="middle">Worker 관리</text>
+  <rect class="acc" x="655.0" y="154" width="167.0" height="54" rx="7"/>
+  <text class="s" x="738.5" y="177" text-anchor="middle">Driver</text>
+  <text class="m" x="738.5" y="196" text-anchor="middle">pyspark 셸</text>
+  <path class="ln" d="M655,222 L525.0,300" marker-end="url(#ar)"/>
+  <path class="ln" d="M655,222 L655.0,300" marker-end="url(#ar)"/>
+  <path class="ln" d="M655,222 L785.0,300" marker-end="url(#ar)"/>
+  <rect class="box" x="466.0" y="302" width="118" height="150" rx="10"/>
+  <text class="b" x="478.0" y="326">worker-1</text>
+  <text class="s" x="478.0" y="348">Spark Worker</text>
+  <text class="m" x="478.0" y="366">8 Core / 8 GB</text>
+  <rect class="acc" x="476.0" y="380" width="98" height="56" rx="7"/>
+  <text class="s" x="525.0" y="403" text-anchor="middle">Executor</text>
+  <text class="m" x="525.0" y="422" text-anchor="middle">Worker가 실행</text>
+  <rect class="box" x="596.0" y="302" width="118" height="150" rx="10"/>
+  <text class="b" x="608.0" y="326">worker-2</text>
+  <text class="s" x="608.0" y="348">Spark Worker</text>
+  <text class="m" x="608.0" y="366">8 Core / 8 GB</text>
+  <rect class="acc" x="606.0" y="380" width="98" height="56" rx="7"/>
+  <text class="s" x="655.0" y="403" text-anchor="middle">Executor</text>
+  <text class="m" x="655.0" y="422" text-anchor="middle">Worker가 실행</text>
+  <rect class="box" x="726.0" y="302" width="118" height="150" rx="10"/>
+  <text class="b" x="738.0" y="326">worker-3</text>
+  <text class="s" x="738.0" y="348">Spark Worker</text>
+  <text class="m" x="738.0" y="366">8 Core / 8 GB</text>
+  <rect class="acc" x="736.0" y="380" width="98" height="56" rx="7"/>
+  <text class="s" x="785.0" y="403" text-anchor="middle">Executor</text>
+  <text class="m" x="785.0" y="422" text-anchor="middle">Worker가 실행</text>
+  <text class="m" x="466" y="486">Core 수를 지정하지 않으면 Worker Core를 모두 할당</text>
+  <text class="m" x="466" y="506">먼저 뜬 App이 Core를 다 쓰면 다음 App은 WAITING</text>
+  <rect x="177" y="247" width="96" height="22" rx="6" fill="#f1f5f9"/>
+  <text class="m" x="225" y="262" text-anchor="middle">컨테이너 할당</text>
+  <rect x="607" y="247" width="96" height="22" rx="6" fill="#f1f5f9"/>
+  <text class="m" x="655" y="262" text-anchor="middle">Executor 실행</text>
+</svg>

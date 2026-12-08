@@ -1,0 +1,60 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Pagination from "@/components/Pagination.astro";
+import TopicFilter from "@/components/TopicFilter.astro";
+import PostGrid from "@/components/PostGrid.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getSeriesList } from "@/utils/series";
+import { TOPICS } from "@/utils/topics";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = getSortedPosts(
+    await getCollection("posts", ({ data }) => !data.draft)
+  );
+  return TOPICS.flatMap(topic =>
+    paginate(
+      posts.filter(p => p.data.topic === topic.name),
+      {
+        params: { topic: topic.slug },
+        props: { topic, allPosts: posts },
+        pageSize: config.posts.perPage,
+      }
+    )
+  );
+}) satisfies GetStaticPaths;
+
+const { page, topic, allPosts } = Astro.props;
+const seriesList = getSeriesList(allPosts);
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+---
+
+<Layout
+  title={`${topic.name} | ${t.pages.postsTitle} | ${config.site.title}`}
+  description={`"${topic.name}" 주제로 작성한 글 목록입니다.`}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main
+    pageTitle={t.pages.postsTitle}
+    pageDesc={`"${topic.name}" 주제의 글입니다.`}
+  >
+    <TopicFilter posts={allPosts} current={topic.slug} />
+    <PostGrid posts={page.data} seriesList={seriesList} />
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

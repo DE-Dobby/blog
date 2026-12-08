@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { TOPICS } from "@/utils/topics";
+import config from "@/config";
+
+type Props = {
+  /** All visible posts, used for per-topic counts. */
+  posts: CollectionEntry<"posts">[];
+  /** Slug of the selected topic; undefined means "전체". */
+  current?: string;
+};
+
+const { posts, current } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+
+const items = [
+  {
+    label: "전체",
+    slug: undefined,
+    href: getRelativeLocaleUrl(locale, "posts"),
+    count: posts.length,
+  },
+  ...TOPICS.map(topic => ({
+    label: topic.name,
+    slug: topic.slug,
+    href: getRelativeLocaleUrl(locale, `posts/topic/${topic.slug}`),
+    count: posts.filter(p => p.data.topic === topic.name).length,
+  })),
+];
+---
+
+<nav aria-label="주제별 글 보기" class="mb-6">
+  <ul class="flex flex-wrap gap-2">
+    {
+      items.map(item => {
+        const active = item.slug === current;
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition-colors",
+                active
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-border bg-chip text-chip-foreground hover:border-accent",
+              ]}
+            >
+              {item.label}
+              <span
+                class:list={[
+                  "text-[11px] font-medium",
+                  active ? "opacity-80" : "text-muted-foreground",
+                ]}
+              >
+                {item.count}
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
