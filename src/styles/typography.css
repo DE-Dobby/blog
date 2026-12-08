@@ -60,6 +60,32 @@
       @apply opacity-75;
     }
 
+    /* Looping scene video: <figure class="scene-video"><video><figcaption> */
+    .scene-video {
+      margin: 1.75rem 0;
+
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1400 / 788;
+        margin: 0;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #13232b;
+      }
+
+      figcaption {
+        margin-top: 0.5rem;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        text-align: center;
+        color: var(--muted-foreground);
+        opacity: 1;
+        word-break: keep-all;
+      }
+    }
+
     /* Row of phone screenshots: <div class="phone-row"><figure><img><figcaption> */
     .phone-row {
       display: flex;
