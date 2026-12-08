@@ -1,0 +1,43 @@
+---
+// Terminal "d_" brand mark. Inline so it inherits no colors and needs no
+// request; `id` keeps gradient ids unique when the mark appears twice.
+type Props = { id: string; class?: string };
+const { id, class: className } = Astro.props;
+const gid = `dl-g-${id}`;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+  focusable="false"
+  class:list={["inline-block shrink-0", className]}
+>
+  <defs>
+    <linearGradient id={gid} x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#2563eb"></stop>
+      <stop offset="1" stop-color="#06b6d4"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0f172a"></rect>
+  <rect
+    x="1.5"
+    y="1.5"
+    width="61"
+    height="61"
+    rx="14.5"
+    fill="none"
+    stroke={`url(#${gid})`}
+    stroke-width="3"></rect>
+  <path
+    d="M15 24l8 8-8 8"
+    fill="none"
+    stroke="#22d3ee"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+  <path
+    d="M36.27 31.74V24.77H39.69V43H36.27V41.05Q35.72 42.19 34.85 42.77Q33.97 43.34 32.79 43.34Q30.54 43.34 29.3 41.54Q28.05 39.73 28.05 36.45Q28.05 33.12 29.31 31.34Q30.57 29.56 32.91 29.56Q33.96 29.56 34.8 30.1Q35.64 30.65 36.27 31.74ZM31.49 36.47Q31.49 38.37 32.12 39.45Q32.75 40.53 33.87 40.53Q34.98 40.53 35.62 39.45Q36.27 38.37 36.27 36.47Q36.27 34.57 35.62 33.5Q34.98 32.42 33.87 32.42Q32.75 32.42 32.12 33.5Q31.49 34.57 31.49 36.47Z"
+    fill="#fff"></path>
+  <rect x="43" y="39" width="10" height="4" rx="1.5" fill="#60a5fa"></rect>
+</svg>

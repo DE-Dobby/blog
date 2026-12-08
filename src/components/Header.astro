@@ -8,6 +8,7 @@ import IconX from "@/assets/icons/IconX.svg";
 import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import LogoMark from "@/components/LogoMark.astro";
 
 const { site, features } = config;
 
@@ -68,10 +69,7 @@ const showSearch = features.search !== false;
       href={getRelativeLocaleUrl(locale, "")}
       class="flex shrink-0 items-center gap-2 text-[15px] font-bold whitespace-nowrap"
     >
-      <i
-        aria-hidden="true"
-        class="from-accent to-accent-2 inline-block size-[22px] rounded-md bg-linear-135"
-      ></i>
+      <LogoMark id="header" class="size-[22px]" />
       <span>Dobby<span class="text-accent">.log</span></span>
     </a>
 

@@ -7,4 +7,26 @@ type Props = {
   title: string;
   description: string;
 };
+
+// GoatCounter analytics: production builds only (not `astro dev`).
+const analytics = import.meta.env.PROD;
+
+// ClientRouter swaps pages without a full load, so count each swap too.
+const countOnSwap = `document.addEventListener("astro:after-swap", function () {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: location.pathname + location.search });
+  }
+});`;
 ---
+
+{
+  analytics && (
+    <script
+      is:inline
+      data-goatcounter="https://dobby.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    />
+  )
+}
+{analytics && <script is:inline set:html={countOnSwap} />}
