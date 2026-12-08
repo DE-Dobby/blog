@@ -78,6 +78,7 @@ const t = useTranslations(locale);
         element: "#pagefind-search",
         bundlePath,
         showImages: false,
+        autofocus: true,
         showSubResults: true,
         processTerm: function (term: string) {
           params.set("q", term); // Update the `q` parameter in the URL

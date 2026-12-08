@@ -1,0 +1,13 @@
+---
+type Props = { class?: string };
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "border-border text-muted-foreground rounded-[14px] border border-dashed px-5 py-8 text-center text-sm leading-relaxed",
+    className,
+  ]}
+>
+  <slot />
+</div>

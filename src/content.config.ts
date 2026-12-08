@@ -14,6 +14,10 @@ const posts = defineCollection({
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
       featured: z.boolean().optional(),
+      // Series: posts sharing the same `series` name are grouped and ordered
+      // by `seriesOrder` (falls back to publish date).
+      series: z.string().trim().min(1).optional(),
+      seriesOrder: z.number().int().positive().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
       ogImage: image().or(z.string()).optional(),

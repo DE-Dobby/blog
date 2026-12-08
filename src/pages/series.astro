@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import SeriesSteps from "@/components/SeriesSteps.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getSeriesList } from "@/utils/series";
+import config from "@/config";
+
+const posts = getSortedPosts(await getCollection("posts"));
+const seriesList = getSeriesList(posts);
+---
+
+<Layout
+  title={`시리즈 | ${config.site.title}`}
+  description="주제별로 이어지는 글을 순서대로 모아 둔 시리즈 목록입니다."
+>
+  <Header />
+  <main id="main-content" class="site-layout pt-10 pb-12">
+    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">시리즈</h1>
+    <p class="text-muted-foreground mt-2 mb-8">
+      주제별로 이어지는 글을 순서대로 모아 두었습니다.
+    </p>
+
+    {
+      seriesList.length > 0 ? (
+        <div class="space-y-10">
+          {seriesList.map(series => (
+            <section id={series.slug} aria-labelledby={`${series.slug}-title`}>
+              <div class="mb-4 flex items-baseline justify-between gap-4">
+                <h2
+                  id={`${series.slug}-title`}
+                  class="text-xl font-bold tracking-tight"
+                >
+                  {series.name}
+                </h2>
+                <span class="text-muted-foreground shrink-0 text-sm">
+                  {series.posts.length}편
+                </span>
+              </div>
+              <SeriesSteps series={series} />
+            </section>
+          ))}
+        </div>
+      ) : (
+        <EmptyState>
+          아직 연재 중인 시리즈가 없습니다. 첫 시리즈가 시작되면 이곳에 순서대로
+          모아 둘게요.
+        </EmptyState>
+      )
+    }
+  </main>
+  <Footer />
+</Layout>

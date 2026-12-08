@@ -1,0 +1,33 @@
+---
+import { getPostUrl } from "@/utils/getPostPaths";
+import { getSeriesIndex, pad2, type Series } from "@/utils/series";
+
+type Props = {
+  series: Series;
+  limit?: number;
+};
+
+const { series, limit } = Astro.props;
+const posts = limit ? series.posts.slice(0, limit) : series.posts;
+---
+
+<ol class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+  {
+    posts.map(post => (
+      <li class="border-border bg-card hover:border-accent relative rounded-xl border p-3.5 transition-colors">
+        <div class="text-accent text-[11px] font-bold tracking-[0.08em]">
+          {pad2(getSeriesIndex(series, post))}
+        </div>
+        <a
+          href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
+          class="mt-1.5 mb-1 block text-sm leading-snug font-bold after:absolute after:inset-0"
+        >
+          {post.data.title}
+        </a>
+        <span class="text-muted-foreground line-clamp-2-safe text-xs leading-relaxed">
+          {post.data.description}
+        </span>
+      </li>
+    ))
+  }
+</ol>

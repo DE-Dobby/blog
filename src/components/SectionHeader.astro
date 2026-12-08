@@ -1,0 +1,29 @@
+---
+type Props = {
+  title: string;
+  desc?: string;
+  moreHref?: string;
+  moreLabel?: string;
+  id?: string;
+};
+const { title, desc, moreHref, moreLabel, id } = Astro.props;
+---
+
+<div class="mb-4 flex items-end justify-between gap-4">
+  <div>
+    <h2 id={id} class="text-[22px] leading-tight font-bold tracking-tight">
+      {title}
+    </h2>
+    {desc && <p class="text-muted-foreground mt-1 text-[13px]">{desc}</p>}
+  </div>
+  {
+    moreHref && (
+      <a
+        href={moreHref}
+        class="text-accent shrink-0 text-[13px] font-medium hover:underline"
+      >
+        {moreLabel}
+      </a>
+    )
+  }
+</div>
