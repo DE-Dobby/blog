@@ -1,10 +1,12 @@
 ---
 title: "StarRocks 정리: 구조, 테이블 타입, External Catalog"
 pubDatetime: 2026-11-27T08:36:51+09:00
-modDatetime: 2026-12-08T00:00:00+09:00
+modDatetime: 2026-12-14T00:00:00+09:00
 description: "Doris에서 갈라져 나온 MPP OLAP 데이터베이스 StarRocks의 FE/BE/CN 구조, 테이블 타입, 적재 방법, Iceberg external catalog와 MV를 정리했다."
 tags: [starrocks, olap, lakehouse, iceberg]
 topic: "레이크하우스·테이블 포맷"
+series: "Trino에서 StarRocks로"
+seriesOrder: 2
 ---
 
 > 2026년 11월, StarRocks 4.1 문서 기준으로 정리한 내용이다.

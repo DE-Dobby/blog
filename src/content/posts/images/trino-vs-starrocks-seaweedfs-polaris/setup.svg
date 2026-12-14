@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="t d">
+  <title id="t">실험 설정</title>
+  <desc id="d">Trino tpch connector로 TPC-H SF10을 만들고 CTAS로 Iceberg 테이블(Parquet, ZSTD)에 넣는다. catalog는 Apache Polaris 1.9.0(REST, metastore는 Postgres), storage는 SeaweedFS 4.55(S3 gateway)다. 같은 snapshot을 Trino 484(Iceberg connector)와 StarRocks 4.1.8(Iceberg external catalog)이 조회한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .s { font-size: 13px; fill: #334155; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .gray { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.2; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="298.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">실험 설정</text>
+  <rect class="box" x="24" y="118" width="170" height="64" rx="8"/>
+  <text class="s" x="109.0" y="145.0" text-anchor="middle">TPC-H SF10 생성</text>
+  <text class="m" x="109.0" y="164.0" text-anchor="middle">Trino tpch connector</text>
+  <rect class="frame" x="244" y="56" width="340" height="224" rx="12"/>
+  <text class="f" x="260" y="82">Iceberg 테이블 (Parquet, ZSTD)</text>
+  <rect class="box" x="264" y="98" width="300" height="64" rx="8"/>
+  <text class="s" x="414.0" y="125.0" text-anchor="middle">catalog: Apache Polaris 1.9.0</text>
+  <text class="m" x="414.0" y="144.0" text-anchor="middle">REST, metastore는 Postgres</text>
+  <rect class="gray" x="264" y="192" width="300" height="64" rx="8"/>
+  <text class="s" x="414.0" y="219.0" text-anchor="middle">storage: SeaweedFS 4.55</text>
+  <text class="m" x="414.0" y="238.0" text-anchor="middle">S3 gateway</text>
+  <rect class="acc" x="636" y="82" width="220" height="64" rx="8"/>
+  <text class="s" x="746.0" y="109.0" text-anchor="middle">Trino 484</text>
+  <text class="m" x="746.0" y="128.0" text-anchor="middle">Iceberg connector</text>
+  <rect class="acc" x="636" y="190" width="220" height="64" rx="8"/>
+  <text class="s" x="746.0" y="217.0" text-anchor="middle">StarRocks 4.1.8</text>
+  <text class="m" x="746.0" y="236.0" text-anchor="middle">Iceberg external catalog</text>
+  <path class="ln" d="M196,150 L242,150" marker-end="url(#ar)"/>
+  <text class="m" x="203" y="140">CTAS</text>
+  <path class="ln" d="M586,150 L634,116" marker-end="url(#ar)"/>
+  <path class="ln" d="M586,170 L634,220" marker-end="url(#ar)"/>
+  <text class="m" x="746" y="282" text-anchor="middle">같은 snapshot을 두 엔진이 조회</text>
+</svg>
