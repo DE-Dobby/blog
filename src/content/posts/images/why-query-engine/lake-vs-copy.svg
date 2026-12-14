@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="t d">
+  <title id="t">레이크를 그대로 읽는 구성과 한 번 더 적재하는 구성</title>
+  <desc id="d">StarRocks는 external catalog로 Iceberg 테이블을 그대로 읽어 데이터가 한 곳에만 있다. ClickHouse를 자체 저장소로 쓰려면 Iceberg 데이터를 MergeTree로 한 번 더 적재하는 파이프라인이 생기고 같은 데이터가 두 곳에 있게 된다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .s { font-size: 13px; fill: #334155; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .gray { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.2; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="328.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">데이터는 몇 군데에 있나</text>
+  <rect class="frame" x="20" y="56" width="410" height="250" rx="12"/>
+  <text class="f" x="36" y="82">StarRocks: 레이크를 그대로 읽음</text>
+  <rect class="gray" x="96" y="104" width="258" height="56" rx="8"/>
+  <text class="s" x="225.0" y="127.0" text-anchor="middle">Iceberg 테이블</text>
+  <text class="m" x="225.0" y="146.0" text-anchor="middle">Polaris + object storage</text>
+  <rect class="acc" x="96" y="214" width="258" height="56" rx="8"/>
+  <text class="s" x="225.0" y="237.0" text-anchor="middle">StarRocks</text>
+  <text class="m" x="225.0" y="256.0" text-anchor="middle">external catalog로 조회</text>
+  <path class="ln" d="M225,162 L225,212" marker-end="url(#ar)"/>
+  <text class="m" x="236" y="192">읽기만</text>
+  <rect class="frame" x="450" y="56" width="410" height="250" rx="12"/>
+  <text class="f" x="466" y="82">ClickHouse 자체 저장소로 쓸 때</text>
+  <rect class="gray" x="466" y="104" width="170" height="56" rx="8"/>
+  <text class="s" x="551.0" y="127.0" text-anchor="middle">Iceberg 테이블</text>
+  <text class="m" x="551.0" y="146.0" text-anchor="middle">원본</text>
+  <rect class="warm" x="674" y="104" width="170" height="56" rx="8"/>
+  <text class="s" x="759.0" y="127.0" text-anchor="middle">적재 파이프라인</text>
+  <text class="m" x="759.0" y="146.0" text-anchor="middle">동기화 관리</text>
+  <rect class="acc" x="570" y="214" width="170" height="56" rx="8"/>
+  <text class="s" x="655.0" y="237.0" text-anchor="middle">ClickHouse</text>
+  <text class="m" x="655.0" y="256.0" text-anchor="middle">MergeTree에 복사본</text>
+  <path class="ln" d="M638,132 L672,132" marker-end="url(#ar)"/>
+  <path class="ln" d="M759,162 L700,212" marker-end="url(#ar)"/>
+  <text class="m" x="466" y="292">같은 데이터가 두 군데에 생김</text>
+</svg>

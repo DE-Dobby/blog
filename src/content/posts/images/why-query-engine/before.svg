@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="t d">
+  <title id="t">원래 구성</title>
+  <desc id="d">Spark, PyIceberg 같은 배치가 Iceberg 테이블에 쓰고, Trino는 Polaris catalog를 거쳐 object storage의 Iceberg 테이블을 읽어 분석 쿼리와 대시보드에 쓴다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .s { font-size: 13px; fill: #334155; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .gray { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.2; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="298.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">원래 구성</text>
+  <rect class="box" x="24" y="110" width="170" height="64" rx="8"/>
+  <text class="s" x="109.0" y="137.0" text-anchor="middle">배치</text>
+  <text class="m" x="109.0" y="156.0" text-anchor="middle">Spark, PyIceberg</text>
+  <rect class="frame" x="244" y="64" width="300" height="208" rx="12"/>
+  <text class="f" x="260" y="90">Iceberg 레이크</text>
+  <rect class="box" x="264" y="104" width="260" height="56" rx="8"/>
+  <text class="s" x="394.0" y="127.0" text-anchor="middle">Apache Polaris</text>
+  <text class="m" x="394.0" y="146.0" text-anchor="middle">Iceberg REST catalog</text>
+  <rect class="gray" x="264" y="190" width="260" height="56" rx="8"/>
+  <text class="s" x="394.0" y="213.0" text-anchor="middle">Iceberg 테이블</text>
+  <text class="m" x="394.0" y="232.0" text-anchor="middle">object storage</text>
+  <rect class="acc" x="592" y="110" width="120" height="64" rx="8"/>
+  <text class="s" x="652.0" y="137.0" text-anchor="middle">Trino</text>
+  <text class="m" x="652.0" y="156.0" text-anchor="middle">읽기만</text>
+  <rect class="box" x="748" y="110" width="110" height="64" rx="8"/>
+  <text class="s" x="803.0" y="137.0" text-anchor="middle">분석 쿼리</text>
+  <text class="m" x="803.0" y="156.0" text-anchor="middle">대시보드</text>
+  <path class="ln" d="M196,142 L242,142" marker-end="url(#ar)"/>
+  <text class="m" x="207" y="132">쓰기</text>
+  <path class="ln" d="M546,142 L590,142" marker-end="url(#ar)"/>
+  <text class="m" x="556" y="132">읽기</text>
+  <path class="ln" d="M714,142 L746,142" marker-end="url(#ar)"/>
+</svg>

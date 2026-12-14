@@ -1,39 +1,30 @@
 ---
 title: "SeaweedFS + Polaris 위에서 Trino vs StarRocks 비교해보기"
 pubDatetime: 2026-11-27T10:12:18+09:00
-modDatetime: 2026-12-08T00:00:00+09:00
-description: "SeaweedFS와 Polaris 위에 Iceberg 테이블을 올리고 TPC-H SF10으로 Trino와 StarRocks를 같은 조건에서 비교한 뒤 3대 운영 기준으로 조회 엔진을 골라봤다."
+modDatetime: 2026-12-14T00:00:00+09:00
+description: "SeaweedFS와 Polaris 위에 Iceberg 테이블을 올리고 TPC-H SF10으로 Trino와 StarRocks를 같은 조건에서 비교했다."
 tags: [seaweedfs, polaris, iceberg, trino, starrocks, benchmark]
 topic: "레이크하우스·테이블 포맷"
+series: "Trino에서 StarRocks로"
+seriesOrder: 3
 featured: true
 ---
 
-SeaweedFS를 정리하다 보니 실제로 Iceberg storage로 쓸 수 있는지 궁금해졌다.
-그래서 SeaweedFS 위에 Iceberg 테이블을 만들고, catalog는 Polaris로, 조회는 Trino와 StarRocks로 붙여봤다.
-최종 목표는 운영에서 3대로 구성할 때 조회 엔진을 뭘로 할지 정하는 것이다.
+[1편](/blog/posts/why-query-engine/)에서 후보를 Trino와 StarRocks 두 개로 좁혔다.
+이번에는 둘을 같은 조건에서 직접 재봤다.
+storage는 SeaweedFS, catalog는 Polaris로 올린 같은 Iceberg 테이블을 두 엔진이 번갈아 읽는다.
 
 결론부터 말하면 연동은 설정 몇 개만 맞추면 붙는다. 같은 테이블을 읽었을 때 warm 기준으로 StarRocks가 약 1.9배 빨랐다.
-3대 운영까지 생각하면 조회 엔진은 StarRocks 쪽이 맞다고 본다. 다만 Iceberg에 쓰는 작업이 많거나 여러 소스를 엮어야 하면 Trino가 낫다.
 
 > 이번 실험은 **같은 Iceberg 테이블**을 두 엔진이 번갈아 읽는 구조다.
 > 데이터는 한 번만 적재하고, 엔진은 한 번에 하나만 띄워서 같은 CPU, 메모리 한도로 쟀다.
-> 측정은 단일 노드에서 했고, 3대 운영 부분은 측정이 아니라 구조를 보고 한 예상이다.
+> 측정은 단일 노드에서 했고, 여러 노드로 운영하는 부분은 측정이 아니라 구조를 보고 한 예상이다.
 
 ---
 
 ## 1. 실험 설정
 
-```
-TPC-H SF10 생성 (Trino tpch connector)
-  ↓  CTAS
-Iceberg 테이블 (Parquet, ZSTD)
-  ├── catalog : Apache Polaris 1.9.0 (REST, metastore는 Postgres)
-  └── storage : SeaweedFS 4.55 (S3 gateway)
-  ↓
-같은 snapshot을 두 엔진이 조회
-  ├── Trino 484 (Iceberg connector)
-  └── StarRocks 4.1.8 (Iceberg external catalog)
-```
+![실험 설정: Trino tpch connector로 TPC-H SF10을 만들고 CTAS로 Iceberg 테이블(Parquet, ZSTD)에 넣는다. catalog는 Apache Polaris 1.9.0(REST, metastore는 Postgres), storage는 SeaweedFS 4.55(S3 gateway)다. 같은 snapshot을 Trino 484와 StarRocks 4.1.8이 조회한다.](./images/trino-vs-starrocks-seaweedfs-polaris/setup.svg)
 
 | 항목        | 내용                                                                 |
 | ----------- | -------------------------------------------------------------------- |
@@ -151,23 +142,15 @@ subquery를 join으로 바꾸는 방식이나 join 순서를 정하는 optimizer
 
 ---
 
-## 6. 3대로 운영하면 어떻게 될까 (예상)
+## 6. 노드 3개로 운영하면 어떻게 될까 (예상)
 
-여기부터는 측정이 아니라 구조를 보고 예상한 내용이다.
+여기부터는 측정이 아니라 구조를 보고 예상한 내용이다. 노드 3개는 예시로 잡은 숫자다.
 
-```
-          node1            node2            node3
-SeaweedFS master(Raft)     master(Raft)     master(Raft)
-          volume           volume           volume
-          filer + S3       filer + S3       filer + S3
-Polaris   polaris          polaris          (metastore: Postgres)
-Trino     coordinator      worker           worker
-StarRocks FE(leader)+BE    FE(follower)+BE  FE(follower)+BE
-```
+![노드 3개 배치 예시: 세 노드 모두에 SeaweedFS master, volume, filer와 S3 gateway를 올린다. Polaris는 두 노드에 올리고 metastore는 Postgres를 쓴다. Trino는 coordinator 1대와 worker 2대, StarRocks는 세 노드 모두 FE와 BE를 함께 올린다.](./images/trino-vs-starrocks-seaweedfs-polaris/three-node-layout.svg)
 
 ### 6-1. 단일 노드 결과에서 바뀌는 것
 
-| 항목             | 단일 노드                         | 3대 운영 (예상)                                                                   |
+| 항목             | 단일 노드                         | 노드 3개 (예상)                                                                   |
 | ---------------- | --------------------------------- | --------------------------------------------------------------------------------- |
 | storage 읽기     | 같은 노드라 왕복 비용이 거의 없음 | 데이터 일부가 다른 노드에 있어서 network를 탄다                                   |
 | join, 집계       | shuffle 없음                      | 노드 사이 shuffle이 생김                                                          |
@@ -176,7 +159,7 @@ StarRocks FE(leader)+BE    FE(follower)+BE  FE(follower)+BE
 
 ### 6-2. 성능은 어떻게 될까
 
-- SF10 정도 데이터면 3대로 늘려도 빨라지지 않을 가능성이 크다. 지금도 warm이 대부분 1초 안에 끝나는데, network와 scheduling 비용이 그 위에 붙는다.
+- SF10 정도 데이터면 노드를 3개로 늘려도 빨라지지 않을 가능성이 크다. 지금도 warm이 대부분 1초 안에 끝나는데, network와 scheduling 비용이 그 위에 붙는다.
 - scale-out 효과는 데이터가 한 노드 메모리를 넘는 규모(SF100 이상)부터 보일 거라고 본다.
 - 두 엔진 차이는 warm에서 더 벌어질 수 있다. storage가 원격이 되면 Trino는 매번 network로 읽고, StarRocks는 BE local data cache가 그 비용을 가려준다.
 - Trino도 file system cache(`fs.cache.enabled`)를 켜면 worker local disk에 파일을 캐시한다. 운영 비교라면 이걸 켜고 비교해야 공정하다.
@@ -195,28 +178,22 @@ StarRocks FE(leader)+BE    FE(follower)+BE  FE(follower)+BE
 
 ---
 
-## 7. 결론: Trino냐 StarRocks냐
+## 7. 결론
 
-3대 운영 기준으로 비교하면 이렇다.
+| 항목      |      Trino 484 | StarRocks 4.1.8 |
+| --------- | -------------: | --------------: |
+| cold 합계 |         63.56s |          41.90s |
+| warm 합계 |         18.71s |           9.81s |
+| 결과 일치 | 22개 모두 같음 |  22개 모두 같음 |
 
-| 항목                        | Trino                                                                                                           | StarRocks                                               |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 이번 측정 (warm 합계)       | 18.71s                                                                                                          | 9.81s                                                   |
-| 3대에서 compute로 쓰는 노드 | coordinator를 따로 두면 2대. coordinator에서도 돌릴 수는 있지만 규모가 커지면 성능에 안 좋다고 문서에 적혀 있음 | 3대 모두 (FE와 BE를 같이 올림)                          |
-| 메타 서버 장애              | coordinator 하나라 단일 장애 지점                                                                               | FE 3대라 1대까지 버팀                                   |
-| 원격 storage 비용 가리기    | `fs.cache.enabled`를 켜야 함                                                                                    | data cache 기본 켜짐                                    |
-| 반복 쿼리 가속              | 결과 재사용 기능 없음                                                                                           | Iceberg 위 materialized view, query rewrite             |
-| Iceberg 쓰기                | INSERT, UPDATE, DELETE, MERGE 지원                                                                              | INSERT(3.1+), DELETE(4.1+). UPDATE, MERGE는 문서에 없음 |
-| 다른 소스 연결              | connector가 훨씬 많음                                                                                           | Hive, Iceberg, Hudi, Delta Lake, Paimon, JDBC, ES 정도  |
-| 긴 배치 쿼리 안정성         | fault-tolerant execution                                                                                        | 해당 기능 없음                                          |
+- 같은 Iceberg 테이블을 읽는 조회만 보면 StarRocks가 빨랐다. subquery가 들어간 쿼리에서 차이가 컸다.
+- 연동은 두 엔진 모두 설정 몇 개로 붙었다. 막힌 곳은 엔진보다 SeaweedFS와 Polaris 쪽이었다.
+- 구조 쪽 비교(장애, 노드 활용, cache, MV)는 [1편](/blog/posts/why-query-engine/)에 정리했다.
 
-정리하면 이렇다.
+조회만 하는 구성이라면 StarRocks로 가도 되겠다고 판단했다.
+다만 Iceberg UPDATE, MERGE는 StarRocks 4.1에서 거부되고 4.2에 구현돼 있다. 엔진에서 Iceberg에 써야 하면 Trino가 맞다.
 
-- Iceberg 테이블을 조회하는 용도, 특히 대시보드나 반복 조회가 많은 경우라면 **StarRocks**를 고른다. 측정에서도 빨랐고, 3대에서 FE HA와 data cache가 기본으로 따라온다. 노드 3대를 전부 compute로 쓸 수 있다는 점도 크다.
-- Iceberg에 쓰는 작업(UPDATE, MERGE)을 쿼리 엔진에서 해야 하거나, RDB나 Kafka 같은 여러 소스를 한 쿼리로 엮어야 하면 **Trino**가 맞다.
-- 쓰기는 Spark나 Flink가 맡고 쿼리 엔진은 조회만 하는 구성이라면, StarRocks로 가는 게 자연스럽다.
-
-> **tradeoff**: 이 결론은 Trino cache를 끈 단일 노드 측정 + 3대 구조 예상에 기대고 있다. 확정하기 전에 실제 3대에서 SF100 이상, Trino `fs.cache.enabled`를 켠 상태로 한 번 더 재봐야 한다.
+> **tradeoff**: 이 결론은 Trino cache를 끈 단일 노드, SF10 측정에 기대고 있다. 규모가 커지거나 Trino `fs.cache.enabled`를 켜면 차이는 달라질 수 있다.
 
 ---
 
