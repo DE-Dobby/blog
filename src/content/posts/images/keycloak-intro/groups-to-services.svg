@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="t d"><title id="t">그룹과 서비스별 권한은 어디에서 관리할까?</title><desc id="d">dobby의 dobby-analyst 그룹은 Keycloak에서, 세부 조회 권한은 각 서비스에서 관리한다.</desc><defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .f { font-size: 15px; font-weight: 700; }
+      .b { font-size: 14px; font-weight: 600; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .c { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; fill: #1d4ed8; }
+      .s { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .frame { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .acc { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+      .warm { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .blk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .ln { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs><rect x="0.75" y="0.75" width="878.5" height="298.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text class="h" x="24" y="36" text-anchor="start">그룹과 서비스별 권한은 어디에서 관리할까?</text>
+<rect class="frame" x="20" y="56" width="284" height="222" rx="12"/>
+<text class="f" x="36" y="82" text-anchor="start">Keycloak</text>
+<rect class="box" x="42" y="100" width="240" height="48" rx="8"/>
+<text class="c" x="162" y="129" text-anchor="middle">dobby</text>
+<path class="ln" d="M162 148V181" marker-end="url(#ar)"/>
+<rect class="acc" x="42" y="185" width="240" height="58" rx="8"/>
+<text class="c" x="162" y="210" text-anchor="middle">dobby-analyst</text>
+<text class="m" x="162" y="230" text-anchor="middle">분석가 그룹</text>
+<rect class="frame" x="428" y="56" width="432" height="222" rx="12"/>
+<text class="f" x="444" y="82" text-anchor="start">서비스별 권한 예시</text>
+<path class="ln" d="M282 214H365V120H440" marker-end="url(#ar)"/>
+<path class="ln" d="M365 177H440" marker-end="url(#ar)"/>
+<path class="ln" d="M365 214V234H440" marker-end="url(#ar)"/>
+<text class="m" x="365" y="101" text-anchor="middle">그룹 매핑</text>
+<rect class="box" x="444" y="98" width="400" height="44" rx="8"/>
+<text class="b" x="515" y="125" text-anchor="middle">Grafana</text>
+<text class="s" x="717" y="125" text-anchor="middle">대시보드 조회</text>
+<rect class="box" x="444" y="155" width="400" height="44" rx="8"/>
+<text class="b" x="515" y="182" text-anchor="middle">Airflow</text>
+<text class="s" x="717" y="182" text-anchor="middle">DAG 실행 이력 조회</text>
+<rect class="box" x="444" y="212" width="400" height="44" rx="8"/>
+<text class="b" x="515" y="239" text-anchor="middle">StarRocks</text>
+<text class="s" x="717" y="239" text-anchor="middle">분석 테이블 SELECT</text>
+</svg>
