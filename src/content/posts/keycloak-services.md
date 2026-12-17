@@ -32,12 +32,12 @@ Airflow 웹 로그인(FAB)을 Keycloak OAuth로 바꿨다. 인가 코드 방식�
 
 Keycloak의 airflow client에 그룹 매퍼를 달아 그룹 목록을 userinfo로 넘기고, Airflow 설정(`webserver_config.py`)에서 역할로 바꾼다.
 
-| Keycloak 그룹 | Airflow 역할 | 할 수 있는 것 |
-| --- | --- | --- |
-| dobby-admin | Admin | 전부 |
-| dobby-engineer | Op | DAG 실행, 재실행, 연결 관리 |
-| dobby-analyst | Viewer | DAG 실행 이력, 로그 조회 |
-| 그 밖 | 로그인 거부 | |
+| Keycloak 그룹  | Airflow 역할 | 할 수 있는 것               |
+| -------------- | ------------ | --------------------------- |
+| dobby-admin    | Admin        | 전부                        |
+| dobby-engineer | Op           | DAG 실행, 재실행, 연결 관리 |
+| dobby-analyst  | Viewer       | DAG 실행 이력, 로그 조회    |
+| 그 밖          | 로그인 거부  |                             |
 
 ![Airflow 로그인: 사용자가 Airflow에 접속하면 Keycloak을 거쳐 Microsoft로 로그인한다. Keycloak이 그룹 목록을 넘기면 Airflow가 그룹을 Admin, Op, Viewer 역할로 바꾼다.](./images/keycloak-services/airflow.svg)
 
@@ -74,11 +74,11 @@ GRANT r_engineer TO EXTERNAL GROUP 'dobby-engineer';
 GRANT r_admin    TO EXTERNAL GROUP 'dobby-admin';
 ```
 
-| 직무 역할 | 묶은 권한 |
-| --- | --- |
-| r_analyst | silver 계층 읽기 + 분석용 쓰기 DB |
-| r_engineer | bronze, silver 등 전체 계층 읽기 + 분석용 쓰기 DB |
-| r_admin | 관리 역할(db, user, cluster, security) + r_engineer |
+| 직무 역할  | 묶은 권한                                           |
+| ---------- | --------------------------------------------------- |
+| r_analyst  | silver 계층 읽기 + 분석용 쓰기 DB                   |
+| r_engineer | bronze, silver 등 전체 계층 읽기 + 분석용 쓰기 DB   |
+| r_admin    | 관리 역할(db, user, cluster, security) + r_engineer |
 
 ![StarRocks 권한: Keycloak 그룹 dobby-analyst가 직무 역할 r_analyst에 연결되고, r_analyst가 silver 읽기와 분석용 쓰기 DB 역할을 묶는다.](./images/keycloak-services/starrocks.svg)
 
@@ -96,7 +96,7 @@ GRANT r_admin    TO EXTERNAL GROUP 'dobby-admin';
 회사 계정으로 로그인한 사용자가 만든 materialized view(MV)를 갱신하면 이렇게 실패했다.
 
 ```text
-Access denied; you need (at least one of) the SELECT privilege(s) on TABLE ... 
+Access denied; you need (at least one of) the SELECT privilege(s) on TABLE ...
 Current role(s): NONE
 ```
 
@@ -122,13 +122,13 @@ Current role(s): NONE
 
 ## 5. 정리
 
-| | Airflow | StarRocks |
-| --- | --- | --- |
-| 로그인 | OAuth(인가 코드 + PKCE) | JWT |
-| 그룹 전달 | 로그인 때 userinfo로 | 파일 group provider, 2분마다 갱신 |
-| 그룹 → 권한 | 설정 파일 매핑(그룹 → 역할) | `GRANT 역할 TO EXTERNAL GROUP` |
-| 프로그램 접속 | | svc_ native 계정 |
-| 걸린 것 | | 외부 사용자 MV 갱신 |
+|               | Airflow                     | StarRocks                         |
+| ------------- | --------------------------- | --------------------------------- |
+| 로그인        | OAuth(인가 코드 + PKCE)     | JWT                               |
+| 그룹 전달     | 로그인 때 userinfo로        | 파일 group provider, 2분마다 갱신 |
+| 그룹 → 권한   | 설정 파일 매핑(그룹 → 역할) | `GRANT 역할 TO EXTERNAL GROUP`    |
+| 프로그램 접속 |                             | svc_ native 계정                  |
+| 걸린 것       |                             | 외부 사용자 MV 갱신               |
 
 StarRocks가 읽는 Iceberg 테이블은 Apache Polaris에도 권한이 따로 있다.
 다음 편에서는 Polaris 권한과 StarRocks 권한을 어떻게 나눠 쓰는지 정리한다.

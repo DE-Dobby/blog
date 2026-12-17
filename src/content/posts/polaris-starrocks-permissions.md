@@ -20,11 +20,11 @@ StarRocks가 한 번, Iceberg catalog인 Apache Polaris가 한 번.
 
 Polaris는 권한을 3단으로 연결한다.
 
-| 단계 | 의미 |
-| --- | --- |
-| principal | 접속하는 주체. 서비스 계정에 가깝다 |
-| principal role | principal에 붙는 역할 |
-| catalog role | catalog 안의 권한 묶음. principal role에 붙는다 |
+| 단계           | 의미                                            |
+| -------------- | ----------------------------------------------- |
+| principal      | 접속하는 주체. 서비스 계정에 가깝다             |
+| principal role | principal에 붙는 역할                           |
+| catalog role   | catalog 안의 권한 묶음. principal role에 붙는다 |
 
 권한(privilege)은 catalog role에 catalog, namespace, table 단위로 준다.
 
@@ -36,21 +36,21 @@ Polaris는 권한을 3단으로 연결한다.
 
 Polaris에는 사람별 principal을 만들지 않았다. 모두 서비스 단위다.
 
-| principal | 쓰는 곳 | 권한 |
-| --- | --- | --- |
-| starrocks_ro | StarRocks 조회 | 조회 대상 namespace 읽기만 |
-| 수집용 | 원천 데이터 적재(PyIceberg) | bronze 읽기, 쓰기 |
-| 유지보수용 | 스냅샷 정리, compaction(Spark) | bronze 읽기, 쓰기. 생성, 삭제 없음 |
-| 실버 적재용 | bronze → silver 적재(Spark) | bronze 읽기, silver 쓰기와 테이블 생성 |
+| principal    | 쓰는 곳                        | 권한                                   |
+| ------------ | ------------------------------ | -------------------------------------- |
+| starrocks_ro | StarRocks 조회                 | 조회 대상 namespace 읽기만             |
+| 수집용       | 원천 데이터 적재(PyIceberg)    | bronze 읽기, 쓰기                      |
+| 유지보수용   | 스냅샷 정리, compaction(Spark) | bronze 읽기, 쓰기. 생성, 삭제 없음     |
+| 실버 적재용  | bronze → silver 적재(Spark)    | bronze 읽기, silver 쓰기와 테이블 생성 |
 
 원칙은 **필요한 namespace에, 필요한 동작만**이다.
 쓰는 쪽은 자기가 쓰는 계층에만 쓰기 권한이 있고, 테이블 생성 권한도 꼭 필요한 곳에만 줬다.
 
 StarRocks용 `starrocks_reader`가 가진 권한은 이렇다.
 
-| 범위 | 권한 |
-| --- | --- |
-| catalog | NAMESPACE_LIST |
+| 범위                | 권한                                                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| catalog             | NAMESPACE_LIST                                                                                                 |
 | 조회 대상 namespace | NAMESPACE_READ_PROPERTIES, TABLE_LIST, TABLE_READ_DATA, TABLE_READ_PROPERTIES, VIEW_LIST, VIEW_READ_PROPERTIES |
 
 쓰기와 생성 권한은 없다.
@@ -104,14 +104,14 @@ catalog를 어떤 기준으로 나눌지, Polaris와 StarRocks 중 어디서 어
 
 ## 6. 정리
 
-| 질문 | 답 |
-| --- | --- |
-| 사람별 권한은 | StarRocks 역할(Keycloak 그룹에 연결) |
-| Polaris principal은 | 서비스 단위. StarRocks는 읽기 전용 하나 |
-| Polaris가 하는 일 | StarRocks 전체의 상한. 쓰기, 생성 차단 |
-| storage 키는 | vending 없이 서비스별 범위를 좁힌 정적 키 |
-| 남은 빈틈 | 메타데이터 테이블. 민감 데이터는 catalog 분리 방향 |
-| 다음 | 권한 구조 2차 상세 검토 후 적용 |
+| 질문                | 답                                                 |
+| ------------------- | -------------------------------------------------- |
+| 사람별 권한은       | StarRocks 역할(Keycloak 그룹에 연결)               |
+| Polaris principal은 | 서비스 단위. StarRocks는 읽기 전용 하나            |
+| Polaris가 하는 일   | StarRocks 전체의 상한. 쓰기, 생성 차단             |
+| storage 키는        | vending 없이 서비스별 범위를 좁힌 정적 키          |
+| 남은 빈틈           | 메타데이터 테이블. 민감 데이터는 catalog 분리 방향 |
+| 다음                | 권한 구조 2차 상세 검토 후 적용                    |
 
 ---
 
