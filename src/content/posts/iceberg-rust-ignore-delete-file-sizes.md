@@ -1,5 +1,7 @@
 ---
-title: "처음 맡은 오픈소스 이슈: iceberg-rust에서 잘못 기록된 delete 파일 크기 무시하기"
+title: "오픈소스 기여기 2: iceberg-rust 잘못 기록된 delete 파일 크기 무시하기"
+series: "오픈소스 기여기"
+seriesOrder: 2
 pubDatetime: 2026-12-17T00:00:00+09:00
 description: "옛 도구로 경로를 옮긴 Iceberg 테이블은 delete 파일 크기가 틀리게 기록돼 iceberg-rust에서 읽히지 않았다. 기록된 크기를 무시하는 스캔 옵션을 붙여 apache/iceberg-rust에 병합되기까지의 기록."
 tags: [iceberg, iceberg-rust, rust, opensource, contribution]
@@ -21,7 +23,7 @@ Apache Iceberg 쪽 오픈소스 기여를 해 보겠다고 마음먹고 **가장
 
 ![이슈 #3575에서 DE-Dobby가 맡겠다는 댓글을 남기고 등록자가 동의한 화면](./images/iceberg-rust-ignore-delete-file-sizes/issue-pickup.png)
 
-순서로는 처음이었지만 병합은 늦었다. 그 사이 나중에 시작한 [PyIceberg 기여](/posts/pyiceberg-expire-snapshots-noop)가 먼저 병합됐다.
+순서로는 처음이었지만 병합은 늦었다. 그 사이 나중에 시작한 [PyIceberg 기여](/blog/posts/pyiceberg-expire-snapshots-noop/)가 먼저 병합됐다.
 
 ## 문제: 기록된 크기가 실제 파일과 다르다
 

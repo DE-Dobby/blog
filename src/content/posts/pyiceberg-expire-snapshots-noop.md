@@ -1,5 +1,7 @@
 ---
-title: "오픈소스 첫 기여기: PyIceberg 스냅샷 만료 버그"
+title: "오픈소스 기여기 1: PyIceberg 스냅샷 만료 버그"
+series: "오픈소스 기여기"
+seriesOrder: 1
 pubDatetime: 2026-12-08T00:00:00+09:00
 description: "아무것도 만료하지 않는 expire_snapshots()가 새 metadata.json을 쓰던 버그를 찾아 이슈를 올리고, 6줄짜리 수정으로 apache/iceberg-python에 병합되기까지의 기록."
 tags: [iceberg, pyiceberg, opensource, contribution]
