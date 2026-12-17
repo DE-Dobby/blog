@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">HNSW 0층의 닫힌 군집</title>
+  <desc id="d">위층에서 내려온 검색 시작점이 중복 벡터로 이루어진 군집 안에 떨어진다. 이 군집은 들어오는 간선은 있지만 밖으로 나가는 간선이 없어 검색이 k개를 채우지 못하고 끝난다. 수정 후에는 진입점에서 같은 방문 기록으로 탐색을 이어 가 나머지 노드를 찾는다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="rd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="bl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .s { font-size: 13.5px; font-weight: 700; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .node { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; }
+      .dup { fill: #fecaca; stroke: #dc2626; stroke-width: 1.5; }
+      .ln { stroke: #64748b; stroke-width: 1.5; fill: none; }
+      .red { stroke: #dc2626; stroke-width: 1.5; fill: none; }
+      .fix { stroke: #2563eb; stroke-width: 2.4; fill: none; stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="398.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">0층 그래프: 들어갈 수는 있지만 나올 수 없는 군집</text>
+
+  <rect x="56" y="110" width="270" height="210" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text class="s" x="191" y="342" text-anchor="middle" style="fill:#b91c1c">닫힌 군집 (같은 벡터가 몰린 노드들)</text>
+  <text class="m" x="191" y="362" text-anchor="middle">밖으로 나가는 간선이 없다</text>
+
+  <!-- cluster edges -->
+  <path class="red" d="M120,165 L235,155 L265,250 L150,270 Z M120,165 L265,250 M235,155 L150,270"/>
+  <circle class="dup" cx="120" cy="165" r="17"/>
+  <circle class="dup" cx="235" cy="155" r="17"/>
+  <circle class="dup" cx="265" cy="250" r="17"/>
+  <circle class="dup" cx="150" cy="270" r="17"/>
+
+  <!-- rest of the graph -->
+  <path class="ln" d="M766,157 L656,197" marker-end="url(#ar)"/>
+  <path class="ln" d="M640,200 L534,160" marker-end="url(#ar)"/>
+  <path class="ln" d="M640,206 L560,268" marker-end="url(#ar)"/>
+  <path class="ln" d="M524,172 L546,258" marker-end="url(#ar)"/>
+  <path class="ln" d="M548,276 L440,252" marker-end="url(#ar)"/>
+  <path class="ln" d="M504,158 L254,155" marker-end="url(#ar)"/>
+  <path class="ln" d="M406,246 L284,249" marker-end="url(#ar)"/>
+  <circle class="node" cx="520" cy="155" r="17"/>
+  <circle class="node" cx="550" cy="276" r="17"/>
+  <circle class="node" cx="423" cy="248" r="17"/>
+  <circle class="node" cx="640" cy="202" r="17"/>
+  <circle cx="782" cy="151" r="17" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+  <text class="s" x="782" y="120" text-anchor="middle" style="fill:#2563eb">진입점</text>
+  <text class="m" x="782" y="188" text-anchor="middle">모든 노드에 도달 가능</text>
+
+  <!-- query start -->
+  <path class="red" d="M235,66 V136" marker-end="url(#rd)" style="stroke-width:2.4"/>
+  <text class="s" x="248" y="76">① 위층에서 내려온 시작점이 군집 안</text>
+  <text class="m" x="248" y="96">후보가 바닥나 k개를 못 채우고 끝</text>
+
+  <!-- fix -->
+  <path class="fix" d="M782,170 C 770,300 670,340 566,290" marker-end="url(#bl)"/>
+  <text class="s" x="600" y="350" style="fill:#2563eb">② 수정: 후보가 ef보다 적으면</text>
+  <text class="s" x="600" y="370" style="fill:#2563eb">진입점에서 이어서 탐색</text>
+</svg>
