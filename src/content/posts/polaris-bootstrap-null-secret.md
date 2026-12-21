@@ -3,15 +3,12 @@ title: "오픈소스 기여기 4: Apache Polaris bootstrap이 루트 비밀값�
 series: "오픈소스 기여기"
 seriesOrder: 4
 pubDatetime: 2026-12-21T00:00:00+09:00
-description: "PostgreSQL을 붙인 Apache Polaris에서 bootstrap으로 자동 생성한 루트 비밀값이 null로 나왔다. 비밀값을 저장소에서 다시 읽던 코드를 고쳐 Polaris에 처음으로 PR이 병합되기까지의 기록."
+description: "PostgreSQL을 붙인 Apache Polaris에서 bootstrap으로 자동 생성한 루트 비밀값이 null로 나왔다."
 tags: [polaris, iceberg, postgresql, java, opensource, contribution]
 topic: "레이크하우스·테이블 포맷"
-ogImage: "./images/polaris-bootstrap-null-secret/pr-merged.png"
 ---
 
-> apache/polaris [#6362](https://github.com/apache/polaris/pull/6362) (이슈 [#6361](https://github.com/apache/polaris/issues/6361)), 2026-12-21 병합
-
-![apache/polaris PR #6362가 main에 병합된 화면](./images/polaris-bootstrap-null-secret/pr-merged.png)
+> apache/polaris [#6362](https://github.com/apache/polaris/pull/6362) (이슈 [#6361](https://github.com/apache/polaris/issues/6361))
 
 ## 어떻게 발견했나
 
@@ -68,14 +65,6 @@ return new PrincipalSecretsResult(principalResult.getPrincipalSecrets());
 - 자동 생성한 경우에는 콜론 양쪽에 16진수 문자열이 하나씩 나오는지 확인한다.
 
 테스트를 먼저 바꿔 실패하는 걸 확인했다. 반환값을 고친 뒤에는 bootstrap 관련 테스트 30개가 모두 통과했다.
-
-## 리뷰와 병합
-
-12월 7일에 이슈를 올리고 곧바로 PR을 열었다. 수정에는 Claude Code의 도움을 받았고, 변경 내용을 직접 검토했다고 PR에 적었다.
-
-12월 9일(UTC)에 메인테이너 adutra가 승인했다. 이후 열흘 넘게 지나 12월 21일에 병합하려면 더 필요한 게 있는지 댓글로 물어봤다. 그날 adutra가 병합했다. 이슈를 올린 지 딱 2주 만이다.
-
-**Apache Polaris에 처음으로 내 PR이 병합됐다.**
 
 ---
 
