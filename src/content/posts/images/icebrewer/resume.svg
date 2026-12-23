@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="t d">
+  <title id="t">테이블별 커밋과 이어서 실행</title>
+  <desc id="d">첫 실행에서 첫째 테이블은 커밋되고 둘째 테이블은 검사에 실패한다. 같은 실행 ID로 이어서 실행하면 첫째 테이블은 건너뛰고 둘째 테이블만 적재한다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .s { font-size: 14px; font-weight: 700; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .no { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.2; }
+      .skip { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .ln { stroke: #2563eb; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="328.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">커밋은 테이블마다 따로, 이어서 실행은 같은 실행 ID로</text>
+
+  <text class="s" x="24" y="103">첫 실행</text>
+  <text class="m" x="24" y="122">실행 ID: run-1</text>
+  <rect class="ok" x="160" y="74" width="300" height="66" rx="10"/>
+  <text class="s" x="310" y="102" text-anchor="middle">첫째 테이블: 커밋</text>
+  <text class="m" x="310" y="122" text-anchor="middle">스냅샷에 run-1을 남긴다</text>
+  <path class="ln" d="M460,107 H528" marker-end="url(#ar)"/>
+  <rect class="no" x="534" y="74" width="300" height="66" rx="10"/>
+  <text class="s" x="684" y="102" text-anchor="middle">둘째 테이블: 검사 실패</text>
+  <text class="m" x="684" y="122" text-anchor="middle">테이블은 바뀌지 않는다</text>
+
+  <path class="ln" d="M84,150 V222" marker-end="url(#ar)"/>
+  <text class="m" x="100" y="190">실패한 곳을 고치고 --resume</text>
+
+  <text class="s" x="24" y="257">이어서 실행</text>
+  <text class="m" x="24" y="276">실행 ID: run-1</text>
+  <rect class="skip" x="160" y="228" width="300" height="66" rx="10"/>
+  <text class="s" x="310" y="256" text-anchor="middle">첫째 테이블: 건너뜀</text>
+  <text class="m" x="310" y="276" text-anchor="middle">run-1 스냅샷이 이미 있다</text>
+  <path class="ln" d="M460,261 H528" marker-end="url(#ar)"/>
+  <rect class="ok" x="534" y="228" width="300" height="66" rx="10"/>
+  <text class="s" x="684" y="256" text-anchor="middle">둘째 테이블: 커밋</text>
+  <text class="m" x="684" y="276" text-anchor="middle">남은 테이블만 적재한다</text>
+</svg>

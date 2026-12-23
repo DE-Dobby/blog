@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img" aria-labelledby="t d">
+  <title id="t">기준일자만 교체</title>
+  <desc id="d">기준일자 행이 들어 있는 데이터 파일만 골라 다른 날짜의 행을 새 데이터와 함께 다시 쓰고, 이전 파일을 빼는 일을 한 번의 커밋으로 처리한다. 기준일자가 없는 파일은 그대로 둔다.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #0f172a; }
+      .h { font-size: 17px; font-weight: 700; }
+      .s { font-size: 14px; font-weight: 700; }
+      .m { font-size: 12.5px; fill: #475569; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .row { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+      .old { fill: #fef2f2; stroke: #dc2626; stroke-width: 1; }
+      .new { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.4; }
+      .ln { stroke: #2563eb; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="878.5" height="338.5" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="h" x="24" y="36">D-1을 다시 적재할 때</text>
+
+  <text class="s" x="40" y="72">커밋 전</text>
+  <rect class="box" x="40" y="84" width="280" height="76" rx="10"/>
+  <text class="m" x="56" y="106">파일 A</text>
+  <rect class="row" x="56" y="116" width="248" height="30" rx="6"/>
+  <text class="m" x="180" y="136" text-anchor="middle">D-3 행</text>
+  <rect class="box" x="40" y="180" width="280" height="112" rx="10"/>
+  <text class="m" x="56" y="202">파일 B</text>
+  <rect class="row" x="56" y="212" width="248" height="30" rx="6"/>
+  <text class="m" x="180" y="232" text-anchor="middle">D-2 행</text>
+  <rect class="old" x="56" y="248" width="248" height="30" rx="6"/>
+  <text class="m" x="180" y="268" text-anchor="middle">D-1 행 (이전 값)</text>
+
+  <path class="ln" d="M348,236 H532" marker-end="url(#ar)"/>
+  <text class="s" x="440" y="222" text-anchor="middle" style="fill:#2563eb">커밋 한 번</text>
+  <text class="m" x="440" y="258" text-anchor="middle">B를 빼고 C를 넣는다</text>
+  <path class="ln" d="M320,122 H532" marker-end="url(#ar)" stroke-dasharray="6 5"/>
+  <text class="m" x="426" y="112" text-anchor="middle">D-1이 없으면 그대로</text>
+
+  <text class="s" x="560" y="72">커밋 후</text>
+  <rect class="box" x="560" y="84" width="280" height="76" rx="10"/>
+  <text class="m" x="576" y="106">파일 A</text>
+  <rect class="row" x="576" y="116" width="248" height="30" rx="6"/>
+  <text class="m" x="700" y="136" text-anchor="middle">D-3 행</text>
+  <rect class="box" x="560" y="180" width="280" height="112" rx="10"/>
+  <text class="m" x="576" y="202">파일 C</text>
+  <rect class="row" x="576" y="212" width="248" height="30" rx="6"/>
+  <text class="m" x="700" y="232" text-anchor="middle">D-2 행 (B에서 옮겨 씀)</text>
+  <rect class="new" x="576" y="248" width="248" height="30" rx="6"/>
+  <text class="m" x="700" y="268" text-anchor="middle">D-1 행 (새 값)</text>
+  <text class="m" x="24" y="320">실패하면 테이블은 커밋 전 상태 그대로다.</text>
+</svg>
