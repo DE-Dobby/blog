@@ -162,12 +162,16 @@ Icebrewer는 스냅샷에 실행 ID를 함께 남긴다. `--resume`은 같은 �
 
 ## 써 보려면
 
-아직 공개 준비 중이라 지금은 설치할 수 없다. 공개하면 macOS나 Linux에서 Python 3.11~3.14와 [uv](https://docs.astral.sh/uv/)로 설치할 수 있다.
+macOS나 Linux에 Python 3.11~3.14와 Git, [uv](https://docs.astral.sh/uv/)가 있으면 된다.
 
 ```sh
-uv tool install icebrewer
+uv tool install git+https://github.com/DE-Dobby/Icebrewer
 ```
 
-PostgreSQL, MySQL, S3를 읽으려면 해당 extra가 필요해서, 예를 들어 PostgreSQL과 S3라면 `uv tool install "icebrewer[postgres,s3]"`로 설치한다(MySQL의 extra 이름은 `mysql`이다).
+PostgreSQL, MySQL, S3를 읽으려면 필요한 부품을 함께 적는다. 예를 들어 PostgreSQL과 S3라면 이렇게 설치한다. MySQL은 `mysql`이라고 적는다.
 
-`icebrewer init my-pipeline`으로 예제 프로젝트를 만들고, 그 폴더에서 `icebrewer ui --lang ko`를 실행하면 한국어 화면이 열린다. 코드와 문서는 [GitHub](https://github.com/DE-Dobby/Icebrewer)에 공개할 예정이다.
+```sh
+uv tool install "icebrewer[postgres,s3] @ git+https://github.com/DE-Dobby/Icebrewer"
+```
+
+`icebrewer init my-pipeline`으로 예제 프로젝트를 만들고, 그 폴더에서 `icebrewer ui --lang ko`를 실행하면 한국어 화면이 열린다. 코드와 문서는 [GitHub](https://github.com/DE-Dobby/Icebrewer)에 있다.
