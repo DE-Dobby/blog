@@ -2,7 +2,7 @@
 title: "오픈소스 개발기 2: Icebrewer 0.5.0, 화면을 바꾸고 예약 실행까지"
 series: "오픈소스 개발기"
 seriesOrder: 2
-pubDatetime: 2026-12-31T16:30:00+09:00
+pubDatetime: 2026-12-31T20:00:00+09:00
 description: "직접 써 보니 불편해서 화면을 바꾸고, 내부 데이터 파이프라인에 쓰려고 Python 수집을 넣었다. 예약 실행과 로그인까지, Icebrewer 0.1에서 0.5.0 사이에 달라진 것을 정리한다."
 tags: [icebrewer, iceberg, datafusion, pyiceberg, python, opensource]
 topic: "레이크하우스·테이블 포맷"
